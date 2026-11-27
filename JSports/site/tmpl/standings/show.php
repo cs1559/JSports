@@ -10,6 +10,9 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use FP4P\Component\JSports\Administrator\Helpers\Html;
 use Joomla\CMS\Component\ComponentHelper;
+use FP4P\Component\JSports\Site\Services\UserService;
+use FP4P\Component\JSports\Site\Services\SecurityService;
+
 // Load Web Asset Manager
 $wa = $this->document->getWebAssetManager();
 $wa->getRegistry()->addExtensionRegistryFile('com_jsports');
@@ -22,6 +25,7 @@ if (!$this->program->setupfinal) {
 } else {
     $season_note = null;
 }
+$showoverride = SecurityService::isAdmin();
 ?>
 <div id="standings-container">
 <?php if (!$this->program->registrationonly) { ?>
@@ -34,7 +38,7 @@ if (!$this->program->setupfinal) {
 			<?php
 		}
 
-		if (!$this->program->publishstandings) {
+		if (!$this->program->publishstandings && !$showoverride) {
                 echo "<h3>Standings for this program have not been published</h3>";
 		} else {
         ?>
