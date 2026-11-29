@@ -247,7 +247,15 @@ if (!$this->recentprogram->publishstandings) {
 
                                 echo Route::_('index.php?option=com_jsports&view=schedules&teamid=' . $item->teamid . '&programid=' . $item->programid);
                                 ?>"><?php echo $item->programname; ?></a></td>
-											<td><?php echo $item->divisionname; ?> </td>
+											<td>
+											<?php  
+											     if ($showstandings) { 
+											         echo $item->divisionname;
+											     } else {
+											         echo "Unavailable";
+											     }
+											?> 
+											</td>
 											<td><?php echo $item->wins; ?> </td>
 											<td><?php echo $item->losses; ?> </td>
 											<td><?php echo $item->ties; ?> </td>
