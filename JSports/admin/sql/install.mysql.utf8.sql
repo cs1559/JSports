@@ -178,7 +178,7 @@ CREATE TABLE IF NOT EXISTS `#__jsports_programs` (
  `rosterslocked` tinyint(4) NOT NULL,
  `limitroster` tinyint(4) NOT NULL DEFAULT 0,
  `rostersize` int(11) NOT NULL,
- `includesubstitutes` int(11) NOT NULL DEFAULT 0,
+ `includesubstitutes` tinyint(4) NOT NULL DEFAULT 0,
  `standingspolicy` varchar(6) NOT NULL,
  `registrationoptions` text NOT NULL,
  PRIMARY KEY (`id`),
