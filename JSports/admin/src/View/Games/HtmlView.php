@@ -71,13 +71,13 @@ class HtmlView extends BaseHtmlView
         $this->filterForm    = $model->getFilterForm();
         $this->activeFilters = $model->getActiveFilters();
         
-        if (count($errors = $model->getErrors()))
+            if (count($errors = $model->getErrors()))
         {
             throw new GenericDataException(implode("\n", $errors), 500);
         }
         
-        $viewname = $this->model->getState('filter.viewname');
-        
+        $viewname = $model->getState('filter.viewname');
+    
         $this->setLayout($viewname);
        
         // Obtain the state variables and bind them to the search form
@@ -91,7 +91,7 @@ class HtmlView extends BaseHtmlView
                 'teamid' => $_teamid,
                 'gameid' => $_gameid,
         );
-        $this->form->bind($defaults);  
+        // $this->form->bind($defaults);  
         
         $this->addToolbar();
         
