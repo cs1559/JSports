@@ -37,6 +37,7 @@
 			<option value="P">Pending</option>
 			<option value="A">Active</option>
 			<option value="C">Closed</option>
+			<option value="X">Cancelled</option>
 		</field>
 
 		<field name="sportcode" type="list"
