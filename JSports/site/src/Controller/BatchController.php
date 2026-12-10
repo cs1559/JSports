@@ -22,6 +22,7 @@ use Joomla\CMS\Factory;
 use FP4P\Component\JSports\Site\Objects\Standings\StandingsEngine;
 use FP4P\Component\JSports\Site\Services\ProgramsService;
 use FP4P\Component\JSports\Site\Services\MailService;
+use FP4P\Component\JSports\Site\Services\LogService;
 
 
 /**
@@ -66,7 +67,7 @@ class BatchController extends BaseController
         $content = '';
         
         $cron_key = md5('JSports Key For: ' . $site . $salt);
-                
+        
         if (($input->exists('validationid')) && ($input->get('validationid', '', 'string') == $cron_key)) {
             
             ob_start();
@@ -78,6 +79,7 @@ class BatchController extends BaseController
             // 2024-03-11 Made changes to support issue#8 - remove hardcoded value.
             // Retrieve the non completed programs.  'true' will filter only ACTIVE programs.
             $programs = ProgramsService::getNonCompletedPrograms($activeonly);
+//             $programs = ProgramsService::getNonCompletedPrograms();
             foreach ($programs as $program) {
                 print "- Processing Program " . $program->id . "\n";
                 $engine->generateStandings($program->id);
@@ -91,13 +93,16 @@ class BatchController extends BaseController
             ob_flush();
             flush();
             
-            $app->close();
         } else {
             $content = "Invalid Key";
         }
+
+        LogService::info("Batch: [" . $cron_key . "] " . $content);
         
         print $content;
         $app->close();
+        
+
     }
     
     
