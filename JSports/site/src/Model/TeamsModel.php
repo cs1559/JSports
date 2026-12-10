@@ -142,6 +142,7 @@ class TeamsModel extends ListModel
 	            $db->quoteName('#__jsports_divisions') . ' AS c ' );
 	        $query->where($db->quoteName('a.id') . ' = ' . $db->quoteName('b.teamid'));
 	        $query->where($db->quoteName('b.divisionid') . ' = ' . $db->quoteName('c.id'));
+	        $query->where($db->quoteName('b.published') . ' = 1');
 	        
 	    } else {
 	        $query->from($db->quoteName('#__jsports_teams') . ' AS a, ' .
@@ -149,6 +150,7 @@ class TeamsModel extends ListModel
 	            $db->quoteName('#__jsports_divisions') . ' AS c '
 	            );
 	        $query->where($db->quoteName('a.id') . ' = ' . $db->quoteName('b.teamid'));
+	        $query->where($db->quoteName('b.published') . ' = 1');
 	    }
 	    
 	    
