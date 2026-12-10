@@ -84,7 +84,7 @@ class HtmlView extends BaseHtmlView
             'divisionid' => $_divisionid,
             'teamid' => $_teamid,
         );
-        $this->form->bind($defaults);
+  //      $this->form->bind($defaults);
                
         $this->addToolbar();
         
