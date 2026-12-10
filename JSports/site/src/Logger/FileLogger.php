@@ -98,4 +98,8 @@ class FileLogger extends Logger
         $this->write("[". strtoupper($tag) . "] " . $msg);
     }
 
+    public function system($msg)
+    {
+        $this->write("[SYSTEM] " . $msg);
+    }
 }

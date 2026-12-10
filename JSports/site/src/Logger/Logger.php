@@ -53,5 +53,6 @@ abstract class Logger
     abstract function debug($msg);
     abstract function writeObject($obj);
     abstract function custom($tag, $msg);
+    abstract function system($msg);
     
 }

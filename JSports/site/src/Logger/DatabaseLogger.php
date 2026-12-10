@@ -72,7 +72,7 @@ class DatabaseLogger extends Logger
 //         die  ("Databaselogger: die");
         if (!$user->id) {
             $userid = 0;
-            $username = "Unknown";
+            $username = "No User";
         } else {
             $userid = $user->id;
             $username = $user->username;
@@ -148,4 +148,10 @@ class DatabaseLogger extends Logger
     {
         $this->write("[DATA] " . $msg);
     }
+    
+    public function system($msg)
+    {
+        $this->write("[SYSTEM] " . $msg);
+    }
+
 }
