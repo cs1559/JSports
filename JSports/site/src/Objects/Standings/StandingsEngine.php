@@ -9,6 +9,7 @@ namespace FP4P\Component\JSports\Site\Objects\Standings;
 
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseInterface;
+use Joomla\Database\ParameterType;
 use FP4P\Component\JSports\Administrator\Table\StandingsTable;
 use FP4P\Component\JSports\Site\Services\DivisionService;
 use FP4P\Component\JSports\Site\Services\ProgramsService;
@@ -21,7 +22,7 @@ class StandingsEngine
     
     public function generateStandings($programid = null) {
         
-        if (!$result = $this->flushDatabase()) {
+        if (!$result = $this->flushDatabase($programid)) {
             echo "ERROR:  Isseus flushing the standings database\n";
         }
         
@@ -138,26 +139,24 @@ on tempa.teamid = tempb.teamid and tempa.programid = tempb.programid
     /**
      * This function will clean out the standings database for active/pending programs.s
      */
-    private function flushDatabase() {
+    private function flushDatabase(int $programid): bool
+    {
+        echo "StandingsEngine:  Flushing Standings Table for program " . $programid . " - START<br/>\n";
         
-        echo "StandingsEngine:  Flushing Standings Table - START". "<br/>\n";;
         $db = Factory::getContainer()->get(DatabaseInterface::class);
-        $query = $db->getQuery(true);
         
-        // delete all custom keys for user 1001.
-        //        $conditions = array(
-        //          $db->quoteName('1') . ' like "1"',
-        //    );
-        
-        $query->delete($db->quoteName('#__jsports_standings'));
-        $query->where('1');
+        $query = $db->getQuery(true)
+        ->delete($db->quoteName('#__jsports_standings'))
+        ->where($db->quoteName('programid') . ' = :programid')
+        ->bind(':programid', $programid, ParameterType::INTEGER);
         
         $db->setQuery($query);
-        
         $result = $db->execute();
-        echo "StandingsEngine:  Result = " . $result . "<br/>\n";
-        echo "StandingsEngine:  Flushing Standings Table - END". "<br/>\n";;
-        return $result;
+        
+        echo "StandingsEngine:  Rows deleted = " . $db->getAffectedRows() . "<br/>\n";
+        echo "StandingsEngine:  Flushing Standings Table - END<br/>\n";
+        
+        return (bool) $result;
     }
     
 }
