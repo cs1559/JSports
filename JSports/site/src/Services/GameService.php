@@ -25,6 +25,8 @@ use Joomla\CMS\Component\ComponentHelper;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 
+
+
 class GameService
 {
     
@@ -429,4 +431,131 @@ class GameService
         return $db->loadObjectList();
             
     }
+    
+
+    /**
+     * Head-to-head record vs every team currently in the team's division,
+     * broken down by program. Opponents never played return one row with
+     * program = 'Never played'.
+     *
+     * @param   int  $teamId            Team to report on
+     * @param   int  $currentProgramId  Program that defines the current division
+     *
+     * @return  array  List of row objects
+     */
+    public static function getHeadToHead(int $teamId, int $currentProgramId): array
+    {
+        $db = Factory::getContainer()->get(DatabaseInterface::class);
+        
+        // Current division-mates
+        $cur = $db->getQuery(true)
+        ->select('DISTINCT ' . $db->quoteName('m2.teamid'))
+        ->from($db->quoteName('#__jsports_map', 'm1'))
+        ->innerJoin(
+            $db->quoteName('#__jsports_map', 'm2'),
+            $db->quoteName('m2.programid') . ' = ' . $db->quoteName('m1.programid')
+            . ' AND ' . $db->quoteName('m2.divisionid') . ' = ' . $db->quoteName('m1.divisionid')
+            . ' AND ' . $db->quoteName('m2.published') . ' = 1'
+            . ' AND ' . $db->quoteName('m2.teamid') . ' <> ' . $db->quoteName('m1.teamid')
+            )
+            ->where($db->quoteName('m1.teamid') . ' = :teamid1')
+            ->where($db->quoteName('m1.programid') . ' = :programid')
+            ->where($db->quoteName('m1.published') . ' = 1');
+            
+            // Games where the team was home
+            $home = $db->getQuery(true)
+            ->select([
+                $db->quoteName('g.programid'),
+                $db->quoteName('g.awayteamid', 'oppid'),
+                $db->quoteName('g.hometeamscore', 'rf'),
+                $db->quoteName('g.awayteamscore', 'ra'),
+            ])
+            ->from($db->quoteName('#__jsports_games', 'g'))
+            ->where($db->quoteName('g.hometeamid') . ' = :teamid2')
+            ->where($db->quoteName('g.gamestatus') . ' = ' . $db->quote('C'))
+            ->where($db->quoteName('g.leaguegame') . ' = 1');
+            
+            // Games where the team was away
+            $away = $db->getQuery(true)
+            ->select([
+                $db->quoteName('g.programid'),
+                $db->quoteName('g.hometeamid', 'oppid'),
+                $db->quoteName('g.awayteamscore', 'rf'),
+                $db->quoteName('g.hometeamscore', 'ra'),
+            ])
+            ->from($db->quoteName('#__jsports_games', 'g'))
+            ->where($db->quoteName('g.awayteamid') . ' = :teamid3')
+            ->where($db->quoteName('g.gamestatus') . ' = ' . $db->quote('C'))
+            ->where($db->quoteName('g.leaguegame') . ' = 1');
+            
+            // Results vs each opponent, per program
+            $results = $db->getQuery(true)
+            ->select([
+                $db->quoteName('t.oppid'),
+                $db->quoteName('t.programid'),
+                'COUNT(*) AS ' . $db->quoteName('gp'),
+                'SUM(t.rf > t.ra) AS ' . $db->quoteName('wins'),
+                'SUM(t.rf < t.ra) AS ' . $db->quoteName('losses'),
+                'SUM(t.rf = t.ra) AS ' . $db->quoteName('ties'),
+                'SUM(t.rf) AS ' . $db->quoteName('runs_scored'),
+                'SUM(t.ra) AS ' . $db->quoteName('runs_allowed'),
+            ])
+            ->from('(' . $home . ' UNION ALL ' . $away . ') AS ' . $db->quoteName('t'))
+            ->group([$db->quoteName('t.oppid'), $db->quoteName('t.programid')]);
+            
+            // Outer query
+            $query = $db->getQuery(true)
+            ->select([
+                $db->quoteName('tm.id', 'teamid'),
+                $db->quoteName('tm.name', 'team'),
+                $db->quoteName('o.id', 'opponentid'),
+                $db->quoteName('o.name', 'opponent'),
+                $db->quoteName('p.id', 'programid'),
+                'COALESCE(' . $db->quoteName('p.name') . ', ' . $db->quote('Never played') . ') AS ' . $db->quoteName('program'),
+                'COALESCE(r.gp, 0) AS ' . $db->quoteName('gp'),
+                'COALESCE(r.wins, 0) AS ' . $db->quoteName('wins'),
+                'COALESCE(r.losses, 0) AS ' . $db->quoteName('losses'),
+                'COALESCE(r.ties, 0) AS ' . $db->quoteName('ties'),
+                "CONCAT(COALESCE(r.wins, 0), '-', COALESCE(r.losses, 0), '-', COALESCE(r.ties, 0)) AS " . $db->quoteName('record'),
+                'COALESCE(r.runs_scored, 0) AS ' . $db->quoteName('runs_scored'),
+                'COALESCE(r.runs_allowed, 0) AS ' . $db->quoteName('runs_allowed'),
+                'COALESCE(r.runs_scored - r.runs_allowed, 0) AS ' . $db->quoteName('run_diff'),
+                'ROUND((r.runs_scored - r.runs_allowed) / r.gp, 2) AS ' . $db->quoteName('avg_run_diff_per_game'),
+            ])
+            ->from('(' . $cur . ') AS ' . $db->quoteName('cur'))
+            ->innerJoin(
+                $db->quoteName('#__jsports_teams', 'o'),
+                $db->quoteName('o.id') . ' = ' . $db->quoteName('cur.teamid')
+                )
+                ->innerJoin(
+                    $db->quoteName('#__jsports_teams', 'tm'),
+                    $db->quoteName('tm.id') . ' = :teamid4'
+                    )
+                    ->leftJoin(
+                        '(' . $results . ') AS ' . $db->quoteName('r'),
+                        $db->quoteName('r.oppid') . ' = ' . $db->quoteName('cur.teamid')
+                        )
+                        ->leftJoin(
+                            $db->quoteName('#__jsports_programs', 'p'),
+                            $db->quoteName('p.id') . ' = ' . $db->quoteName('r.programid')
+                            )
+                            ->order([
+                                $db->quoteName('o.name'),
+                                $db->quoteName('p.programstart') . ' IS NULL',
+                                $db->quoteName('p.programstart') . ' DESC',
+                            ]);
+                            
+                            // Bind on the OUTER query only -- bindings on subqueries are not
+                            // carried over when they are cast to strings.
+                            $query->bind(':teamid1', $teamId, ParameterType::INTEGER)
+                            ->bind(':teamid2', $teamId, ParameterType::INTEGER)
+                            ->bind(':teamid3', $teamId, ParameterType::INTEGER)
+                            ->bind(':teamid4', $teamId, ParameterType::INTEGER)
+                            ->bind(':programid', $currentProgramId, ParameterType::INTEGER);
+                            
+                            $db->setQuery($query);
+                            
+                            return $db->loadObjectList();
+    }
+    
 }
