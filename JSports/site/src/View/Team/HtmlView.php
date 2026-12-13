@@ -1,6 +1,6 @@
 <?php
 /**
- * @package     JSports.Site
+ * @package     JSports.Site 
  * @subpackage  com_jsports
  * @copyright   Copyright (C) 2023-2026 Chris Strieter
  * @license     GNU/GPLv2 or later, see http://www.gnu.org/licenses/gpl-2.0.html
@@ -27,20 +27,20 @@ use FP4P\Component\JSports\Administrator\Table\ProgramsTable;
 class HtmlView extends BaseHtmlView
 {
     /**
-     * 
+     *
      * @var TeamsTable
      */
-    protected $item;  
-    
+    protected $item;
+
     protected $programs;
     /**
-     * 
+     *
      * @var ProgramsTable
      */
     protected $recentprogram;
     /**
      * This variable is an array of objects that correspond to the Rosters table for a specific classification type (P)
-     * 
+     *
      * @var array
      */
     protected $rosterplayers;
@@ -48,7 +48,7 @@ class HtmlView extends BaseHtmlView
      * This variable is an array of objects that correspond to the Rosters table for a specific classification type (S)
      *
      * @var array
-     */ 
+     */
     protected $rosterstaff;
     /**
      * Flag to determine if the user can edit the team profile.
@@ -60,6 +60,7 @@ class HtmlView extends BaseHtmlView
      * @var array
      */
     protected $standings;
+    protected $head2headdata;
     /**
      * Flat to indicate if the user can see the team's roster
      * @var boolean
@@ -86,18 +87,43 @@ class HtmlView extends BaseHtmlView
      */
     protected $programid;
     /**
-     * 
+     *
      * @var boolean
      */
     protected $canEditTournamentFlag = false;
     /**
      * Flag to indicate whether or not the team profile attribtues are enabled and editable by team admins.  This is set
      * at the component options level.
-     * 
+     *
      * @var boolean
      */
     protected $attributesenabled = false;
-    
+
+    /**
+     * Properties assigned in display() that were previously created dynamically.
+     * Declaring them avoids PHP 8.2+ "creation of dynamic property" deprecations.
+     */
+    protected $data;
+    protected $state;
+    protected $form;
+    protected $games;
+    protected $programstats;
+    protected $profilemenu = '';
+    protected $teamlogo;
+    protected $canEditAttributes = false;
+
+    /**
+     * Summary card data for the team profile header.  NULL when the team is not
+     * found in the current program's standings.
+     *
+     * Keys: program, division, wins, losses, ties, record, points, rank,
+     *       teamcount, gamesplayed, rundiff, avgrundiff (float|null),
+     *       nextgame (object|null)
+     *
+     * @var array|null
+     */
+    protected $summary = null;
+
     /**
      * Execute and display a template script.
      *
@@ -107,13 +133,14 @@ class HtmlView extends BaseHtmlView
      */
     public function display($tpl = null)
     {
-        /** @var \FP4P\Component\JSports\Site\Model\TeamsModel $model */  
+        /** @var \FP4P\Component\JSports\Site\Model\TeamsModel $model */
         $model = $this->getModel();
-        
+
         $this->data                     = $model->getData();
         $this->state                    = $model->getState();
         $this->item                     = $model->getItem();
         $this->standings                = $model->standings;
+        $this->head2headdata            = $model->head2head;
         $this->programs                 = $model->programs;
         $this->programstats             = $model->recordhistory;
         $this->recentprogram            = $model->recentprogram;
@@ -126,9 +153,9 @@ class HtmlView extends BaseHtmlView
         $this->programid                = $model->recentprogram->id;
         $this->form                     = $this->getModel()->getForm($this->item,true);
         $this->teamid                   = $this->data->id;
-        
+
         $this->form->bind($this->item);
-        
+
         $context = array('teamid' => $this->data->id,
             'ownerid' => $this->data->ownerid,
             'programid' => $model->recentprogram->id
@@ -140,54 +167,55 @@ class HtmlView extends BaseHtmlView
         if (!$this->canEdit) {
             TeamService::hit($this->data->id);
         }
-        
+
         $this->active = TeamService::isActive($this->data->id);
-        
+
         // Retrieve the directory for this teams logo
         $params = ComponentHelper::getParams('com_jsports');
         $logodir = $params->get('logodir');
         $this->attributesenabled = $params->get('enableattributes');
-        
+
         if (isset($this->standings[0])) {
             $this->divisionname = $this->standings[0]['divisionname'];
         } else {
             $this->divisionname = "Not Available";
         }
-        
+
         /** Get the PROFILE MENU if the current user can edit the profile */
         if ($this->canEdit) {
             $this->profilemenu = Html::getTeamProfileMenu($this->data->id, "");
         }
-        
+
         //@TODO  This default logo needs to be configurable
         $defaultlogo = '/media/com_jsports/images/swibl-square-logo.png';
-        // Test for NULL to avoid deprecated error with strlen
-        if (!is_null($this->data->logo)) {
-            if (strlen($this->data->logo) > 0) {
-                $this->teamlogo = $logodir . "/Teamid-" . $this->data->id . "/" . $this->data->logo;
-                if (!file_exists(JPATH_SITE . $this->teamlogo)) {
-                    $this->teamlogo = $defaultlogo;
-                }
-            } 
-        } else {
-            $this->teamlogo = $defaultlogo;
+        $this->teamlogo = $defaultlogo;
+        // Previously an empty-string logo left $this->teamlogo unset; default first, then override.
+        $logo = trim((string) ($this->data->logo ?? ''));
+        if ($logo !== '') {
+            $candidate = $logodir . "/Teamid-" . $this->data->id . "/" . $logo;
+            if (file_exists(JPATH_SITE . $candidate)) {
+                $this->teamlogo = $candidate;
+            }
         }
 
-        /** 
-         * If the user is NOT a coach do not show the teams contact information - unless the team explicitly set the 
+        /**
+         * If the user is NOT a coach do not show the teams contact information - unless the team explicitly set the
          * show contact info attribute on the profile.
          */
         if (!SecurityService::isCoach() && !$this->data->showcontactinfo) {
             $this->data->contactphone = 'Unavailable';
             $this->data->contactemail = 'Unavailable';
         }
-        
+
+        /** Build the summary card data */
+        $this->summary = $this->buildSummary();
+
          // Check for errors.
         if (count($errors = $model->getErrors()))
         {
             throw new GenericDataException(implode("\n", $errors), 500);
-        }    
-  
+        }
+
         $document = Factory::getApplication()->getDocument();
         $wa = $this->getDocument()->getWebAssetManager();
         $wa->getRegistry()->addExtensionRegistryFile('com_jsports');
@@ -196,8 +224,91 @@ class HtmlView extends BaseHtmlView
         $document->addScriptOptions('com_jsports.phone', [
             'selector' => $phoneSelector
         ]);
-        
+
         return parent::display($tpl);
     }
-}
 
+    /**
+     * Builds the data used by the summary cards at the top of the team profile.
+     *
+     * @return array|null  NULL if the team is not in the current standings.
+     */
+    protected function buildSummary(): ?array
+    {
+        $standings = is_array($this->standings) ? $this->standings : [];
+        $teamId    = (int) $this->data->id;
+
+        $me   = null;
+        $rank = null;
+        foreach (array_values($standings) as $i => $row) {
+            if ((int) $row['teamid'] === $teamId) {
+                $me   = $row;
+                $rank = $i + 1;
+                break;
+            }
+        }
+
+        if ($me === null) {
+            return null;
+        }
+
+        $wins   = (int) $me['wins'];
+        $losses = (int) $me['losses'];
+        $ties   = (int) $me['ties'];
+
+        $gamesPlayed = $wins + $losses + $ties;
+        $runDiff     = (int) $me['runsscored'] - (int) $me['runsallowed'];
+
+        return [
+            'program'   => (string) ($this->recentprogram->name ?? ''),
+            'division'  => (string) ($me['divisionname'] ?? ''),
+            'wins'      => $wins,
+            'losses'    => $losses,
+            'ties'      => $ties,
+            'record'    => $wins . '-' . $losses . '-' . $ties,
+            'points'    => (int) ($me['points'] ?? 0),
+            'rank'      => $rank,
+            'teamcount' => count($standings),
+            'gamesplayed' => $gamesPlayed,
+            'rundiff'   => $runDiff,
+            // NULL when no games have been played
+            'avgrundiff' => $gamesPlayed > 0 ? round($runDiff / $gamesPlayed, 1) : null,
+            'nextgame'  => $this->findNextGame(),
+        ];
+    }
+
+    /**
+     * Returns the next scheduled game on or after today (site timezone), or NULL.
+     *
+     * @return object|null
+     */
+    protected function findNextGame()
+    {
+        if (empty($this->games)) {
+            return null;
+        }
+
+        // Use the site's configured timezone so "today" doesn't roll over early (server/UTC time).
+        $tz    = new \DateTimeZone(Factory::getApplication()->get('offset', 'UTC'));
+        $today = (new \DateTime('now', $tz))->format('Y-m-d');
+
+        $next = null;
+        foreach ($this->games as $game) {
+            // @TODO Confirm 'S' is the status code for scheduled (unplayed) games.
+            if ($game->gamestatus !== 'S') {
+                continue;
+            }
+            $date = substr((string) $game->gamedate, 0, 10);
+            if ($date < $today) {
+                continue;
+            }
+            // Don't assume the games list is sorted; keep the earliest date/time.
+            if ($next === null
+                || $date . ' ' . $game->gametime < substr((string) $next->gamedate, 0, 10) . ' ' . $next->gametime) {
+                $next = $game;
+            }
+        }
+
+        return $next;
+    }
+}

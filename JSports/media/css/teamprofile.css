@@ -1,4 +1,3 @@
-
 @import url("jsports.css");
 
 .teamprofile-header-container {
@@ -46,6 +45,58 @@
 	/* color: red; */
 }
 
+.alert-info {
+	background-color: lightyellow !important;
+}
+
+/* ---------- Page navigation ---------- */
+
+html {
+	scroll-behavior: smooth;
+}
+
+/* Keep section headings from hiding under the sticky page-link bar */
+.teamprofile-section h3[id] {
+	scroll-margin-top: 70px;
+}
+
+/* Small "Top" pill - used in the page-link bar AND at the end of each section.
+   ".btn.pagelink-top" outranks Bootstrap's ".btn" regardless of load order. */
+.btn.pagelink-top {
+	--bs-btn-font-size: 0.7rem;
+	--bs-btn-padding-y: 0.1rem;
+	--bs-btn-padding-x: 0.5rem;
+	font-size: 0.7rem;
+	padding: 0.1rem 0.5rem;
+	line-height: 1.2;
+}
+
+/* Right-aligned holder for the Top pill at the end of each section */
+.teamprofile-section-footer {
+	text-align: right;
+	margin: 0.25rem 0 1rem;
+}
+
+/* ---------- Schedule ---------- */
+
+.schedule-download-icon {
+	float: right;
+}
+
+/* ---------- Summary cards ---------- */
+
+.teamprofile-summary .card {
+	min-height: 90px;
+}
+
+/* ---------- Head to Head ---------- */
+
+.teamprofile-table-wrapper tr.h2h-group-start td {
+	border-top: 2px solid #ccc;
+}
+
+/* ---------- Responsive breakpoints ---------- */
+
 @media all and (min-width:960px) and (max-width: 1024px) {
   /* put your css styles in here */
 }
@@ -72,8 +123,4 @@
 
 @media all and (min-width:0px) and (max-width: 320px) {
   /* put your css styles in here */
-}
-
-.alert-info {
-	background-color: lightyellow !important;
 }

@@ -78,6 +78,10 @@ class TeamModel extends FormModel
      */
     protected $standings;
     /**
+     * 
+     */
+    protected $head2head;
+    /**
      * @var boolean
      */
     protected $canSeeRoster = false;
@@ -182,6 +186,7 @@ class TeamModel extends FormModel
 
         $this->standings = StandingsService::getProgramStandings(
             $this->recentprogram->id, $flag, $divisionid);
+        $this->head2head = GameService::getHeadToHead($id, $recentprogramid);
         
         $gsvc = new GameService();
         $this->games = $gsvc->getTeamSchedule($id, $recentprogramid);

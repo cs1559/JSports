@@ -44,13 +44,20 @@ $document->setTitle(Text::_('COM_JSPORTS_TEAMPROFILE_PAGE_TITLE'));
 if (!$this->recentprogram->publishstandings) {
     $showstandings = false;
 }
+
+// "Top" link - defined once so every instance is identical
+$topLabel = Text::_('COM_JSPORTS_PAGELINK_TOP');
+$topLink  = '<a class="btn btn-outline-secondary rounded-pill text-nowrap pagelink-top" href="#teamprofile-top" title="'
+          . $this->escape($topLabel) . '"><span class="fa fa-solid fa-arrow-up" aria-hidden="true"></span> '
+          . $this->escape($topLabel) . '</a>';
 ?>
+
 
 <?php
    echo AdsManager::renderCampaign('teamprofile-top');
 ?>
 
-<div class="container">
+<div class="container" id="teamprofile-top">
 	<form
 		action="<?php echo Route::_('index.php?option=com_jsports&view=team&id=' . $this->data->id); ?>"
 		method="post" name="profileform" id="profile-form"
@@ -90,7 +97,6 @@ if (!$this->recentprogram->publishstandings) {
 			<div class="teamprofile-section container">  <!--  LOGO/General Data -->
 				<div class="row">
 					<div class="teamprofile-logo col-lg-3 text-center">
-<!-- 						<img class="img-responsive" src="<?php echo $this->teamlogo;?>?t=<?php echo time(); ?>?>" /> -->
  <img class="img-fluid" alt="<?php echo $this->escape($this->data->name); ?> logo"
      src="<?php echo $this->teamlogo; ?>?v=<?php echo @filemtime(JPATH_ROOT . '/' . ltrim($this->teamlogo, '/')) ?: 1; ?>" />
      
@@ -102,7 +108,7 @@ if (!$this->recentprogram->publishstandings) {
 							<strong>City/State:</strong>&nbsp;<?php echo $this->data->city . ", " . $this->data->state; ?><br />
 						<?php } ?>
 						<strong>Contact Phone:</strong>&nbsp;<?php echo $this->data->contactphone; ?><br />
-						<strong>Contact Email: </strong>&nbsp;<?php echo $this->data->contactemail; ?><br />
+						<strong>Contact Email: </strong>&nbsp;<?php echo HTMLHelper::_('email.cloak', $this->data->contactemail); ?><br />
 						<strong>Website: </strong>&nbsp;
 						<?php
 						$website = trim((string) ($this->data->websiteurl ?? ''));
@@ -136,17 +142,102 @@ if (!$this->recentprogram->publishstandings) {
 				</div>
 			</div>   <!--  end of section -->
 
-<?php if ($showlinks) { ?>
-    		<div id="bookmarks">Page Links:
-    			<a href="#teamstaff">Team Staff</a> |
-    			<a href="#divisionstandings">Division Standings</a> |
-    			<a href="#head2head">Head to Head Data</a> |
-    			<a href="#teamstats">Team Stats</a> |
-    			<a href="#schedule">Schedule</a> |
-    			<a href="#roster">Roster</a>
-    		</div>
-<?php } ?>
-    		
+<?php if ($showlinks) :
+    $pageLinks = ['teamstaff' => Text::_('COM_JSPORTS_PAGELINK_STAFF')];
+    if ($showstandings) {
+        $pageLinks['divisionstandings'] = Text::_('COM_JSPORTS_PAGELINK_STANDINGS');
+        $pageLinks['head2head']         = Text::_('COM_JSPORTS_PAGELINK_HEAD2HEAD');
+    }
+    $pageLinks['teamstats'] = Text::_('COM_JSPORTS_PAGELINK_STATS');
+    $pageLinks['schedule']  = Text::_('COM_JSPORTS_PAGELINK_SCHEDULE');
+    $pageLinks['roster']    = Text::_('COM_JSPORTS_PAGELINK_ROSTER');
+?>
+<nav id="bookmarks" class="teamprofile-pagelinks sticky-top bg-body py-2 mb-3 border-bottom"
+     aria-label="<?php echo Text::_('COM_JSPORTS_PAGELINKS'); ?>">
+  <div class="d-flex flex-nowrap align-items-center gap-2 overflow-auto">
+    <?php foreach ($pageLinks as $anchor => $label) : ?>
+      <a class="btn btn-sm btn-outline-primary rounded-pill text-nowrap" href="#<?php echo $anchor; ?>"><?php echo $label; ?></a>
+    <?php endforeach; ?>
+    <span class="ms-auto"><?php echo $topLink; ?></span>
+  </div>
+</nav>
+<?php endif; ?>
+
+<?php if ($this->summary && $showstandings) : $s = $this->summary; ?>
+<div class="teamprofile-summary my-3">
+  <div class="text-muted small mb-2">
+    <?php echo Text::_('COM_JSPORTS_SUMMARY_BASEDON'); ?>
+    <strong><?php echo $this->escape($s['program']); ?></strong>
+    <?php if ($s['division'] !== '') : ?>
+      &middot; <?php echo $this->escape($s['division']); ?>
+    <?php endif; ?>
+  </div>
+
+  <div class="row g-2 text-center">
+    <div class="col-6 col-md-3">
+      <div class="card h-100 p-2 d-flex flex-column">
+        <small class="text-muted">Record</small>
+        <div class="flex-grow-1 d-flex align-items-center justify-content-center">
+          <span class="fs-4 fw-bold"><?php echo $s['record']; ?></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <div class="card h-100 p-2 d-flex flex-column">
+        <small class="text-muted">Division Rank</small>
+        <div class="flex-grow-1 d-flex align-items-center justify-content-center">
+          <?php if ($s['gamesplayed'] === 0) : ?>
+            <span class="fs-4 fw-bold text-muted">N/A</span>
+          <?php else : ?>
+            <span class="fs-4 fw-bold"><?php echo $s['rank'] . ' of ' . $s['teamcount']; ?></span>
+          <?php endif; ?>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <div class="card h-100 p-2 d-flex flex-column">
+        <small class="text-muted">Run Diff</small>
+        <div class="flex-grow-1 d-flex align-items-center justify-content-center">
+          <span class="fs-4 fw-bold <?php echo $s['rundiff'] >= 0 ? 'text-success' : 'text-danger'; ?>">
+            <?php echo ($s['rundiff'] > 0 ? '+' : '') . $s['rundiff']; ?>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <div class="card h-100 p-2 d-flex flex-column">
+        <small class="text-muted">Avg Run Diff / Game</small>
+        <div class="flex-grow-1 d-flex align-items-center justify-content-center">
+          <?php if ($s['avgrundiff'] === null) : ?>
+            <span class="fs-4 fw-bold text-muted">N/A</span>
+          <?php else : ?>
+            <span class="fs-4 fw-bold <?php echo $s['avgrundiff'] >= 0 ? 'text-success' : 'text-danger'; ?>">
+              <?php echo ($s['avgrundiff'] > 0 ? '+' : '') . number_format($s['avgrundiff'], 1); ?>
+            </span>
+          <?php endif; ?>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="teamprofile-nextgame mt-2 small">
+    <strong><?php echo Text::_('COM_JSPORTS_SUMMARY_NEXTGAME'); ?>:</strong>
+    <?php if ($s['nextgame']) : $ng = $s['nextgame']; ?>
+      <?php echo $this->escape($ng->gamedate . ' ' . JSHelper::displayGameTime($ng->gametime)); ?>
+      &ndash; <?php echo $this->escape($ng->name); ?>
+      <?php if (!empty($ng->location)) : ?>
+        <span class="text-muted">(<?php echo $this->escape($ng->location); ?>)</span>
+      <?php endif; ?>
+    <?php else : ?>
+      <span class="text-muted fst-italic"><?php echo Text::_('COM_JSPORTS_SUMMARY_NO_UPCOMING'); ?></span>
+    <?php endif; ?>
+  </div>
+</div>
+<?php endif; ?>
+   		
 			<div class="teamprofile-section container">  <!--  Team Staff Data -->
 				<h3 id="teamstaff"><?php echo Text::_('COM_JSPORTS_PROFILE_STAFF_HEADING'); ?></h3>
 				<hr class="hr-bar">
@@ -177,8 +268,10 @@ if (!$this->recentprogram->publishstandings) {
              	<?php } else {    ?>
              				* See Contact Information above *
              	<?php }?>
+				<div class="teamprofile-section-footer"><?php echo $topLink; ?></div>
 			</div>   <!--  end of section -->
 
+    
 <?php if ($showstandings) { ?>
 
 			<div class="teamprofile-section container">  <!--  Divisional Standings -->
@@ -225,13 +318,9 @@ if (!$this->recentprogram->publishstandings) {
              	<?php } else {    ?>
              				* No Standings Information Available *
              	<?php }?>
+				<div class="teamprofile-section-footer"><?php echo $topLink; ?></div>
+    
 			</div>   <!--  end of section -->
-
-<style>
-.teamprofile-table-wrapper tr.h2h-group-start td {
-    border-top: 2px solid #ccc;
-}
-</style>
 
 <div class="teamprofile-section container">  <!--  Head to Head -->
     <h3 id="head2head"><?php echo Text::_('COM_JSPORTS_PROFILE_HEAD2HEAD'); ?>&nbsp;</h3>
@@ -287,6 +376,8 @@ foreach ($this->head2headdata as $head2headitem) {
     <?php } else { ?>
         * No Head to Head information available *
     <?php } ?>
+				<div class="teamprofile-section-footer"><?php echo $topLink; ?></div>
+    
 </div>   <!--  end of section -->
 
 <?php } ?>
@@ -340,6 +431,7 @@ foreach ($this->head2headdata as $head2headitem) {
                             </tbody>
 							</table>
 						</div>
+				<div class="teamprofile-section-footer"><?php echo $topLink; ?></div>
 			</div>  <!--  end of section  -->
 
 			<!--  SCHEDULE SECTION -->
@@ -347,7 +439,7 @@ foreach ($this->head2headdata as $head2headitem) {
 				<h3 id="schedule">Schedule - <?php echo $this->recentprogram->name; ?>
 				<?php if ($downloadschedule) { ?>
 						<a href="<?php echo Route::_('index.php?option=com_jsports&task=team.downloadSchedule&tmpl=component&teamid=' . $this->teamid . '&programid=' . $this->programid);?>" target="new" title="Download as CSV" download>
-							<span class="fa fa-solid fa-download fa-sm mt-4 me-2" aria-hidden="true" style="float: right;"></span>
+							<span class="fa fa-solid fa-download fa-sm mt-4 me-2 schedule-download-icon" aria-hidden="true"></span>
 						</a>
 				<?php } ?>
 				</h3>
@@ -381,7 +473,9 @@ foreach ($this->head2headdata as $head2headitem) {
     										<br/>
     										<span class="game-location"><?php echo $game->location; ?></span>
 										</td>
-										<td><?php echo GameService::getWinLoss($this->data->id,$game); ?></td>
+										<?php $wl = GameService::getWinLoss($this->data->id, $game);
+$cls = ['W' => 'bg-success', 'L' => 'bg-danger', 'T' => 'bg-secondary'][substr($wl, 0, 1)] ?? ''; ?>
+<td><?php echo $cls ? "<span class=\"badge $cls\">$wl</span>" : $wl; ?></td>
 										<td><?php echo $game->awayteamscore; ?></td>
 										<td><?php echo $game->hometeamscore; ?></td>
 										<td><?php echo $game->gamestatus; ?></td>
@@ -392,6 +486,7 @@ foreach ($this->head2headdata as $head2headitem) {
 								<span class="game-legend"><?php echo Text::_('COM_JSPORTS_GAME_LEGEND'); ?></span>
 								<br/>
 						</div>
+				<div class="teamprofile-section-footer"><?php echo $topLink; ?></div>
 			</div>  <!--  end of section  -->
 
 			<!-- ROSTER SECTION -->
@@ -434,6 +529,7 @@ foreach ($this->head2headdata as $head2headitem) {
              	
              	
              	?>
+				<div class="teamprofile-section-footer"><?php echo $topLink; ?></div>
 			</div>   <!--  end of section -->
 
 
