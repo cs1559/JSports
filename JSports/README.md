@@ -56,6 +56,6 @@ GNU/GPLv2, see [http://www.gnu.org/licenses/gpl-2.0.html](http://www.gnu.org/lic
 # Contact
 
 Developer:
-Chris Stireter - chris@swibl.org
+Chris Strieter - chris@swibl.org
 
 Project Link:  [https://github.com/cs1559/JSports](https://github.com/cs1559/JSports)
