@@ -90,7 +90,10 @@ if (!$this->recentprogram->publishstandings) {
 			<div class="teamprofile-section container">  <!--  LOGO/General Data -->
 				<div class="row">
 					<div class="teamprofile-logo col-lg-3 text-center">
-						<img class="img-responsive" src="<?php echo $this->teamlogo;?>?t=<?php echo time(); ?>?>" />
+<!-- 						<img class="img-responsive" src="<?php echo $this->teamlogo;?>?t=<?php echo time(); ?>?>" /> -->
+ <img class="img-fluid" alt="<?php echo $this->escape($this->data->name); ?> logo"
+     src="<?php echo $this->teamlogo; ?>?v=<?php echo @filemtime(JPATH_ROOT . '/' . ltrim($this->teamlogo, '/')) ?: 1; ?>" />
+     
 					</div>
 					<div class="teamprofile-info col-lg-5">
 						<strong>Team ID:</strong>&nbsp;<?php echo $this->data->id; ?><br /> 
@@ -102,13 +105,18 @@ if (!$this->recentprogram->publishstandings) {
 						<strong>Contact Email: </strong>&nbsp;<?php echo $this->data->contactemail; ?><br />
 						<strong>Website: </strong>&nbsp;
 						<?php
-						if (!is_null($this->data->websiteurl)) {
-    						if (strlen($this->data->websiteurl) > 5) {
-    						      echo $this->data->websiteurl; 
-    						}
-						} else {
-						    echo 'N/A';
-						}
+						$website = trim((string) ($this->data->websiteurl ?? ''));
+						if ($website !== '') {
+						    // Add a scheme if the user entered something like "www.myteam.com"
+						    $href = preg_match('#^https?://#i', $website) ? $website : 'https://' . $website;
+						    ?>
+                            <a href="<?php echo htmlspecialchars($href, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer">
+                                <?php echo htmlspecialchars($website, ENT_QUOTES, 'UTF-8'); ?>
+                            </a>
+                            <?php
+                        } else {
+                            echo 'N/A';
+                        }
 					   ?><br />
 						      					
 					</div>
@@ -132,6 +140,7 @@ if (!$this->recentprogram->publishstandings) {
     		<div id="bookmarks">Page Links:
     			<a href="#teamstaff">Team Staff</a> |
     			<a href="#divisionstandings">Division Standings</a> |
+    			<a href="#head2head">Head to Head Data</a> |
     			<a href="#teamstats">Team Stats</a> |
     			<a href="#schedule">Schedule</a> |
     			<a href="#roster">Roster</a>
@@ -147,8 +156,8 @@ if (!$this->recentprogram->publishstandings) {
             				<table class="table">
             					<thead>
             						<tr>
-            							<th scope="col"><?php Text::_('COM_JSPORTS_NAME'); ?></th>
-            							<th scope="col"><?php Text::_('COM_JSPORTS_ROLE'); ?></th>
+            							<th scope="col"><?php echo Text::_('COM_JSPORTS_NAME'); ?></th>
+            							<th scope="col"><?php echo Text::_('COM_JSPORTS_ROLE'); ?></th>
             						</tr>
             					</thead>
             					<tbody>
@@ -214,9 +223,71 @@ if (!$this->recentprogram->publishstandings) {
                             </table>
                         </div>
              	<?php } else {    ?>
-             				* See Contact Information above *
+             				* No Standings Information Available *
              	<?php }?>
 			</div>   <!--  end of section -->
+
+<style>
+.teamprofile-table-wrapper tr.h2h-group-start td {
+    border-top: 2px solid #ccc;
+}
+</style>
+
+<div class="teamprofile-section container">  <!--  Head to Head -->
+    <h3 id="head2head"><?php echo Text::_('COM_JSPORTS_PROFILE_HEAD2HEAD'); ?>&nbsp;</h3>
+    <hr class="hr-bar">
+    NOTE: <?php echo Text::_('COM_JSPORTS_PROFILE_HEAD2HEAD_FOOTNOTE'); ?><br/>
+
+    <?php if (!empty($this->head2headdata)) { ?>
+        <div class="teamprofile-table-wrapper">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope="col"><?php echo Text::_('COM_JSPORTS_TEAMNAME'); ?></th>
+                        <th scope="col">Program</th>
+                        <th scope="col">W</th>
+                        <th scope="col">L</th>
+                        <th scope="col">T</th>
+                        <th scope="col">RA</th>
+                        <th scope="col">RS</th>
+                        <th scope="col">Run Diff</th>
+                        <th scope="col">Avg Run Diff</th>
+                    </tr>
+                </thead>
+<tbody>
+<?php
+$prevOpponentId = -1;
+
+foreach ($this->head2headdata as $head2headitem) {
+    $currOpponentId = (int) $head2headitem->opponentid;
+    $isNewOpponent  = ($currOpponentId !== $prevOpponentId);
+    $prevOpponentId = $currOpponentId;
+?>
+    <tr<?php echo $isNewOpponent ? ' class="h2h-group-start"' : ''; ?>>
+        <td>
+            <?php if ($isNewOpponent) { ?>
+                <a href="<?php echo Route::_('index.php?option=com_jsports&view=team&id=' . $currOpponentId); ?>">
+                    <?php echo htmlspecialchars($head2headitem->opponent); ?>
+                </a>
+            <?php } ?>
+        </td>
+        <td><?php echo $head2headitem->program; ?></td>
+        <td><?php echo $head2headitem->wins; ?></td>
+        <td><?php echo $head2headitem->losses; ?></td>
+        <td><?php echo $head2headitem->ties; ?></td>
+        <td><?php echo $head2headitem->runs_allowed; ?></td>
+        <td><?php echo $head2headitem->runs_scored; ?></td>
+        <td><?php echo $head2headitem->run_diff; ?></td>
+        <td><?php echo $head2headitem->avg_run_diff_per_game; ?></td>
+    </tr>
+<?php } ?>
+</tbody>
+            </table>
+        </div>
+    <?php } else { ?>
+        * No Head to Head information available *
+    <?php } ?>
+</div>   <!--  end of section -->
 
 <?php } ?>
 			<div class="teamprofile-section container">
@@ -244,8 +315,8 @@ if (!$this->recentprogram->publishstandings) {
                             <tr>
 											<td><a
 												href="<?php
-
-                                echo Route::_('index.php?option=com_jsports&view=schedules&teamid=' . $item->teamid . '&programid=' . $item->programid);
+												echo Route::_('index.php?option=com_jsports&view=teamsummary&teamid=' . $item->teamid . '&programid=' . $item->programid);
+// 												echo Route::_('index.php?option=com_jsports&view=schedules&teamid=' . $item->teamid . '&programid=' . $item->programid);
                                 ?>"><?php echo $item->programname; ?></a></td>
 											<td>
 											<?php  
@@ -275,7 +346,7 @@ if (!$this->recentprogram->publishstandings) {
 			<div class="teamprofile-section container">   
 				<h3 id="schedule">Schedule - <?php echo $this->recentprogram->name; ?>
 				<?php if ($downloadschedule) { ?>
-						<a href="index.php?option=com_jsports&task=team.downloadSchedule&tmpl=component&teamid=<?php echo $this->teamid; ?>&programid=<?php echo $this->programid;?>" target="new" title="Download as CSV" download>
+						<a href="<?php echo Route::_('index.php?option=com_jsports&task=team.downloadSchedule&tmpl=component&teamid=' . $this->teamid . '&programid=' . $this->programid);?>" target="new" title="Download as CSV" download>
 							<span class="fa fa-solid fa-download fa-sm mt-4 me-2" aria-hidden="true" style="float: right;"></span>
 						</a>
 				<?php } ?>
@@ -346,7 +417,7 @@ if (!$this->recentprogram->publishstandings) {
                             ?>
                             	<tr>
                             		<td><?php echo $rosteritem->firstname . " " . $rosteritem->lastname; ?> </td>
-                            		<td><?php echo $rosteritem->playernumber; ?>
+                            		<td><?php echo $rosteritem->playernumber; ?></td>
                             	</tr>
                             <?php } ?>
                             
