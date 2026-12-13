@@ -212,6 +212,11 @@ class RegistrationModel extends FormModel
         $app = Application::getInstance();
         
         
+        // New (non-returning) teams get assigned to placeholder team id 0
+        if (empty($data['returningteam'])) {
+            $data['teamid'] = 0;
+        }
+        
         $table = RegistrationService::getRegistrationTable();
         
         // Set default values for certain fields
