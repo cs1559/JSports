@@ -21,8 +21,10 @@ class ReportFactory {
             'sponsorshipclick' => new SponsorshipclickReport(),
             'campaignsclick' => new CampaignsclickReport(),
             'gamescores' => new Gamescores(),
+            'divisionbalance' => new DivisionBalance(),
             default => throw new InvalidArgumentException("Unknown type."),
         };
     }
 }
 
+    

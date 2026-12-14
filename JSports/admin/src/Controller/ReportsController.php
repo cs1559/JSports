@@ -38,6 +38,7 @@ class ReportsController extends BaseController
         $context['reportname'] = $viewmode;
         $context['format'] = $format;
         $context['filters']['programid'] = $programid;
+        $context['filters']['priorprogramid'] = $app->input->getInt('priorprogramid', 0);
                
         $report = ReportFactory::create($viewmode);
         $report->setContext($context);
@@ -86,6 +87,7 @@ class ReportsController extends BaseController
         $context['reportname'] = $viewmode;
         $context['format'] = $format;
         $context['filters']['programid'] = $programid;
+        $context['filters']['priorprogramid'] = $app->input->getInt('priorprogramid', 0);
 
         $filters = $context['filters'];
         

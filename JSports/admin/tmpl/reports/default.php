@@ -39,6 +39,7 @@ $token = $app->getFormToken();
                 <option value="noroster">Roster - Teams with NO Roster</option>
                 <option value="duplicateplayers">Roster - Possible Duplicate Players</option>
                 <option value="rundifferential">Run Differential By Division</option>
+                <option value="divisionbalance">Divisions - Balance Check (uses prior season)</option>
                 <option value="sponsorshipclick">Sponsorship Click Report</option>
                 <option value="campaignsclick">Campaigns Click Report</option>
             </select>
@@ -52,6 +53,19 @@ $token = $app->getFormToken();
                     //foreach ($programs as $id => $name) :
                     foreach ($this->programs as $program) :
                     ?>
+                    <option value="<?php echo (int) $program->id; ?>">
+                        <?php echo htmlspecialchars($program->name, ENT_QUOTES, 'UTF-8'); ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+        </div>
+
+        <!-- Prior program (used by the Division Balance report) -->
+        <div class="col-auto" id="priorprogram-wrap" style="display:none">
+            <label class="form-label">Ratings From</label>
+            <select id="priorprogramid" class="form-select">
+                <option value="0">(Auto - most recent prior program)</option>
+                <?php foreach ($this->programs as $program) : ?>
                     <option value="<?php echo (int) $program->id; ?>">
                         <?php echo htmlspecialchars($program->name, ENT_QUOTES, 'UTF-8'); ?>
                     </option>
@@ -82,12 +96,24 @@ $token = $app->getFormToken();
 </div>
 
 <script>
+// Show the "Ratings From" picker only for the Division Balance report.
+(function () {
+    const vm = document.getElementById('viewmode');
+    const toggle = () => {
+        document.getElementById('priorprogram-wrap').style.display =
+            vm.value === 'divisionbalance' ? '' : 'none';
+    };
+    vm.addEventListener('change', toggle);
+    toggle();
+})();
+
 document.getElementById('previewBtn').addEventListener('click', function(e) {
     e.preventDefault();
 
     const programid = document.getElementById('programid').value;
     const viewmode  = document.getElementById('viewmode').value;
     const rformat   = document.getElementById('rformat').value;
+    const priorprogramid = document.getElementById('priorprogramid').value;
 
     // CSV: do a normal navigation so Content-Disposition triggers download
     if (rformat === 'csv') {
@@ -96,7 +122,8 @@ document.getElementById('previewBtn').addEventListener('click', function(e) {
             '<?php echo $token; ?>': 1,
             programid: programid,
             viewmode: viewmode,
-            rformat: rformat
+            rformat: rformat,
+            priorprogramid: priorprogramid
         });
 
         window.location.href =
@@ -113,7 +140,8 @@ document.getElementById('previewBtn').addEventListener('click', function(e) {
             '<?php echo $token; ?>': 1,
             programid: programid,
             rformat: rformat,
-            viewmode: viewmode
+            viewmode: viewmode,
+            priorprogramid: priorprogramid
         }).toString(),
 
         onSuccess: function(response) {
