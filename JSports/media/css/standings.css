@@ -40,3 +40,159 @@
   padding: .15rem !important;
   font-size: .75rem !important;
 }
+
+/*
+ * Team name column stays pinned on the left while the table is
+ * scrolled sideways (the .jsports-table-wrapper scrolls on small screens).
+ * The cell needs a solid background so the stats slide underneath it.
+ */
+.standings-table .standings-team-cell {
+	position: sticky;
+	left: 0;
+	z-index: 2;
+	background-color: var(--bs-table-bg, #fff);
+	border-right: 1px solid rgba(0, 0, 0, .15);
+}
+
+/* The division heading sits inside the same scrolling wrapper - keep it in view too */
+.jsports-table-wrapper > .standings-division-title {
+	position: sticky;
+	left: 0;
+}
+
+/* Team names are row headers (<th scope="row">) for screen readers - keep them looking like normal cells */
+.standings-table th.standings-team-cell[scope="row"] {
+	font-weight: normal;
+	text-align: left;
+}
+
+.standings-table .standings-points-cell {
+	font-weight: bold;
+}
+
+/* Run differential colors (dark enough to read on the striped rows) */
+.standings-table .standings-diff-positive {
+	color: #146c43;
+	font-weight: 600;
+}
+
+.standings-table .standings-diff-negative {
+	color: #b02a37;
+	font-weight: 600;
+}
+
+.standings-footnote {
+	margin-top: 1rem;
+	font-size: .875rem;
+	font-style: italic;
+	color: #6c757d;
+}
+
+/* "Top" link - matches the team profile page (teamprofile.css).
+   ".btn.pagelink-top" outranks Bootstrap's ".btn" regardless of load order. */
+.btn.pagelink-top {
+	--bs-btn-font-size: 0.7rem;
+	--bs-btn-padding-y: 0.1rem;
+	--bs-btn-padding-x: 0.5rem;
+	font-size: 0.7rem;
+	padding: 0.1rem 0.5rem;
+	line-height: 1.2;
+}
+
+.standings-section-footer {
+	text-align: right;
+	margin: 0.25rem 0 1rem;
+}
+
+/* ---------- Jump to division dropdown ---------- */
+.standings-division-jump {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .5rem;
+	margin-bottom: 1rem;
+}
+
+.standings-division-jump-label {
+	font-weight: bold;
+	white-space: nowrap;
+}
+
+/* Extra class in the selector so this beats Cassiopeia's .form-select width:100% */
+.standings-division-jump .standings-division-select {
+	width: auto;
+	min-width: 14rem;
+	max-width: 100%;
+}
+
+/* Leave a little room above a division when the page jumps to it */
+.jsports-table-wrapper[id^="div"] {
+	scroll-margin-top: 1rem;
+}
+
+/* Brief highlight on the division the user just jumped to.
+   Colors follow the swibl.org palette: the periwinkle used by the site's
+   notice box (.alert-primary, #ccccdd) and the Cassiopeia primary navy (#112855). */
+.standings-division-highlight > .standings-division-title {
+	animation: standings-division-flash 2.5s ease-out;
+	border-radius: .25rem;
+}
+
+.standings-division-highlight > .standings-table {
+	animation: standings-division-outline 2.5s ease-out;
+}
+
+@keyframes standings-division-flash {
+	0%, 40% { background-color: #ccccdd; box-shadow: 0 0 0 .35rem #ccccdd; }
+	100%    { background-color: transparent; box-shadow: 0 0 0 .35rem transparent; }
+}
+
+@keyframes standings-division-outline {
+	0%, 40% { outline: 3px solid var(--cassiopeia-color-primary, #112855); outline-offset: -3px; }
+	100%    { outline: 3px solid transparent; outline-offset: -3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.standings-division-highlight > .standings-division-title,
+	.standings-division-highlight > .standings-table {
+		animation-duration: .01s;
+	}
+}
+
+/* ---------- "How are teams ranked?" note ---------- */
+.standings-rank-note {
+	margin-bottom: 1rem;
+	padding: .5rem .75rem;
+	background-color: var(--template-bg-light, #f0f4fb);
+	border-left: 4px solid var(--cassiopeia-color-primary, #112855);
+	border-radius: .25rem;
+	font-size: .9rem;
+}
+
+.standings-rank-note > summary {
+	cursor: pointer;
+	font-weight: bold;
+	color: var(--cassiopeia-color-primary, #112855);
+}
+
+.standings-rank-note[open] > summary {
+	margin-bottom: .5rem;
+}
+
+.standings-rank-note p,
+.standings-rank-note ol {
+	margin-bottom: .5rem;
+}
+
+.standings-rank-note ol {
+	padding-left: 1.5rem;
+}
+
+@media (max-width: 575.98px) {
+	/* Let long team names wrap instead of pushing the stats off screen */
+	.standings-table .standings-team-cell {
+		white-space: normal;
+		min-width: 9rem;
+		max-width: 45vw;
+	}
+}
