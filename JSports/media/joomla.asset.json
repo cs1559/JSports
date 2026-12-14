@@ -16,6 +16,10 @@
 			"type" : "style",
 			"uri" : "com_jsports/teamprofile.css"
 		}, {
+			"name" : "com_jsports.teamsummary.style",
+			"type" : "style",
+			"uri" : "com_jsports/teamsummary.css"
+		}, {
 			"name" : "com_jsports.registration.style",
 			"type" : "style",
 			"uri" : "com_jsports/registration.css"
