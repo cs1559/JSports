@@ -102,104 +102,6 @@ $gameSub = function (?array $g) : string {
 		</div>
 	</div>
 
-	<!-- SCHEDULE HEALTH BY DIVISION -->
-	<div class="teamprofile-section container">
-		<h3 id="schedule"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_SCHEDULE_HEADING'); ?></h3>
-		<hr class="hr-bar">
-		<p class="ps-note"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_SCHEDULE_NOTE'); ?></p>
-		<div class="teamprofile-table-wrapper">
-			<table class="table teamsummary-table ps-table">
-				<thead>
-					<tr>
-						<th scope="col"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_DIVISION'); ?></th>
-						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_TEAMS'); ?></th>
-						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_SCHEDULED'); ?></th>
-						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_PLAYED'); ?></th>
-						<th scope="col" class="ps-bar-col"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_COMPLETION'); ?></th>
-						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_RAINEDOUT'); ?></th>
-						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_CANCELLED'); ?></th>
-						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_UNREPORTED'); ?></th>
-						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_UPCOMING'); ?></th>
-					</tr>
-				</thead>
-				<tbody>
-				<?php foreach (array_merge($sched['bydivision'], [null]) as $d) {
-				    $isTotal = $d === null;
-				    $row     = $isTotal ? $sched : $d;
-				    $w       = $row['completion'] === null ? 0 : (int) round($row['completion']);
-				    if ($isTotal) { ?>
-				</tbody>
-				<tfoot>
-				<?php } ?>
-					<tr>
-						<th scope="row"><?php echo $isTotal ? Text::_('COM_JSPORTS_PROGRAMSUMMARY_ALL') : $this->escape($d['name']); ?></th>
-						<td class="ps-num"><?php echo (int) $row['teams']; ?></td>
-						<td class="ps-num"><?php echo (int) $row['total']; ?></td>
-						<td class="ps-num"><?php echo (int) $row['completed']; ?></td>
-						<td class="ps-bar-col">
-							<div class="ps-bar-row">
-								<span class="ps-bar" aria-hidden="true"><span class="ps-bar-fill" style="width: <?php echo $w; ?>%"></span></span>
-								<span class="ps-bar-value"><?php echo $this->pct($row['completion']); ?></span>
-							</div>
-						</td>
-						<td class="ps-num"><?php echo (int) $row['rainedout']; ?></td>
-						<td class="ps-num"><?php echo (int) $row['cancelled']; ?></td>
-						<td class="ps-num"><?php echo (int) $row['unreported']; ?></td>
-						<td class="ps-num"><?php echo (int) $row['upcoming']; ?></td>
-					</tr>
-				<?php } ?>
-				</tfoot>
-			</table>
-		</div>
-	</div>
-
-	<!-- COMPETITIVENESS BY DIVISION -->
-	<div class="teamprofile-section container">
-		<h3 id="competitiveness"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_COMPETITIVE_HEADING'); ?></h3>
-		<hr class="hr-bar">
-		<?php if (count($this->divisionmargins) === 0) { ?>
-			<p><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_NOGAMES'); ?></p>
-		<?php } else { ?>
-		<div class="teamprofile-table-wrapper">
-			<table class="table teamsummary-table ps-table">
-				<thead>
-					<tr>
-						<th scope="col"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_DIVISION'); ?></th>
-						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_GAMES'); ?></th>
-						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_AVG_MARGIN_SHORT'); ?></th>
-						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_MEDIAN_SHORT'); ?></th>
-						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_ONERUN_SHORT'); ?></th>
-						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_BLOWOUTS_SHORT'); ?></th>
-						<?php if ($showLeaders) { ?>
-							<th scope="col"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_LEADER'); ?></th>
-						<?php } ?>
-					</tr>
-				</thead>
-				<tbody>
-				<?php foreach ($this->divisionmargins as $d) {
-				    $leader = $this->leaders[$d->divisionid] ?? null; ?>
-					<tr>
-						<th scope="row"><?php echo $this->escape($d->name); ?></th>
-						<td class="ps-num"><?php echo (int) $d->gamecount; ?></td>
-						<td class="ps-num"><?php echo $this->num($d->avg_margin); ?></td>
-						<td class="ps-num"><?php echo $this->num($d->median_margin); ?></td>
-						<td class="ps-num"><?php echo $this->pct($d->pct_one_run); ?></td>
-						<td class="ps-num"><?php echo $this->pct($d->pct_blowout); ?></td>
-						<?php if ($showLeaders) { ?>
-							<td>
-								<?php if ($leader) { ?>
-									<a href="<?php echo $teamUrl((int) $leader['teamid']); ?>"><?php echo $this->escape($leader['teamname']); ?></a>
-								<?php } else { echo '-'; } ?>
-							</td>
-						<?php } ?>
-					</tr>
-				<?php } ?>
-				</tbody>
-			</table>
-		</div>
-		<?php } ?>
-	</div>
-
 	<!-- SEASON HIGHLIGHTS -->
 	<div class="teamprofile-section container">
 		<h3 id="highlights"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_HIGHLIGHTS_HEADING'); ?></h3>
@@ -251,4 +153,105 @@ $gameSub = function (?array $g) : string {
 		    \FP4P\Component\JSports\Site\Reports\RunDifferential::BLOWOUT_MARGIN,
 		    \FP4P\Component\JSports\Site\Objects\stats\ProgramSummaryStatistics::UNBEATEN_MIN_GAMES); ?>
 	</div>
+
+	<!-- COMPETITIVENESS BY DIVISION -->
+	<div class="teamprofile-section container">
+		<h3 id="competitiveness"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_COMPETITIVE_HEADING'); ?></h3>
+		<hr class="hr-bar">
+		<?php if (count($this->divisionmargins) === 0) { ?>
+			<p><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_NOGAMES'); ?></p>
+		<?php } else { ?>
+		<div class="teamprofile-table-wrapper">
+			<table class="table teamsummary-table ps-table">
+				<thead>
+					<tr>
+						<th scope="col"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_DIVISION'); ?></th>
+						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_GAMES'); ?></th>
+						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_AVG_MARGIN_SHORT'); ?></th>
+						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_MEDIAN_SHORT'); ?></th>
+						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_ONERUN_SHORT'); ?></th>
+						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_BLOWOUTS_SHORT'); ?></th>
+						<?php if ($showLeaders) { ?>
+							<th scope="col"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_LEADER'); ?></th>
+						<?php } ?>
+					</tr>
+				</thead>
+				<tbody>
+				<?php foreach ($this->divisionmargins as $d) {
+				    $leader = $this->leaders[$d->divisionid] ?? null; ?>
+					<tr>
+						<th scope="row"><?php echo $this->escape($d->name); ?></th>
+						<td class="ps-num"><?php echo (int) $d->gamecount; ?></td>
+						<td class="ps-num"><?php echo $this->num($d->avg_margin); ?></td>
+						<td class="ps-num"><?php echo $this->num($d->median_margin); ?></td>
+						<td class="ps-num"><?php echo $this->pct($d->pct_one_run); ?></td>
+						<td class="ps-num"><?php echo $this->pct($d->pct_blowout); ?></td>
+						<?php if ($showLeaders) { ?>
+							<td>
+								<?php if ($leader) { ?>
+									<a href="<?php echo $teamUrl((int) $leader['teamid']); ?>"><?php echo $this->escape($leader['teamname']); ?></a>
+								<?php } else { echo '-'; } ?>
+							</td>
+						<?php } ?>
+					</tr>
+				<?php } ?>
+				</tbody>
+			</table>
+		</div>
+		<?php } ?>
+	</div>
+
+
+	<!-- SCHEDULE HEALTH BY DIVISION -->
+	<div class="teamprofile-section container">
+		<h3 id="schedule"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_SCHEDULE_HEADING'); ?></h3>
+		<hr class="hr-bar">
+		<p class="ps-note"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_SCHEDULE_NOTE'); ?></p>
+		<div class="teamprofile-table-wrapper">
+			<table class="table teamsummary-table ps-table">
+				<thead>
+					<tr>
+						<th scope="col"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_DIVISION'); ?></th>
+						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_TEAMS'); ?></th>
+						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_SCHEDULED'); ?></th>
+						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_PLAYED'); ?></th>
+						<th scope="col" class="ps-bar-col"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_COMPLETION'); ?></th>
+						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_RAINEDOUT'); ?></th>
+						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_CANCELLED'); ?></th>
+						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_UNREPORTED'); ?></th>
+						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_UPCOMING'); ?></th>
+					</tr>
+				</thead>
+				<tbody>
+				<?php foreach (array_merge($sched['bydivision'], [null]) as $d) {
+				    $isTotal = $d === null;
+				    $row     = $isTotal ? $sched : $d;
+				    $w       = $row['completion'] === null ? 0 : (int) round($row['completion']);
+				    if ($isTotal) { ?>
+				</tbody>
+				<tfoot>
+				<?php } ?>
+					<tr>
+						<th scope="row"><?php echo $isTotal ? Text::_('COM_JSPORTS_PROGRAMSUMMARY_ALL') : $this->escape($d['name']); ?></th>
+						<td class="ps-num"><?php echo (int) $row['teams']; ?></td>
+						<td class="ps-num"><?php echo (int) $row['total']; ?></td>
+						<td class="ps-num"><?php echo (int) $row['completed']; ?></td>
+						<td class="ps-bar-col">
+							<div class="ps-bar-row">
+								<span class="ps-bar" aria-hidden="true"><span class="ps-bar-fill" style="width: <?php echo $w; ?>%"></span></span>
+								<span class="ps-bar-value"><?php echo $this->pct($row['completion']); ?></span>
+							</div>
+						</td>
+						<td class="ps-num"><?php echo (int) $row['rainedout']; ?></td>
+						<td class="ps-num"><?php echo (int) $row['cancelled']; ?></td>
+						<td class="ps-num"><?php echo (int) $row['unreported']; ?></td>
+						<td class="ps-num"><?php echo (int) $row['upcoming']; ?></td>
+					</tr>
+				<?php } ?>
+				</tfoot>
+			</table>
+		</div>
+	</div>
+
+
 </div>
