@@ -150,8 +150,8 @@ $topLink  = '<a class="btn btn-outline-secondary rounded-pill text-nowrap pageli
 <?php if ($showlinks) :
     $pageLinks = [];
     if ($ts) {
-        $pageLinks['teamsplits'] = Text::_('COM_JSPORTS_PAGELINK_STATS');
         $pageLinks['highlights'] = Text::_('COM_JSPORTS_PAGELINK_HIGHLIGHTS');
+        $pageLinks['teamsplits'] = Text::_('COM_JSPORTS_PAGELINK_STATS');
     }
     $pageLinks['teamstaff'] = Text::_('COM_JSPORTS_PAGELINK_STAFF');
     if ($showstandings) {
@@ -181,7 +181,6 @@ $topLink  = '<a class="btn btn-outline-secondary rounded-pill text-nowrap pageli
     <?php if ($showstandings && $this->divisionname !== '' && $this->divisionname !== 'Not Available') : ?>
       &middot; <?php echo $this->escape($this->divisionname); ?>
     <?php endif; ?>
-    &middot; <!-- <a href="<?php echo Route::_('index.php?option=com_jsports&view=teamsummary&teamid=' . (int) $this->data->id . '&programid=' . (int) $this->recentprogram->id); ?>"><?php echo Text::_('COM_JSPORTS_PROFILE_FULL_SUMMARY'); ?></a> -->
   </div>
   <?php echo LayoutHelper::render('jsports.teamsummary.tiles', [
       'summary'   => $ts,
@@ -193,17 +192,17 @@ $topLink  = '<a class="btn btn-outline-secondary rounded-pill text-nowrap pageli
 <?php endif; ?>
    		
 <?php if ($ts) : ?>
-			<div class="teamprofile-section container">  <!--  Team Statistics (most recent program) -->
-				<h3 id="teamsplits"><?php echo Text::_('COM_JSPORTS_TEAMSUMMARY_SPLITS_HEADING'); ?> - <?php echo $this->escape($this->recentprogram->name); ?></h3>
-				<hr class="hr-bar">
-				<?php echo LayoutHelper::render('jsports.teamsummary.splits', ['summary' => $ts], $layoutBase); ?>
-				<div class="teamprofile-section-footer"><?php echo $topLink; ?></div>
-			</div>   <!--  end of section -->
-
 			<div class="teamprofile-section container">  <!--  Highlights (most recent program) -->
 				<h3 id="highlights"><?php echo Text::_('COM_JSPORTS_TEAMSUMMARY_HIGHLIGHTS_HEADING'); ?></h3>
 				<hr class="hr-bar">
 				<?php echo LayoutHelper::render('jsports.teamsummary.highlights', ['summary' => $ts], $layoutBase); ?>
+				<div class="teamprofile-section-footer"><?php echo $topLink; ?></div>
+			</div>   <!--  end of section -->
+
+			<div class="teamprofile-section container">  <!--  Team Statistics (most recent program) -->
+				<h3 id="teamsplits"><?php echo Text::_('COM_JSPORTS_TEAMSUMMARY_SPLITS_HEADING'); ?> - <?php echo $this->escape($this->recentprogram->name); ?></h3>
+				<hr class="hr-bar">
+				<?php echo LayoutHelper::render('jsports.teamsummary.splits', ['summary' => $ts], $layoutBase); ?>
 				<div class="teamprofile-section-footer"><?php echo $topLink; ?></div>
 			</div>   <!--  end of section -->
 <?php endif; ?>
