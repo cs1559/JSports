@@ -17,6 +17,7 @@ use Joomla\CMS\Component\ComponentHelper;
 use FP4P\Component\JSports\Administrator\Helpers\Html;
 use FP4P\Component\JSports\Site\Services\SecurityService;
 use FP4P\Component\JSports\Site\Services\TeamService;
+use FP4P\Component\JSports\Site\Objects\stats\TeamSummaryStatistics;
 use FP4P\Component\JSports\Administrator\Table\TeamsTable;
 use FP4P\Component\JSports\Administrator\Table\ProgramsTable;
 
@@ -113,16 +114,20 @@ class HtmlView extends BaseHtmlView
     protected $canEditAttributes = false;
 
     /**
-     * Summary card data for the team profile header.  NULL when the team is not
-     * found in the current program's standings.
-     *
-     * Keys: program, division, wins, losses, ties, record, points, rank,
-     *       teamcount, gamesplayed, rundiff, avgrundiff (float|null),
-     *       nextgame (object|null)
+     * Team Summary statistics for the most recent program (TeamSummaryStatistics::getSummary()),
+     * shown as the summary tiles, Team Statistics table and Highlights on the profile.
+     * NULL when the program isn't ready to show statistics or the team has no games in it.
      *
      * @var array|null
      */
-    protected $summary = null;
+    protected $teamstats = null;
+
+    /**
+     * The team's place in its division standings for the most recent program, or NULL.
+     *
+     * @var int|null
+     */
+    protected $rank = null;
 
     /**
      * Execute and display a template script.
@@ -207,8 +212,9 @@ class HtmlView extends BaseHtmlView
             $this->data->contactemail = 'Unavailable';
         }
 
-        /** Build the summary card data */
-        $this->summary = $this->buildSummary();
+        /** Team Summary statistics for the most recent program (tiles, Team Statistics, Highlights) */
+        $this->teamstats = $this->buildTeamStats();
+        $this->rank      = $this->findRank();
 
          // Check for errors.
         if (count($errors = $model->getErrors()))
@@ -229,86 +235,41 @@ class HtmlView extends BaseHtmlView
     }
 
     /**
-     * Builds the data used by the summary cards at the top of the team profile.
+     * Builds the Team Summary statistics for the most recent program, using the same rules as the
+     * Team Summary view: nothing for registration-only programs, or programs whose setup isn't
+     * final (admins excepted), or when the team has no games in the program.
      *
-     * @return array|null  NULL if the team is not in the current standings.
+     * @return array|null
      */
-    protected function buildSummary(): ?array
+    protected function buildTeamStats(): ?array
     {
-        $standings = is_array($this->standings) ? $this->standings : [];
-        $teamId    = (int) $this->data->id;
+        $program = $this->recentprogram;
 
-        $me   = null;
-        $rank = null;
-        foreach (array_values($standings) as $i => $row) {
-            if ((int) $row['teamid'] === $teamId) {
-                $me   = $row;
-                $rank = $i + 1;
-                break;
-            }
+        if (!$program || empty($this->games)) {
+            return null;
         }
-
-        if ($me === null) {
+        if (!empty($program->registrationonly)
+            || (empty($program->setupfinal) && !SecurityService::isAdmin())) {
             return null;
         }
 
-        $wins   = (int) $me['wins'];
-        $losses = (int) $me['losses'];
-        $ties   = (int) $me['ties'];
-
-        $gamesPlayed = $wins + $losses + $ties;
-        $runDiff     = (int) $me['runsscored'] - (int) $me['runsallowed'];
-
-        return [
-            'program'   => (string) ($this->recentprogram->name ?? ''),
-            'division'  => (string) ($me['divisionname'] ?? ''),
-            'wins'      => $wins,
-            'losses'    => $losses,
-            'ties'      => $ties,
-            'record'    => $wins . '-' . $losses . '-' . $ties,
-            'points'    => (int) ($me['points'] ?? 0),
-            'rank'      => $rank,
-            'teamcount' => count($standings),
-            'gamesplayed' => $gamesPlayed,
-            'rundiff'   => $runDiff,
-            // NULL when no games have been played
-            'avgrundiff' => $gamesPlayed > 0 ? round($runDiff / $gamesPlayed, 1) : null,
-            'nextgame'  => $this->findNextGame(),
-        ];
+        $stats = new TeamSummaryStatistics((int) $this->data->id, $this->games);
+        return $stats->getSummary();
     }
 
     /**
-     * Returns the next scheduled game on or after today (site timezone), or NULL.
+     * The team's 1-based place in the division standings, or NULL when it isn't listed.
      *
-     * @return object|null
+     * @return int|null
      */
-    protected function findNextGame()
+    protected function findRank(): ?int
     {
-        if (empty($this->games)) {
-            return null;
-        }
-
-        // Use the site's configured timezone so "today" doesn't roll over early (server/UTC time).
-        $tz    = new \DateTimeZone(Factory::getApplication()->get('offset', 'UTC'));
-        $today = (new \DateTime('now', $tz))->format('Y-m-d');
-
-        $next = null;
-        foreach ($this->games as $game) {
-            // @TODO Confirm 'S' is the status code for scheduled (unplayed) games.
-            if ($game->gamestatus !== 'S') {
-                continue;
-            }
-            $date = substr((string) $game->gamedate, 0, 10);
-            if ($date < $today) {
-                continue;
-            }
-            // Don't assume the games list is sorted; keep the earliest date/time.
-            if ($next === null
-                || $date . ' ' . $game->gametime < substr((string) $next->gamedate, 0, 10) . ' ' . $next->gametime) {
-                $next = $game;
+        $teamId = (int) $this->data->id;
+        foreach (array_values(is_array($this->standings) ? $this->standings : []) as $i => $row) {
+            if ((int) $row['teamid'] === $teamId) {
+                return $i + 1;
             }
         }
-
-        return $next;
+        return null;
     }
 }

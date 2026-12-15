@@ -29,6 +29,7 @@ $wa = $this->document->getWebAssetManager();
 $wa->getRegistry()->addExtensionRegistryFile('com_jsports');
 $wa->useScript('com_jsports.jsports.script');
 $wa->useStyle('com_jsports.teamprofile.style');
+$wa->useStyle('com_jsports.teamsummary.style');
 $wa->useStyle('com_jsports.campaigns.style');
 
 $params = ComponentHelper::getParams('com_jsports');
@@ -37,6 +38,10 @@ $showstandings = $params->get('showstandings');
 $showlocation = $params->get('showlocation');
 $showhits = $params->get('showhits');
 $downloadschedule = $params->get('downloadcvsschedule');
+
+// Team Summary statistics for the most recent program (shared layouts with the Team Summary view)
+$ts         = $this->teamstats;
+$layoutBase = JPATH_SITE . '/components/com_jsports/layouts';
 
 $document->setTitle(Text::_('COM_JSPORTS_TEAMPROFILE_PAGE_TITLE'));
 
@@ -143,12 +148,17 @@ $topLink  = '<a class="btn btn-outline-secondary rounded-pill text-nowrap pageli
 			</div>   <!--  end of section -->
 
 <?php if ($showlinks) :
-    $pageLinks = ['teamstaff' => Text::_('COM_JSPORTS_PAGELINK_STAFF')];
+    $pageLinks = [];
+    if ($ts) {
+        $pageLinks['teamsplits'] = Text::_('COM_JSPORTS_PAGELINK_STATS');
+        $pageLinks['highlights'] = Text::_('COM_JSPORTS_PAGELINK_HIGHLIGHTS');
+    }
+    $pageLinks['teamstaff'] = Text::_('COM_JSPORTS_PAGELINK_STAFF');
     if ($showstandings) {
         $pageLinks['divisionstandings'] = Text::_('COM_JSPORTS_PAGELINK_STANDINGS');
         $pageLinks['head2head']         = Text::_('COM_JSPORTS_PAGELINK_HEAD2HEAD');
     }
-    $pageLinks['teamstats'] = Text::_('COM_JSPORTS_PAGELINK_STATS');
+    $pageLinks['teamstats'] = Text::_('COM_JSPORTS_PAGELINK_HISTORY');
     $pageLinks['schedule']  = Text::_('COM_JSPORTS_PAGELINK_SCHEDULE');
     $pageLinks['roster']    = Text::_('COM_JSPORTS_PAGELINK_ROSTER');
 ?>
@@ -163,81 +173,41 @@ $topLink  = '<a class="btn btn-outline-secondary rounded-pill text-nowrap pageli
 </nav>
 <?php endif; ?>
 
-<?php if ($this->summary && $showstandings) : $s = $this->summary; ?>
+<?php if ($ts) : ?>
 <div class="teamprofile-summary my-3">
   <div class="text-muted small mb-2">
     <?php echo Text::_('COM_JSPORTS_SUMMARY_BASEDON'); ?>
-    <strong><?php echo $this->escape($s['program']); ?></strong>
-    <?php if ($s['division'] !== '') : ?>
-      &middot; <?php echo $this->escape($s['division']); ?>
+    <strong><?php echo $this->escape($this->recentprogram->name); ?></strong>
+    <?php if ($showstandings && $this->divisionname !== '' && $this->divisionname !== 'Not Available') : ?>
+      &middot; <?php echo $this->escape($this->divisionname); ?>
     <?php endif; ?>
+    &middot; <!-- <a href="<?php echo Route::_('index.php?option=com_jsports&view=teamsummary&teamid=' . (int) $this->data->id . '&programid=' . (int) $this->recentprogram->id); ?>"><?php echo Text::_('COM_JSPORTS_PROFILE_FULL_SUMMARY'); ?></a> -->
   </div>
-
-  <div class="row g-2 text-center">
-    <div class="col-6 col-md-3">
-      <div class="card h-100 p-2 d-flex flex-column">
-        <small class="text-muted">Record</small>
-        <div class="flex-grow-1 d-flex align-items-center justify-content-center">
-          <span class="fs-4 fw-bold"><?php echo $s['record']; ?></span>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-6 col-md-3">
-      <div class="card h-100 p-2 d-flex flex-column">
-        <small class="text-muted">Division Rank</small>
-        <div class="flex-grow-1 d-flex align-items-center justify-content-center">
-          <?php if ($s['gamesplayed'] === 0) : ?>
-            <span class="fs-4 fw-bold text-muted">N/A</span>
-          <?php else : ?>
-            <span class="fs-4 fw-bold"><?php echo $s['rank'] . ' of ' . $s['teamcount']; ?></span>
-          <?php endif; ?>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-6 col-md-3">
-      <div class="card h-100 p-2 d-flex flex-column">
-        <small class="text-muted">Run Diff</small>
-        <div class="flex-grow-1 d-flex align-items-center justify-content-center">
-          <span class="fs-4 fw-bold <?php echo $s['rundiff'] >= 0 ? 'text-success' : 'text-danger'; ?>">
-            <?php echo ($s['rundiff'] > 0 ? '+' : '') . $s['rundiff']; ?>
-          </span>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-6 col-md-3">
-      <div class="card h-100 p-2 d-flex flex-column">
-        <small class="text-muted">Avg Run Diff / Game</small>
-        <div class="flex-grow-1 d-flex align-items-center justify-content-center">
-          <?php if ($s['avgrundiff'] === null) : ?>
-            <span class="fs-4 fw-bold text-muted">N/A</span>
-          <?php else : ?>
-            <span class="fs-4 fw-bold <?php echo $s['avgrundiff'] >= 0 ? 'text-success' : 'text-danger'; ?>">
-              <?php echo ($s['avgrundiff'] > 0 ? '+' : '') . number_format($s['avgrundiff'], 1); ?>
-            </span>
-          <?php endif; ?>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="teamprofile-nextgame mt-2 small">
-    <strong><?php echo Text::_('COM_JSPORTS_SUMMARY_NEXTGAME'); ?>:</strong>
-    <?php if ($s['nextgame']) : $ng = $s['nextgame']; ?>
-      <?php echo $this->escape($ng->gamedate . ' ' . JSHelper::displayGameTime($ng->gametime)); ?>
-      &ndash; <?php echo $this->escape($ng->name); ?>
-      <?php if (!empty($ng->location)) : ?>
-        <span class="text-muted">(<?php echo $this->escape($ng->location); ?>)</span>
-      <?php endif; ?>
-    <?php else : ?>
-      <span class="text-muted fst-italic"><?php echo Text::_('COM_JSPORTS_SUMMARY_NO_UPCOMING'); ?></span>
-    <?php endif; ?>
-  </div>
+  <?php echo LayoutHelper::render('jsports.teamsummary.tiles', [
+      'summary'   => $ts,
+      'position'  => $this->rank,
+      'teamcount' => is_array($this->standings) ? count($this->standings) : 0,
+      'showrank'  => (bool) $showstandings,
+  ], $layoutBase); ?>
 </div>
 <?php endif; ?>
    		
+<?php if ($ts) : ?>
+			<div class="teamprofile-section container">  <!--  Team Statistics (most recent program) -->
+				<h3 id="teamsplits"><?php echo Text::_('COM_JSPORTS_TEAMSUMMARY_SPLITS_HEADING'); ?> - <?php echo $this->escape($this->recentprogram->name); ?></h3>
+				<hr class="hr-bar">
+				<?php echo LayoutHelper::render('jsports.teamsummary.splits', ['summary' => $ts], $layoutBase); ?>
+				<div class="teamprofile-section-footer"><?php echo $topLink; ?></div>
+			</div>   <!--  end of section -->
+
+			<div class="teamprofile-section container">  <!--  Highlights (most recent program) -->
+				<h3 id="highlights"><?php echo Text::_('COM_JSPORTS_TEAMSUMMARY_HIGHLIGHTS_HEADING'); ?></h3>
+				<hr class="hr-bar">
+				<?php echo LayoutHelper::render('jsports.teamsummary.highlights', ['summary' => $ts], $layoutBase); ?>
+				<div class="teamprofile-section-footer"><?php echo $topLink; ?></div>
+			</div>   <!--  end of section -->
+<?php endif; ?>
+
 			<div class="teamprofile-section container">  <!--  Team Staff Data -->
 				<h3 id="teamstaff"><?php echo Text::_('COM_JSPORTS_PROFILE_STAFF_HEADING'); ?></h3>
 				<hr class="hr-bar">

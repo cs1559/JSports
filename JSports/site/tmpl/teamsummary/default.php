@@ -12,6 +12,7 @@ defined('_JEXEC') or die();
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\Layout\LayoutHelper;
 use FP4P\Component\JSports\Site\Helpers\JSHelper;
 
 /** @var \FP4P\Component\JSports\Site\View\Teamsummary\HtmlView $this */
@@ -26,25 +27,11 @@ $showstandings    = $params->get('showstandings');
 $downloadschedule = $params->get('downloadcvsschedule');
 
 $s       = $this->summary;
-$overall = $s['overall'];
+
+// Tiles, Team Statistics and Highlights are shared with the Team Profile.
+$layoutBase = JPATH_SITE . '/components/com_jsports/layouts';
 
 $profileUrl = Route::_('index.php?option=com_jsports&view=team&id=' . (int) $this->team->id);
-
-$splits = [
-    'COM_JSPORTS_TEAMSUMMARY_SPLIT_OVERALL'   => $s['overall'],
-    'COM_JSPORTS_TEAMSUMMARY_SPLIT_LEAGUE'    => $s['league'],
-    'COM_JSPORTS_TEAMSUMMARY_SPLIT_NONLEAGUE' => $s['nonleague'],
-    'COM_JSPORTS_TEAMSUMMARY_SPLIT_HOME'      => $s['home'],
-    'COM_JSPORTS_TEAMSUMMARY_SPLIT_AWAY'      => $s['away'],
-    'COM_JSPORTS_TEAMSUMMARY_SPLIT_ONERUN'    => $s['onerun'],
-];
-
-$diffClass = static function (int $d) : string {
-    return $d > 0 ? 'ts-pos' : ($d < 0 ? 'ts-neg' : '');
-};
-$signed = static function (int $d) : string {
-    return $d > 0 ? '+' . $d : (string) $d;
-};
 ?>
 
 <div class="container teamsummary">
@@ -71,139 +58,26 @@ $signed = static function (int $d) : string {
 
 	<!-- KEY STATS -->
 	<div class="teamprofile-section container">
-		<div class="teamsummary-tiles">
-			<div class="ts-tile">
-				<div class="ts-label"><?php echo Text::_('COM_JSPORTS_TEAMSUMMARY_RECORD'); ?></div>
-				<div class="ts-value"><?php echo $overall['w'] . '-' . $overall['l'] . '-' . $overall['t']; ?></div>
-				<div class="ts-sub"><?php echo Text::sprintf('COM_JSPORTS_TEAMSUMMARY_GP', $overall['gp']); ?></div>
-			</div>
-			<div class="ts-tile">
-				<div class="ts-label"><?php echo Text::_('COM_JSPORTS_TEAMSUMMARY_WINPCT'); ?></div>
-				<div class="ts-value"><?php echo $this->formatPct($overall['winpct']); ?></div>
-			</div>
-			<div class="ts-tile">
-				<div class="ts-label"><?php echo Text::_('COM_JSPORTS_TEAMSUMMARY_RUNS'); ?></div>
-				<div class="ts-value"><?php echo $overall['rs'] . ' / ' . $overall['ra']; ?></div>
-				<div class="ts-sub"><?php echo Text::_('COM_JSPORTS_TEAMSUMMARY_RS_RA'); ?></div>
-			</div>
-			<div class="ts-tile">
-				<div class="ts-label"><?php echo Text::_('COM_JSPORTS_TEAMSUMMARY_RUNDIFF'); ?></div>
-				<div class="ts-value <?php echo $diffClass($overall['diff']); ?>"><?php echo $signed($overall['diff']); ?></div>
-			</div>
-			<div class="ts-tile">
-				<div class="ts-label"><?php echo Text::_('COM_JSPORTS_TEAMSUMMARY_STREAK'); ?></div>
-				<div class="ts-value"><?php echo $s['streak']; ?></div>
-			</div>
-			<div class="ts-tile">
-				<div class="ts-label"><?php echo Text::_('COM_JSPORTS_TEAMSUMMARY_DIVRANK'); ?></div>
-				<div class="ts-value">
-					<?php echo $this->position ? $this->ordinal($this->position) : '-'; ?>
-				</div>
-				<div class="ts-sub">
-					<?php echo $this->position
-					    ? Text::sprintf('COM_JSPORTS_TEAMSUMMARY_OF_N', count($this->standings))
-					    : Text::_('COM_JSPORTS_TEAMSUMMARY_NA'); ?>
-				</div>
-			</div>
-		</div>
+		<?php echo LayoutHelper::render('jsports.teamsummary.tiles', [
+		    'summary'   => $s,
+		    'position'  => $this->position,
+		    'teamcount' => count($this->standings),
+		    'showrank'  => true,
+		], $layoutBase); ?>
 	</div>
 
 	<!-- SPLITS -->
 	<div class="teamprofile-section container">
 		<h3 id="splits"><?php echo Text::_('COM_JSPORTS_TEAMSUMMARY_SPLITS_HEADING'); ?></h3>
 		<hr class="hr-bar">
-		<div class="teamprofile-table-wrapper">
-			<table class="table teamsummary-table">
-				<thead>
-					<tr>
-						<th scope="col"></th>
-						<th scope="col">GP</th>
-						<th scope="col">W</th>
-						<th scope="col">L</th>
-						<th scope="col">T</th>
-						<th scope="col">PCT</th>
-						<th scope="col">RS</th>
-						<th scope="col">RA</th>
-						<th scope="col">DIFF</th>
-						<th scope="col">RS/G</th>
-						<th scope="col">RA/G</th>
-					</tr>
-				</thead>
-				<tbody>
-				<?php foreach ($splits as $label => $rec) { ?>
-					<tr>
-						<th scope="row"><?php echo Text::_($label); ?></th>
-						<td><?php echo $rec['gp']; ?></td>
-						<td><?php echo $rec['w']; ?></td>
-						<td><?php echo $rec['l']; ?></td>
-						<td><?php echo $rec['t']; ?></td>
-						<td><?php echo $rec['gp'] ? $this->formatPct($rec['winpct']) : '-'; ?></td>
-						<td><?php echo $rec['rs']; ?></td>
-						<td><?php echo $rec['ra']; ?></td>
-						<td class="<?php echo $diffClass($rec['diff']); ?>"><?php echo $signed($rec['diff']); ?></td>
-						<td><?php echo $rec['gp'] ? number_format($rec['rspg'], 1) : '-'; ?></td>
-						<td><?php echo $rec['gp'] ? number_format($rec['rapg'], 1) : '-'; ?></td>
-					</tr>
-				<?php } ?>
-				</tbody>
-			</table>
-		</div>
+		<?php echo LayoutHelper::render('jsports.teamsummary.splits', ['summary' => $s], $layoutBase); ?>
 	</div>
 
 	<!-- HIGHLIGHTS -->
 	<div class="teamprofile-section container">
 		<h3 id="highlights"><?php echo Text::_('COM_JSPORTS_TEAMSUMMARY_HIGHLIGHTS_HEADING'); ?></h3>
 		<hr class="hr-bar">
-		<div class="row">
-			<div class="col-md-6">
-				<strong><?php echo Text::_('COM_JSPORTS_TEAMSUMMARY_LAST5'); ?>:</strong>
-				<?php if (empty($s['lastfive'])) { ?>
-					-
-				<?php } else {
-				    foreach ($s['lastfive'] as $r) { ?>
-					<span class="ts-badge ts-badge-<?php echo strtolower($r); ?>"><?php echo $r; ?></span>
-				<?php }
-				} ?>
-				<br/>
-				<strong><?php echo Text::_('COM_JSPORTS_TEAMSUMMARY_SHUTOUTS'); ?>:</strong>
-				<?php echo Text::sprintf('COM_JSPORTS_TEAMSUMMARY_SHUTOUTS_VALUE', $s['shutoutsfor'], $s['shutoutsagainst']); ?>
-				<br/>
-				<strong><?php echo Text::_('COM_JSPORTS_TEAMSUMMARY_BIGGESTWIN'); ?>:</strong>
-				<?php if ($s['biggestwin']) {
-				    $g = $s['biggestwin']['game'];
-				    echo $g->teamscore . '-' . $g->oppscore . ' '
-				        . ($g->ishome ? 'vs ' : '@ ') . $this->escape($g->opponentname)
-				        . ' (' . $this->escape($g->gamedate) . ')';
-				} else { echo '-'; } ?>
-				<br/>
-				<strong><?php echo Text::_('COM_JSPORTS_TEAMSUMMARY_BIGGESTLOSS'); ?>:</strong>
-				<?php if ($s['biggestloss']) {
-				    $g = $s['biggestloss']['game'];
-				    echo $g->teamscore . '-' . $g->oppscore . ' '
-				        . ($g->ishome ? 'vs ' : '@ ') . $this->escape($g->opponentname)
-				        . ' (' . $this->escape($g->gamedate) . ')';
-				} else { echo '-'; } ?>
-			</div>
-			<div class="col-md-6">
-				<strong><?php echo Text::_('COM_JSPORTS_TEAMSUMMARY_REMAINING'); ?>:</strong>
-				<?php echo $s['scheduled']; ?>
-				<br/>
-				<strong><?php echo Text::_('COM_JSPORTS_TEAMSUMMARY_RAINOUTS'); ?>:</strong>
-				<?php echo $s['rainedout']; ?> &nbsp;
-				<strong><?php echo Text::_('COM_JSPORTS_TEAMSUMMARY_CANCELLED'); ?>:</strong>
-				<?php echo $s['cancelled']; ?>
-				<br/>
-				<strong><?php echo Text::_('COM_JSPORTS_TEAMSUMMARY_NEXTGAME'); ?>:</strong>
-				<?php if ($s['nextgame']) {
-				    $g = $s['nextgame'];
-				    echo $this->escape($g->gamedate) . ' ' . JSHelper::displayGameTime($g->gametime) . ' '
-				        . ($g->ishome ? 'vs ' : '@ ') . $this->escape($g->opponentname);
-				    if (!empty($g->location)) {
-				        echo '<br/><span class="game-location">' . $this->escape($g->location) . '</span>';
-				    }
-				} else { echo '-'; } ?>
-			</div>
-		</div>
+		<?php echo LayoutHelper::render('jsports.teamsummary.highlights', ['summary' => $s], $layoutBase); ?>
 	</div>
 
 <?php if ($showstandings && count($this->standings) > 0) { ?>
