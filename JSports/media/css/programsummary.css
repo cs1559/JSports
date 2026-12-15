@@ -1,0 +1,93 @@
+/* Program Summary view (view=programsummary) - builds on teamprofile.css and teamsummary.css */
+
+.ps-header {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: flex-end;
+	gap: 16px;
+}
+
+.ps-picker {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 220px;
+}
+
+.ps-picker label {
+	font-size: 0.8rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #555;
+}
+
+.ps-table .ps-num {
+	text-align: right;
+}
+
+.ps-table tfoot th,
+.ps-table tfoot td {
+	font-weight: 700;
+	border-top: 2px solid #d9dce3;
+}
+
+.ps-note {
+	font-size: 0.85rem;
+	color: #555;
+	margin-bottom: 10px;
+}
+
+/* Completion bars (inside the schedule table) */
+.ps-bar-col {
+	min-width: 160px;
+}
+
+.ps-bar-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.ps-bar {
+	flex: 1;
+	height: 10px;
+	background: #e9ecf1;
+	border-radius: 5px;
+	overflow: hidden;
+}
+
+.ps-bar-fill {
+	display: block;
+	height: 100%;
+	background: #192648;
+	border-radius: 5px;
+}
+
+.ps-bar-value {
+	width: 3em;
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Highlights */
+.ps-highlights {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+	gap: 12px;
+}
+
+.ps-card {
+	border: 1px solid #d9dce3;
+	border-top: 4px solid #192648;
+	border-radius: 4px;
+	padding: 10px 12px;
+	background: #fff;
+}
+
+.ps-card-value {
+	font-size: 1.15rem;
+	font-weight: 700;
+	line-height: 1.3;
+	margin: 4px 0;
+}

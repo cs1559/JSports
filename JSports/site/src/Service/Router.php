@@ -111,6 +111,9 @@ class Router extends RouterView
         $teamsummary = new RouterViewConfiguration('teamsummary');
         $this->registerView($teamsummary);
 
+        $programsummary = new RouterViewConfiguration('programsummary');
+        $this->registerView($programsummary);
+
         $myteams = new RouterViewConfiguration('myteams');
 //         $myteams->setKey('id');
         $this->registerView($myteams);

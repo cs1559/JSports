@@ -109,17 +109,18 @@ class YearOverYear extends AbstractReport
     // Data access
     // ---------------------------------------------------------------------------------
 
-    private function db(): DatabaseInterface
+    private static function db(): DatabaseInterface
     {
         return Factory::getContainer()->get(DatabaseInterface::class);
     }
 
     /**
      * Most recent earlier program in the same league that has published map rows.
+     * Also used by the Program Summary view.
      */
-    private function findPriorProgram(int $programid): int
+    public static function findPriorProgram(int $programid): int
     {
-        $db = $this->db();
+        $db = self::db();
 
         $league = $db->getQuery(true)
             ->select($db->quoteName('leagueid'))
@@ -150,7 +151,7 @@ class YearOverYear extends AbstractReport
 
     private function loadProgramName(int $programid): string
     {
-        $db = $this->db();
+        $db = self::db();
         $query = $db->getQuery(true)
             ->select($db->quoteName('name'))
             ->from($db->quoteName('#__jsports_programs'))
@@ -163,10 +164,11 @@ class YearOverYear extends AbstractReport
 
     /**
      * Teams that participated in a program: published map rows only.
+     * Also used by the Program Summary view.
      */
-    private function loadParticipants(int $programid): array
+    public static function loadParticipants(int $programid): array
     {
-        $db = $this->db();
+        $db = self::db();
         $query = $db->getQuery(true)
             ->select([
                 $db->quoteName('m.teamid'),
@@ -196,10 +198,10 @@ class YearOverYear extends AbstractReport
             return $this->analysis;
         }
 
-        $prior = $this->priorprogramid ?: $this->findPriorProgram($this->programid);
+        $prior = $this->priorprogramid ?: self::findPriorProgram($this->programid);
 
-        $current = $this->loadParticipants($this->programid);
-        $before  = $prior ? $this->loadParticipants($prior) : [];
+        $current = self::loadParticipants($this->programid);
+        $before  = $prior ? self::loadParticipants($prior) : [];
 
         $this->analysis = self::buildAnalysis($before, $current) + [
             'programid'        => $this->programid,
