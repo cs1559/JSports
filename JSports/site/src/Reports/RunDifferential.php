@@ -7,74 +7,121 @@
  */
 namespace FP4P\Component\JSports\Site\Reports;
 
-use Joomla\CMS\Layout\LayoutHelper;
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 
+/**
+ * Average Margin of Victory by Division.
+ *
+ * (Class and report key are still "RunDifferential" / "rundifferential" so existing
+ * links keep working.)
+ *
+ * Uses completed league games only (leaguegame = 1), grouped by the game's division. Ties count
+ * toward the game count but not the margin figures, since there is no winner. Forfeits
+ * can't be identified reliably, so they are not excluded or flagged.
+ *
+ * Columns per division:
+ *   games, ties, decided games,
+ *   average margin, median margin, capped average (each margin limited to MARGIN_CAP),
+ *   % one-run games and % blowouts (margin >= BLOWOUT_MARGIN), both out of decided games.
+ */
 class RunDifferential extends AbstractReport
 {
+    /** Largest margin counted for one game in the capped average. */
+    public const MARGIN_CAP = 10;
+
+    /** A win by at least this many runs counts as a blowout. */
+    public const BLOWOUT_MARGIN = 10;
 
     private $programid;
-        
-    public function __construct() {
-        $this->setName("Run Differential");
+
+    public function __construct()
+    {
+        $this->setName("Margin of Victory By Division");
         $this->setLayout("reports.rundifferential");
     }
 
-    
-    public function getData() : array {
-        
-        /*
-
-SELECT divisionid, d.name, avg(Abs(hometeamscore - awayteamscore)) as diff 
-FROM `jos2823_jsports_games` g, jos2823_jsports_divisions d
-where g.programid = 35
-and g.gamestatus = 'C'
-and g.divisionid = d.id
-group by divisionid
-order by d.ordering
-
-         */        
-        $db = Factory::getContainer()->get(DatabaseInterface::class);
-        
-        $query = $db->getQuery(true);
-        
-        $query
-        ->select([
-            $db->quoteName('g.divisionid'),
-            $db->quoteName('d.name'),
-            'COUNT(*) ' . $db->quoteName('gamecount'),
-            // avg(abs(hometeamscore - awayteamscore)) as diff
-            'AVG(ABS(' . $db->quoteName('g.hometeamscore') . ' - ' . $db->quoteName('g.awayteamscore') . ')) AS ' . $db->quoteName('diff'),
-        ])
-        ->from($db->quoteName('#__jsports_games', 'g'))
-        ->innerJoin($db->quoteName('#__jsports_divisions', 'd') . ' ON ' . $db->quoteName('g.divisionid') . ' = ' . $db->quoteName('d.id'))
-        ->where($db->quoteName('g.programid') . ' = :programid')
-        ->where($db->quoteName('g.gamestatus') . ' = "C"')
-        ->bind(':programid', $this->programid, ParameterType::INTEGER)
-        ->group($db->quoteName('g.divisionid'))
-        ->order($db->quoteName('d.ordering') . ' ASC');
-        
-        $db->setQuery($query);
-        
-        return $db->loadObjectList();
-        
-    }
-    
-
-    
-    public function setContext(array $context) : void
+    public function getData(): array
     {
+        $db = Factory::getContainer()->get(DatabaseInterface::class);
 
-        $this->filters      = $context['filters'];
-        $this->programid    = isset($this->filters['programid']) ? $this->filters['programid'] : 0;
+        $query = $db->getQuery(true)
+            ->select([
+                $db->quoteName('g.divisionid'),
+                $db->quoteName('d.name'),
+                $db->quoteName('g.hometeamscore'),
+                $db->quoteName('g.awayteamscore'),
+            ])
+            ->from($db->quoteName('#__jsports_games', 'g'))
+            ->innerJoin($db->quoteName('#__jsports_divisions', 'd') . ' ON ' . $db->quoteName('g.divisionid') . ' = ' . $db->quoteName('d.id'))
+            ->where($db->quoteName('g.programid') . ' = :programid')
+            ->where($db->quoteName('g.gamestatus') . " = 'C'")
+            ->where($db->quoteName('g.leaguegame') . ' = 1')
+            ->bind(':programid', $this->programid, ParameterType::INTEGER)
+            ->order([$db->quoteName('d.ordering') . ' ASC', $db->quoteName('g.divisionid')]);
 
-        $this->format       = isset($context['format']) ? $context['format'] : 0;
-        
+        $db->setQuery($query);
+
+        return self::summarize($db->loadAssocList());
     }
 
+    /**
+     * Pure calculation (no database access) so it can be unit tested.
+     *
+     * @param array $games  rows: divisionid, name, hometeamscore, awayteamscore,
+     *                      already in display order
+     * @return array        one object per division
+     */
+    public static function summarize(array $games): array
+    {
+        $divs = [];
+        foreach ($games as $g) {
+            $id = (int) $g['divisionid'];
+            $divs[$id] ??= ['name' => $g['name'], 'games' => 0, 'margins' => []];
+            $divs[$id]['games']++;
 
-    
+            $m = abs((int) $g['hometeamscore'] - (int) $g['awayteamscore']);
+            if ($m > 0) {
+                $divs[$id]['margins'][] = $m;
+            }
+        }
+
+        $rows = [];
+        foreach ($divs as $id => $d) {
+            $m = $d['margins'];
+            $n = count($m);
+
+            $rows[] = (object) [
+                'divisionid'     => $id,
+                'name'           => $d['name'],
+                'gamecount'      => $d['games'],
+                'ties'           => $d['games'] - $n,
+                'decided'        => $n,
+                'avg_margin'     => $n ? round(array_sum($m) / $n, 2) : null,
+                'median_margin'  => $n ? self::median($m) : null,
+                'capped_avg'     => $n ? round(array_sum(array_map(fn($x) => min($x, self::MARGIN_CAP), $m)) / $n, 2) : null,
+                'pct_one_run'    => $n ? round(100 * count(array_filter($m, fn($x) => $x === 1)) / $n, 1) : null,
+                'pct_blowout'    => $n ? round(100 * count(array_filter($m, fn($x) => $x >= self::BLOWOUT_MARGIN)) / $n, 1) : null,
+            ];
+        }
+
+        return $rows;
+    }
+
+    private static function median(array $values): float
+    {
+        sort($values);
+        $n = count($values);
+        $mid = intdiv($n, 2);
+
+        return $n % 2 ? (float) $values[$mid] : ($values[$mid - 1] + $values[$mid]) / 2;
+    }
+
+    public function setContext(array $context): void
+    {
+        $this->filters   = $context['filters'];
+        $this->programid = isset($this->filters['programid']) ? (int) $this->filters['programid'] : 0;
+        $this->format    = isset($context['format']) ? $context['format'] : 'html';
+    }
 }
-
