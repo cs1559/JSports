@@ -22,6 +22,8 @@ class ReportFactory {
             'campaignsclick' => new CampaignsclickReport(),
             'gamescores' => new Gamescores(),
             'divisionbalance' => new DivisionBalance(),
+            'yearoveryear' => new YearOverYear(),
+            'teamhistory' => new TeamHistory(),
             default => throw new InvalidArgumentException("Unknown type."),
         };
     }

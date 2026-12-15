@@ -14,6 +14,7 @@ use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\Factory;
 use FP4P\Component\JSports\Site\Reports\NoRosterReport;
 use FP4P\Component\JSports\Site\Reports\ReportFactory;
+use FP4P\Component\JSports\Site\Reports\TeamHistory;
 
 class ReportsController extends BaseController
 {
@@ -39,11 +40,36 @@ class ReportsController extends BaseController
         $context['format'] = $format;
         $context['filters']['programid'] = $programid;
         $context['filters']['priorprogramid'] = $app->input->getInt('priorprogramid', 0);
+        $context['filters']['agegroup'] = $app->input->getInt('agegroup', 0);
                
         $report = ReportFactory::create($viewmode);
         $report->setContext($context);
         echo $report->render();
         
+        $app->close();
+    }
+
+    /**
+     * AJAX: returns <option> tags for the age groups used by the selected program's divisions.
+     * Used by the "Team History by Age Group" report filter.
+     */
+    public function ageGroups()
+    {
+        $app = Factory::getApplication();
+
+        $this->checkToken('get');
+
+        $programid = $app->input->getInt('programid', 0);
+
+        $options = '<option value="0">(All age groups)</option>';
+        foreach (TeamHistory::getAgeGroups($programid) as $ag) {
+            $options .= '<option value="' . $ag . '">' . $ag . '</option>';
+        }
+
+        $app->setHeader('Content-Type', 'text/html; charset=utf-8', true);
+        $app->setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0', true);
+        echo $options;
+
         $app->close();
     }
 
@@ -88,6 +114,7 @@ class ReportsController extends BaseController
         $context['format'] = $format;
         $context['filters']['programid'] = $programid;
         $context['filters']['priorprogramid'] = $app->input->getInt('priorprogramid', 0);
+        $context['filters']['agegroup'] = $app->input->getInt('agegroup', 0);
 
         $filters = $context['filters'];
         

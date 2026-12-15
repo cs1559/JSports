@@ -20,6 +20,21 @@ HTMLHelper::_('behavior.keepalive');
 $app   = Factory::getApplication();
 $token = $app->getFormToken();
 
+// Age groups used by each program's published divisions (for the Team History report).
+$db = Factory::getContainer()->get(\Joomla\Database\DatabaseInterface::class);
+$agQuery = $db->getQuery(true)
+    ->select('DISTINCT ' . $db->quoteName('programid') . ', ' . $db->quoteName('agegroup'))
+    ->from($db->quoteName('#__jsports_divisions'))
+    ->where($db->quoteName('published') . ' = 1')
+    ->where($db->quoteName('agegroup') . ' IS NOT NULL')
+    ->where($db->quoteName('agegroup') . ' > 0')
+    ->order([$db->quoteName('programid'), $db->quoteName('agegroup')]);
+$db->setQuery($agQuery);
+$ageGroups = [];
+foreach ($db->loadAssocList() as $r) {
+    $ageGroups[(int) $r['programid']][] = (int) $r['agegroup'];
+}
+
 ?>
 
 <form action="<?php echo Route::_('index.php?option=com_jsports&view=reports'); ?>" method="post" name="adminForm" id="adminForm">
@@ -38,8 +53,10 @@ $token = $app->getFormToken();
                 <option value="registrationlist">Registration - List Registrations</option>
                 <option value="noroster">Roster - Teams with NO Roster</option>
                 <option value="duplicateplayers">Roster - Possible Duplicate Players</option>
-                <option value="rundifferential">Run Differential By Division</option>
+                <option value="rundifferential">Games - Margin of Victory by Division</option>
                 <option value="divisionbalance">Divisions - Balance Check (uses prior season)</option>
+                <option value="yearoveryear">Teams - Year Over Year by Age Group</option>
+                <option value="teamhistory">Teams - Team History</option>
                 <option value="sponsorshipclick">Sponsorship Click Report</option>
                 <option value="campaignsclick">Campaigns Click Report</option>
             </select>
@@ -60,9 +77,17 @@ $token = $app->getFormToken();
             </select>
         </div>
 
+        <!-- Age group (used by the Team History report) -->
+        <div class="col-auto" id="agegroup-wrap" style="display:none">
+            <label class="form-label">Age Group</label>
+            <select id="agegroup" class="form-select">
+                <option value="">-- Select Age Group --</option>
+            </select>
+        </div>
+
         <!-- Prior program (used by the Division Balance report) -->
         <div class="col-auto" id="priorprogram-wrap" style="display:none">
-            <label class="form-label">Ratings From</label>
+            <label class="form-label" id="priorprogram-label">Ratings From</label>
             <select id="priorprogramid" class="form-select">
                 <option value="0">(Auto - most recent prior program)</option>
                 <?php foreach ($this->programs as $program) : ?>
@@ -96,14 +121,43 @@ $token = $app->getFormToken();
 </div>
 
 <script>
-// Show the "Ratings From" picker only for the Division Balance report.
+// Show the prior-program picker for reports that compare with an earlier program,
+// and the age group picker for reports that need an age group.
 (function () {
-    const vm = document.getElementById('viewmode');
+    const vm  = document.getElementById('viewmode');
+    const pgm = document.getElementById('programid');
+    const ag  = document.getElementById('agegroup');
+    const needsAgeGroup = ['teamhistory'];
+    const ageGroups = <?php echo json_encode($ageGroups); ?>;
+
+    const loadAgeGroups = () => {
+        const keep = ag.value;
+        ag.innerHTML = '<option value="">-- Select Age Group --</option>';
+        (ageGroups[pgm.value] || []).forEach((a) => {
+            const o = document.createElement('option');
+            o.value = a;
+            o.textContent = a;
+            ag.appendChild(o);
+        });
+        ag.value = keep;            // keeps the choice if the new program has it
+        if (ag.value !== keep) {
+            ag.value = '';
+        }
+    };
+
     const toggle = () => {
+        const showAg = needsAgeGroup.includes(vm.value);
+        document.getElementById('agegroup-wrap').style.display = showAg ? '' : 'none';
+        if (showAg) {
+            loadAgeGroups();
+        }
         document.getElementById('priorprogram-wrap').style.display =
-            vm.value === 'divisionbalance' ? '' : 'none';
+            ['divisionbalance', 'yearoveryear'].includes(vm.value) ? '' : 'none';
+        document.getElementById('priorprogram-label').textContent =
+            vm.value === 'yearoveryear' ? 'Compare With' : 'Ratings From';
     };
     vm.addEventListener('change', toggle);
+    pgm.addEventListener('change', loadAgeGroups);
     toggle();
 })();
 
@@ -114,6 +168,12 @@ document.getElementById('previewBtn').addEventListener('click', function(e) {
     const viewmode  = document.getElementById('viewmode').value;
     const rformat   = document.getElementById('rformat').value;
     const priorprogramid = document.getElementById('priorprogramid').value;
+    const agegroup = document.getElementById('agegroup').value;
+
+    if (['teamhistory'].includes(viewmode) && !agegroup) {
+        alert('Please select an age group.');
+        return;
+    }
 
     // CSV: do a normal navigation so Content-Disposition triggers download
     if (rformat === 'csv') {
@@ -123,7 +183,8 @@ document.getElementById('previewBtn').addEventListener('click', function(e) {
             programid: programid,
             viewmode: viewmode,
             rformat: rformat,
-            priorprogramid: priorprogramid
+            priorprogramid: priorprogramid,
+            agegroup: agegroup
         });
 
         window.location.href =
@@ -141,7 +202,8 @@ document.getElementById('previewBtn').addEventListener('click', function(e) {
             programid: programid,
             rformat: rformat,
             viewmode: viewmode,
-            priorprogramid: priorprogramid
+            priorprogramid: priorprogramid,
+            agegroup: agegroup
         }).toString(),
 
         onSuccess: function(response) {
