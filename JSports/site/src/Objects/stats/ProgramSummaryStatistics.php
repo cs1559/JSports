@@ -182,13 +182,28 @@ class ProgramSummaryStatistics
     }
 
     /**
-     * Margin figures per division, in division order, with the number of teams in each.
+     * Margin figures per division, in division order, with the number of teams in each and the
+     * share of decided games in each margin band (pct_band: MARGIN_BAND_LOW to MARGIN_BAND_HIGH
+     * runs, pct_over: more than MARGIN_BAND_HIGH). One-run games are pct_one_run from the report.
      */
     public function getDivisionMargins() : array
     {
         $games = [];
+        $bands = [];     // divisionid => decided, band, over
         foreach ($this->completed() as $g) {
             $d = (int) $g['divisionid'];
+
+            $margin = abs((int) $g['hometeamscore'] - (int) $g['awayteamscore']);
+            $bands[$d] ??= ['decided' => 0, 'band' => 0, 'over' => 0];
+            if ($margin > 0) {
+                $bands[$d]['decided']++;
+                if ($margin > self::MARGIN_BAND_HIGH) {
+                    $bands[$d]['over']++;
+                } elseif ($margin >= self::MARGIN_BAND_LOW) {
+                    $bands[$d]['band']++;
+                }
+            }
+
             $games[] = [
                 'divisionid'    => $d,
                 'name'          => $this->divisions[$d]['name'] ?? '',
@@ -205,6 +220,10 @@ class ProgramSummaryStatistics
         $rows = RunDifferential::summarize($games);
         foreach ($rows as $r) {
             $r->teams = $teamsPerDiv[$r->divisionid] ?? 0;
+
+            $b = $bands[$r->divisionid] ?? ['decided' => 0, 'band' => 0, 'over' => 0];
+            $r->pct_band = $b['decided'] ? round(100 * $b['band'] / $b['decided'], 1) : null;
+            $r->pct_over = $b['decided'] ? round(100 * $b['over'] / $b['decided'], 1) : null;
         }
 
         return $rows;

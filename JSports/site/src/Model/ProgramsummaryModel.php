@@ -98,7 +98,9 @@ class ProgramsummaryModel extends BaseDatabaseModel
             $this->loadLeagueGames($programid),
             $this->loadDivisions($programid),
             $teams,
-            Factory::getDate()->format('Y-m-d')
+            // Today in the site's time zone (Factory::getDate() alone is UTC, which rolls over at
+            // 6 PM Central and would count that evening's games as having no score).
+            Factory::getDate('now', Factory::getApplication()->get('offset'))->format('Y-m-d', true)
         );
 
         $this->schedule        = $stats->getSchedule();

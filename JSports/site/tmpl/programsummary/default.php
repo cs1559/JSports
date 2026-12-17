@@ -12,6 +12,7 @@ defined('_JEXEC') or die();
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\Layout\LayoutHelper;
 use FP4P\Component\JSports\Site\Objects\stats\ProgramSummaryStatistics;
 
 /** @var \FP4P\Component\JSports\Site\View\Programsummary\HtmlView $this */
@@ -56,19 +57,10 @@ $gameSub = function (?array $g) : string {
 				<h1 class="teamsummary-title"><?php echo $this->escape($this->program->name); ?></h1>
 				<div class="teamsummary-subtitle"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_HEADING'); ?></div>
 			</div>
-			<form class="ps-picker" method="get" action="<?php echo Route::_('index.php'); ?>">
-				<input type="hidden" name="option" value="com_jsports">
-				<input type="hidden" name="view" value="programsummary">
-				<label for="ps-programid"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_PROGRAM'); ?></label>
-				<select id="ps-programid" name="programid" class="form-select" onchange="this.form.submit()">
-					<?php foreach ($this->programlist as $prog) { ?>
-						<option value="<?php echo (int) $prog->id; ?>"<?php echo (int) $prog->id === (int) $this->program->id ? ' selected' : ''; ?>>
-							<?php echo $this->escape($prog->name); ?>
-						</option>
-					<?php } ?>
-				</select>
-				<noscript><button type="submit" class="btn btn-primary"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_GO'); ?></button></noscript>
-			</form>
+			<?php echo LayoutHelper::render('jsports.programsummary.picker', [
+			    'programs'   => $this->programlist,
+			    'selectedid' => (int) $this->program->id,
+			], JPATH_SITE . '/components/com_jsports/layouts'); ?>
 		</div>
 	</div>
 
@@ -180,6 +172,8 @@ $gameSub = function (?array $g) : string {
 						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_AVG_MARGIN_SHORT'); ?></th>
 						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_MEDIAN_SHORT'); ?></th>
 						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_ONERUN_SHORT'); ?></th>
+						<th scope="col" class="ps-num"><?php echo Text::sprintf('COM_JSPORTS_PROGRAMSUMMARY_RANGE_SHORT', ProgramSummaryStatistics::MARGIN_BAND_LOW, ProgramSummaryStatistics::MARGIN_BAND_HIGH); ?></th>
+						<th scope="col" class="ps-num"><?php echo Text::sprintf('COM_JSPORTS_PROGRAMSUMMARY_MORE_SHORT', ProgramSummaryStatistics::MARGIN_BAND_HIGH + 1); ?></th>
 						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_BLOWOUTS_SHORT'); ?></th>
 						<?php if ($showLeaders) { ?>
 							<th scope="col"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_LEADER'); ?></th>
@@ -195,6 +189,8 @@ $gameSub = function (?array $g) : string {
 						<td class="ps-num"><?php echo $this->num($d->avg_margin); ?></td>
 						<td class="ps-num"><?php echo $this->num($d->median_margin); ?></td>
 						<td class="ps-num"><?php echo $this->pct($d->pct_one_run); ?></td>
+						<td class="ps-num"><?php echo $this->pct($d->pct_band); ?></td>
+						<td class="ps-num"><?php echo $this->pct($d->pct_over); ?></td>
 						<td class="ps-num"><?php echo $this->pct($d->pct_blowout); ?></td>
 						<?php if ($showLeaders) { ?>
 							<td>
