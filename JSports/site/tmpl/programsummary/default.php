@@ -12,6 +12,7 @@ defined('_JEXEC') or die();
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Component\ComponentHelper;
+use FP4P\Component\JSports\Site\Objects\stats\ProgramSummaryStatistics;
 
 /** @var \FP4P\Component\JSports\Site\View\Programsummary\HtmlView $this */
 
@@ -135,6 +136,15 @@ $gameSub = function (?array $g) : string {
 					<div class="ps-card-value">-</div>
 				<?php } ?>
 			</div>
+			<?php foreach (['marginone'  => Text::_('COM_JSPORTS_PROGRAMSUMMARY_DECIDED_BY_ONE'),
+			                'marginband' => Text::sprintf('COM_JSPORTS_PROGRAMSUMMARY_DECIDED_BY_RANGE', ProgramSummaryStatistics::MARGIN_BAND_LOW, ProgramSummaryStatistics::MARGIN_BAND_HIGH),
+			                'marginover' => Text::sprintf('COM_JSPORTS_PROGRAMSUMMARY_DECIDED_BY_MORE', ProgramSummaryStatistics::MARGIN_BAND_HIGH + 1)] as $key => $label) { ?>
+			<div class="ps-card">
+				<div class="ts-label"><?php echo $label; ?></div>
+				<div class="ps-card-value"><?php echo (int) $h[$key]['count']; ?></div>
+				<div class="ts-sub"><?php echo Text::sprintf('COM_JSPORTS_PROGRAMSUMMARY_OF_DECIDED', $this->pct($h[$key]['pct'])); ?></div>
+			</div>
+			<?php } ?>
 			<div class="ps-card">
 				<div class="ts-label"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_UNBEATEN'); ?></div>
 				<div class="ps-card-value"><?php echo count($h['unbeaten']); ?></div>
@@ -151,7 +161,7 @@ $gameSub = function (?array $g) : string {
 	<div class="teamsummary-footnote">
 		<?php echo Text::sprintf('COM_JSPORTS_PROGRAMSUMMARY_FOOTNOTE',
 		    \FP4P\Component\JSports\Site\Reports\RunDifferential::BLOWOUT_MARGIN,
-		    \FP4P\Component\JSports\Site\Objects\stats\ProgramSummaryStatistics::UNBEATEN_MIN_GAMES); ?>
+		    ProgramSummaryStatistics::UNBEATEN_MIN_GAMES); ?>
 	</div>
 
 	<!-- COMPETITIVENESS BY DIVISION -->

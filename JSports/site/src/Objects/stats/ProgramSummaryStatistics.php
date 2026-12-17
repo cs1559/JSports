@@ -27,6 +27,11 @@ class ProgramSummaryStatistics
     /** A team needs at least this many completed games to be listed as unbeaten. */
     public const UNBEATEN_MIN_GAMES = 3;
 
+    /** Margin bands for the "decided by" highlight counts: MARGIN_BAND_LOW to MARGIN_BAND_HIGH runs,
+     *  and more than MARGIN_BAND_HIGH runs. */
+    public const MARGIN_BAND_LOW  = 2;
+    public const MARGIN_BAND_HIGH = 6;
+
     /** @var array<int, array<string, mixed>> */
     protected array $games;
 
@@ -232,6 +237,10 @@ class ProgramSummaryStatistics
      * longeststreak   longest run of consecutive wins (a tie or loss ends it)
      * mostonerun      team with the most one-run wins
      * unbeaten        teams with no losses and at least UNBEATEN_MIN_GAMES completed games
+     * marginone       ['count', 'pct'] games won by exactly 1 run
+     * marginband      ['count', 'pct'] games won by MARGIN_BAND_LOW to MARGIN_BAND_HIGH runs
+     * marginover      ['count', 'pct'] games won by more than MARGIN_BAND_HIGH runs
+     *                 (pct is of completed games with a winner; null when there are none)
      *
      * Each entry is null when there is nothing to show. Ties for a record keep the earliest.
      */
@@ -240,6 +249,11 @@ class ProgramSummaryStatistics
         $games = $this->completed();
         $h = ['highestscoring' => null, 'biggestwin' => null, 'longeststreak' => null,
               'mostonerun' => null, 'unbeaten' => []];
+
+        $decided = 0;
+        $one     = 0;
+        $band    = 0;
+        $over    = 0;
 
         $rec = [];       // teamid => w, l, t, onerun, cur, best
         $bestTotal = -1;
@@ -264,9 +278,20 @@ class ProgramSummaryStatistics
                 $bestTotal = $hs + $as;
                 $h['highestscoring'] = $desc;
             }
-            if (abs($hs - $as) > $bestMargin) {
-                $bestMargin = abs($hs - $as);
+            $margin = abs($hs - $as);
+            if ($margin > $bestMargin) {
+                $bestMargin = $margin;
                 $h['biggestwin'] = $desc;
+            }
+            if ($margin > 0) {
+                $decided++;
+                if ($margin === 1) {
+                    $one++;
+                } elseif ($margin > self::MARGIN_BAND_HIGH) {
+                    $over++;
+                } elseif ($margin >= self::MARGIN_BAND_LOW) {
+                    $band++;
+                }
             }
 
             foreach ([[$hid, $hs - $as], [$aid, $as - $hs]] as [$tid, $m]) {
@@ -302,6 +327,10 @@ class ProgramSummaryStatistics
                 $h['unbeaten'][] = $who + ['record' => $r['w'] . '-0' . ($r['t'] ? '-' . $r['t'] : '')];
             }
         }
+
+        $h['marginone']  = ['count' => $one, 'pct' => $decided ? 100 * $one / $decided : null];
+        $h['marginband'] = ['count' => $band, 'pct' => $decided ? 100 * $band / $decided : null];
+        $h['marginover'] = ['count' => $over, 'pct' => $decided ? 100 * $over / $decided : null];
 
         usort($h['unbeaten'], static fn($a, $b) => strcmp($a['teamname'], $b['teamname']));
 

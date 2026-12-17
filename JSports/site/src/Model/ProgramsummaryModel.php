@@ -16,8 +16,8 @@ use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use FP4P\Component\JSports\Site\Services\ProgramsService;
 use FP4P\Component\JSports\Site\Services\StandingsService;
+use FP4P\Component\JSports\Site\Services\TeamService;
 use FP4P\Component\JSports\Site\Objects\stats\ProgramSummaryStatistics;
-use FP4P\Component\JSports\Site\Reports\YearOverYear;
 use FP4P\Component\JSports\Administrator\Table\ProgramsTable;
 
 /**
@@ -90,7 +90,7 @@ class ProgramsummaryModel extends BaseDatabaseModel
 
         // Participating teams: published map rows only.
         $teams = [];
-        foreach (YearOverYear::loadParticipants($programid) as $row) {
+        foreach (TeamService::getTeamsByProgram($programid, true) as $row) {
             $teams[(int) $row['teamid']] ??= ['teamname' => $row['teamname'], 'divisionid' => (int) $row['divisionid']];
         }
 

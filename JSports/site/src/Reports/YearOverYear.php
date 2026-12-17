@@ -10,6 +10,7 @@ namespace FP4P\Component\JSports\Site\Reports;
 defined('_JEXEC') or die;
 
 use FP4P\Component\JSports\Site\Helpers\DateHelper;
+use FP4P\Component\JSports\Site\Services\TeamService;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Layout\LayoutHelper;
 use Joomla\Database\DatabaseInterface;
@@ -116,9 +117,9 @@ class YearOverYear extends AbstractReport
 
     /**
      * Most recent earlier program in the same league that has published map rows.
-     * Also used by the Program Summary view.
+     * (DivisionBalance has its own version that looks for completed games instead.)
      */
-    public static function findPriorProgram(int $programid): int
+    private static function findPriorProgram(int $programid): int
     {
         $db = self::db();
 
@@ -162,32 +163,6 @@ class YearOverYear extends AbstractReport
         return (string) $db->loadResult();
     }
 
-    /**
-     * Teams that participated in a program: published map rows only.
-     * Also used by the Program Summary view.
-     */
-    public static function loadParticipants(int $programid): array
-    {
-        $db = self::db();
-        $query = $db->getQuery(true)
-            ->select([
-                $db->quoteName('m.teamid'),
-                $db->quoteName('t.name', 'teamname'),
-                $db->quoteName('m.divisionid'),
-                $db->quoteName('d.agegroup'),
-            ])
-            ->from($db->quoteName('#__jsports_map', 'm'))
-            ->innerJoin($db->quoteName('#__jsports_teams', 't') . ' ON ' . $db->quoteName('t.id') . ' = ' . $db->quoteName('m.teamid'))
-            ->innerJoin($db->quoteName('#__jsports_divisions', 'd') . ' ON ' . $db->quoteName('d.id') . ' = ' . $db->quoteName('m.divisionid'))
-            ->where($db->quoteName('m.programid') . ' = :pid')
-            ->where($db->quoteName('m.published') . ' = 1')
-            ->order([$db->quoteName('d.agegroup'), $db->quoteName('t.name')])
-            ->bind(':pid', $programid, ParameterType::INTEGER);
-        $db->setQuery($query);
-
-        return $db->loadAssocList();
-    }
-
     // ---------------------------------------------------------------------------------
     // Analysis
     // ---------------------------------------------------------------------------------
@@ -200,8 +175,9 @@ class YearOverYear extends AbstractReport
 
         $prior = $this->priorprogramid ?: self::findPriorProgram($this->programid);
 
-        $current = self::loadParticipants($this->programid);
-        $before  = $prior ? self::loadParticipants($prior) : [];
+        // Participating teams: published map rows only.
+        $current = TeamService::getTeamsByProgram($this->programid, true);
+        $before  = $prior ? TeamService::getTeamsByProgram($prior, true) : [];
 
         $this->analysis = self::buildAnalysis($before, $current) + [
             'programid'        => $this->programid,
