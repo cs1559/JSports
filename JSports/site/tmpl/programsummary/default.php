@@ -14,6 +14,7 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Layout\LayoutHelper;
 use FP4P\Component\JSports\Site\Objects\stats\ProgramSummaryStatistics;
+use FP4P\Component\JSports\Site\Helpers\MarginSettings;
 
 /** @var \FP4P\Component\JSports\Site\View\Programsummary\HtmlView $this */
 
@@ -129,8 +130,8 @@ $gameSub = function (?array $g) : string {
 				<?php } ?>
 			</div>
 			<?php foreach (['marginone'  => Text::_('COM_JSPORTS_PROGRAMSUMMARY_DECIDED_BY_ONE'),
-			                'marginband' => Text::sprintf('COM_JSPORTS_PROGRAMSUMMARY_DECIDED_BY_RANGE', ProgramSummaryStatistics::MARGIN_BAND_LOW, ProgramSummaryStatistics::MARGIN_BAND_HIGH),
-			                'marginover' => Text::sprintf('COM_JSPORTS_PROGRAMSUMMARY_DECIDED_BY_MORE', ProgramSummaryStatistics::MARGIN_BAND_HIGH + 1)] as $key => $label) { ?>
+			                'marginband' => Text::sprintf('COM_JSPORTS_PROGRAMSUMMARY_DECIDED_BY_RANGE', ProgramSummaryStatistics::MARGIN_BAND_LOW, MarginSettings::bandHigh()),
+			                'marginover' => Text::sprintf('COM_JSPORTS_PROGRAMSUMMARY_DECIDED_BY_MORE', MarginSettings::bandHigh() + 1)] as $key => $label) { ?>
 			<div class="ps-card">
 				<div class="ts-label"><?php echo $label; ?></div>
 				<div class="ps-card-value"><?php echo (int) $h[$key]['count']; ?></div>
@@ -152,7 +153,7 @@ $gameSub = function (?array $g) : string {
 
 	<div class="teamsummary-footnote">
 		<?php echo Text::sprintf('COM_JSPORTS_PROGRAMSUMMARY_FOOTNOTE',
-		    \FP4P\Component\JSports\Site\Reports\RunDifferential::BLOWOUT_MARGIN,
+		    MarginSettings::blowout(),
 		    ProgramSummaryStatistics::UNBEATEN_MIN_GAMES); ?>
 	</div>
 
@@ -172,8 +173,8 @@ $gameSub = function (?array $g) : string {
 						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_AVG_MARGIN_SHORT'); ?></th>
 						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_MEDIAN_SHORT'); ?></th>
 						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_ONERUN_SHORT'); ?></th>
-						<th scope="col" class="ps-num"><?php echo Text::sprintf('COM_JSPORTS_PROGRAMSUMMARY_RANGE_SHORT', ProgramSummaryStatistics::MARGIN_BAND_LOW, ProgramSummaryStatistics::MARGIN_BAND_HIGH); ?></th>
-						<th scope="col" class="ps-num"><?php echo Text::sprintf('COM_JSPORTS_PROGRAMSUMMARY_MORE_SHORT', ProgramSummaryStatistics::MARGIN_BAND_HIGH + 1); ?></th>
+						<th scope="col" class="ps-num"><?php echo Text::sprintf('COM_JSPORTS_PROGRAMSUMMARY_RANGE_SHORT', ProgramSummaryStatistics::MARGIN_BAND_LOW, MarginSettings::bandHigh()); ?></th>
+						<th scope="col" class="ps-num"><?php echo Text::sprintf('COM_JSPORTS_PROGRAMSUMMARY_MORE_SHORT', MarginSettings::bandHigh() + 1); ?></th>
 						<th scope="col" class="ps-num"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_BLOWOUTS_SHORT'); ?></th>
 						<?php if ($showLeaders) { ?>
 							<th scope="col"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_LEADER'); ?></th>

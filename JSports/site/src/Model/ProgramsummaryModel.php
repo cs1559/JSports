@@ -18,6 +18,7 @@ use FP4P\Component\JSports\Site\Services\ProgramsService;
 use FP4P\Component\JSports\Site\Services\StandingsService;
 use FP4P\Component\JSports\Site\Services\TeamService;
 use FP4P\Component\JSports\Site\Objects\stats\ProgramSummaryStatistics;
+use FP4P\Component\JSports\Site\Helpers\MarginSettings;
 use FP4P\Component\JSports\Administrator\Table\ProgramsTable;
 
 /**
@@ -100,7 +101,10 @@ class ProgramsummaryModel extends BaseDatabaseModel
             $teams,
             // Today in the site's time zone (Factory::getDate() alone is UTC, which rolls over at
             // 6 PM Central and would count that evening's games as having no score).
-            Factory::getDate('now', Factory::getApplication()->get('offset'))->format('Y-m-d', true)
+            Factory::getDate('now', Factory::getApplication()->get('offset'))->format('Y-m-d', true),
+            // Blowout and margin bands from the component options (Options > Reporting)
+            MarginSettings::blowout(),
+            MarginSettings::bandHigh()
         );
 
         $this->schedule        = $stats->getSchedule();

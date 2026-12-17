@@ -11,6 +11,7 @@
 defined('_JEXEC') or die;
 
 use FP4P\Component\JSports\Site\Reports\RunDifferential;
+use FP4P\Component\JSports\Site\Helpers\MarginSettings;
 
 $e   = fn($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 $num = fn($v) => $v === null ? '&ndash;' : sprintf('%.2f', $v);
@@ -23,7 +24,7 @@ $pct = fn($v) => $v === null ? '&ndash;' : sprintf('%.1f%%', $v);
     Margins are computed from completed league games with a winner (ties are counted separately).
     <em>Capped avg</em> limits each game's margin to <?php echo RunDifferential::MARGIN_CAP; ?> runs
     so a few blowouts don't dominate. <em>Blowouts</em> are wins by
-    <?php echo RunDifferential::BLOWOUT_MARGIN; ?> or more runs. Possible forfeits are included,
+    <?php echo MarginSettings::blowout(); ?> or more runs. Possible forfeits are included,
     because they can't be identified reliably.
 </p>
 

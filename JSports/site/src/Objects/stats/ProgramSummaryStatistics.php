@@ -27,10 +27,14 @@ class ProgramSummaryStatistics
     /** A team needs at least this many completed games to be listed as unbeaten. */
     public const UNBEATEN_MIN_GAMES = 3;
 
-    /** Margin bands for the "decided by" highlight counts: MARGIN_BAND_LOW to MARGIN_BAND_HIGH runs,
-     *  and more than MARGIN_BAND_HIGH runs. */
+    /** Margin bands: games are grouped as won by 1 run, by MARGIN_BAND_LOW to the high end, and by
+     *  more than the high end. The low end is fixed; the high end comes from the
+     *  "margin_band_high" component option, with MARGIN_BAND_HIGH as the default (see MarginSettings). */
     public const MARGIN_BAND_LOW  = 2;
     public const MARGIN_BAND_HIGH = 6;
+
+    protected int $blowout;
+    protected int $bandHigh;
 
     /** @var array<int, array<string, mixed>> */
     protected array $games;
@@ -49,13 +53,22 @@ class ProgramSummaryStatistics
      * @param array  $divisions  divisionid => ['name' => , 'agegroup' => , 'ordering' => ]
      * @param array  $teams      teamid => ['teamname' => , 'divisionid' => ] (published map rows)
      * @param string $today      Y-m-d; games before this date are "due"
+     * @param int    $blowout    blowout margin (RunDifferential::summarize)
+     * @param int    $bandHigh   high end of the middle margin band (the low end is MARGIN_BAND_LOW)
+     *
+     * The margin values are passed in (the model reads them through MarginSettings) so this class
+     * stays free of Joomla calls.
      */
-    public function __construct(array $games, array $divisions, array $teams, string $today)
+    public function __construct(array $games, array $divisions, array $teams, string $today,
+        int $blowout = RunDifferential::BLOWOUT_MARGIN,
+        int $bandHigh = self::MARGIN_BAND_HIGH)
     {
         $this->games     = $games;
         $this->divisions = $divisions;
         $this->teams     = $teams;
         $this->today     = $today;
+        $this->blowout   = $blowout;
+        $this->bandHigh  = $bandHigh;
     }
 
     /** Completed games with a home and away team, in date order. */
@@ -176,15 +189,15 @@ class ProgramSummaryStatistics
             'name'          => '',
             'hometeamscore' => $g['hometeamscore'],
             'awayteamscore' => $g['awayteamscore'],
-        ], $this->completed()));
+        ], $this->completed()), $this->blowout);
 
         return $rows[0] ?? null;
     }
 
     /**
      * Margin figures per division, in division order, with the number of teams in each and the
-     * share of decided games in each margin band (pct_band: MARGIN_BAND_LOW to MARGIN_BAND_HIGH
-     * runs, pct_over: more than MARGIN_BAND_HIGH). One-run games are pct_one_run from the report.
+     * share of decided games in each margin band (pct_band: MARGIN_BAND_LOW to bandHigh runs,
+     * pct_over: more than bandHigh). One-run games are pct_one_run from the report.
      */
     public function getDivisionMargins() : array
     {
@@ -197,7 +210,7 @@ class ProgramSummaryStatistics
             $bands[$d] ??= ['decided' => 0, 'band' => 0, 'over' => 0];
             if ($margin > 0) {
                 $bands[$d]['decided']++;
-                if ($margin > self::MARGIN_BAND_HIGH) {
+                if ($margin > $this->bandHigh) {
                     $bands[$d]['over']++;
                 } elseif ($margin >= self::MARGIN_BAND_LOW) {
                     $bands[$d]['band']++;
@@ -217,7 +230,7 @@ class ProgramSummaryStatistics
 
         $teamsPerDiv = $this->teamsPerDivision();
 
-        $rows = RunDifferential::summarize($games);
+        $rows = RunDifferential::summarize($games, $this->blowout);
         foreach ($rows as $r) {
             $r->teams = $teamsPerDiv[$r->divisionid] ?? 0;
 
@@ -257,8 +270,8 @@ class ProgramSummaryStatistics
      * mostonerun      team with the most one-run wins
      * unbeaten        teams with no losses and at least UNBEATEN_MIN_GAMES completed games
      * marginone       ['count', 'pct'] games won by exactly 1 run
-     * marginband      ['count', 'pct'] games won by MARGIN_BAND_LOW to MARGIN_BAND_HIGH runs
-     * marginover      ['count', 'pct'] games won by more than MARGIN_BAND_HIGH runs
+     * marginband      ['count', 'pct'] games won by MARGIN_BAND_LOW to bandHigh runs
+     * marginover      ['count', 'pct'] games won by more than bandHigh runs
      *                 (pct is of completed games with a winner; null when there are none)
      *
      * Each entry is null when there is nothing to show. Ties for a record keep the earliest.
@@ -306,7 +319,7 @@ class ProgramSummaryStatistics
                 $decided++;
                 if ($margin === 1) {
                     $one++;
-                } elseif ($margin > self::MARGIN_BAND_HIGH) {
+                } elseif ($margin > $this->bandHigh) {
                     $over++;
                 } elseif ($margin >= self::MARGIN_BAND_LOW) {
                     $band++;

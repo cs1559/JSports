@@ -123,11 +123,6 @@
 			description="COM_JSPORTS_REPORTING_BLOWOUT_DESC">
 		</field>
 
-		<field name="margin_band_low" type="text" default=""
-			label="COM_JSPORTS_REPORTING_MARGIN_BAND_LOW"
-			description="COM_JSPORTS_REPORTING_MARGIN_BAND_LOW_DESC">
-		</field>
-
 		<field name="margin_band_high" type="text" default=""
 			label="COM_JSPORTS_REPORTING_MARGIN_BAND_HIGH"
 			description="COM_JSPORTS_REPORTING_MARGIN_BAND_HIGH_DESC">
