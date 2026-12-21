@@ -11,6 +11,7 @@
   <th>First Name</th>
   <th>Soundex Value</th>
   <th>Age Group</th>
+  <th>Classification</th>
   <th>Division</th>
   <th>Team Name</th>
 </tr>
@@ -25,6 +26,7 @@ foreach ($displayData as $row) {
 					<td><?php echo $row->firstname; ?> </td>
 					<td><?php echo $row->soundex; ?> </td>
 					<td><?php echo $row->agegroup; ?> </td>
+					<td><?php echo $row->classification; ?> </td>
 					<td><?php echo $row->divisionname; ?></td>
 					<td><?php echo $row->teamname; ?> </td>
 

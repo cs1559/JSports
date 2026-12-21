@@ -8,6 +8,7 @@
 namespace FP4P\Component\JSports\Site\Reports;
 
 use Joomla\CMS\Factory;
+use FP4P\Component\JSports\Site\Helpers\MarginSettings;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 
@@ -24,14 +25,16 @@ use Joomla\Database\ParameterType;
  * Columns per division:
  *   games, ties, decided games,
  *   average margin, median margin, capped average (each margin limited to MARGIN_CAP),
- *   % one-run games and % blowouts (margin >= BLOWOUT_MARGIN), both out of decided games.
+ *   % one-run games and % blowouts (margin >= the "blowout" component option), both out of
+ *   decided games.
  */
 class RunDifferential extends AbstractReport
 {
     /** Largest margin counted for one game in the capped average. */
     public const MARGIN_CAP = 10;
 
-    /** A win by at least this many runs counts as a blowout. */
+    /** Default blowout margin, used when the "blowout" component option is blank or invalid
+     *  (see MarginSettings). A win by at least this many runs counts as a blowout. */
     public const BLOWOUT_MARGIN = 10;
 
     private $programid;
@@ -71,10 +74,14 @@ class RunDifferential extends AbstractReport
      *
      * @param array $games  rows: divisionid, name, hometeamscore, awayteamscore,
      *                      already in display order
+     * @param int|null $blowout  blowout margin; null reads the "blowout" component option
      * @return array        one object per division
      */
-    public static function summarize(array $games): array
+    public static function summarize(array $games, ?int $blowout = null): array
     {
+        // null = the "blowout" component option (tests pass a value to avoid reading config)
+        $blowout ??= MarginSettings::blowout();
+
         $divs = [];
         foreach ($games as $g) {
             $id = (int) $g['divisionid'];
@@ -102,7 +109,7 @@ class RunDifferential extends AbstractReport
                 'median_margin'  => $n ? self::median($m) : null,
                 'capped_avg'     => $n ? round(array_sum(array_map(fn($x) => min($x, self::MARGIN_CAP), $m)) / $n, 2) : null,
                 'pct_one_run'    => $n ? round(100 * count(array_filter($m, fn($x) => $x === 1)) / $n, 1) : null,
-                'pct_blowout'    => $n ? round(100 * count(array_filter($m, fn($x) => $x >= self::BLOWOUT_MARGIN)) / $n, 1) : null,
+                'pct_blowout'    => $n ? round(100 * count(array_filter($m, fn($x) => $x >= $blowout)) / $n, 1) : null,
             ];
         }
 

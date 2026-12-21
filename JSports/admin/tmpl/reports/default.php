@@ -53,6 +53,7 @@ foreach ($db->loadAssocList() as $r) {
                 <option value="registrationlist">Registration - List Registrations</option>
                 <option value="noroster">Roster - Teams with NO Roster</option>
                 <option value="duplicateplayers">Roster - Possible Duplicate Players</option>
+                <option value="duplicateplayersbyagegroup">Roster - Possible Duplicate Players by Age Group</option>
                 <option value="rundifferential">Games - Margin of Victory by Division</option>
                 <option value="divisionbalance">Divisions - Balance Check (uses prior season)</option>
                 <option value="yearoveryear">Teams - Year Over Year by Age Group</option>

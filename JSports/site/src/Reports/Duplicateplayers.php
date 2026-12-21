@@ -63,6 +63,9 @@ INNER JOIN xkrji_jsports_divisions d
 WHERE m.programid = 35
 ORDER BY soundex, r.lastname, r.firstname;
 */
+// Only include players (classification 'P') in this report
+$classification = 'P';
+
 // Subquery to find soundex values that appear more than once
 $subQuery = $db->getQuery(true);
 $subQuery
@@ -82,6 +85,7 @@ $subQuery
         ' ON ' . $db->quoteName('m.divisionid') . ' = ' . $db->quoteName('d.id')
     )
     ->where($db->quoteName('m.programid') . ' = :programid')
+    ->where($db->quoteName('r.classification') . ' = :classification')
     ->group($db->quoteName('soundex'))
     ->having('COUNT(*) > 1');
 
@@ -93,6 +97,7 @@ $query
         $db->quoteName('t.name', 'teamname'),
         $db->quoteName('r.lastname'),
         $db->quoteName('r.firstname'),
+        $db->quoteName('r.classification'),
         'SOUNDEX(CONCAT(' . $db->quoteName('r.lastname') . ', ' . $db->quoteName('r.firstname') . ')) AS ' . $db->quoteName('soundex')
     ])
     ->from($db->quoteName('#__jsports_rosters', 'r'))
@@ -109,13 +114,15 @@ $query
         $db->quoteName('#__jsports_divisions', 'd') .
         ' ON ' . $db->quoteName('m.divisionid') . ' = ' . $db->quoteName('d.id')
     )
-    ->where($db->quoteName('m.programid') . ' = :programid')	
+    ->where($db->quoteName('m.programid') . ' = :programid')
+    ->where($db->quoteName('r.classification') . ' = :classification')
     ->where(
         'SOUNDEX(CONCAT(' . $db->quoteName('r.lastname') . ', ' . $db->quoteName('r.firstname') . ')) IN (' .
         $subQuery->__toString() .
         ')'
     )
     ->bind(':programid', $this->programid, ParameterType::INTEGER)
+    ->bind(':classification', $classification, ParameterType::STRING)
     ->order($db->quoteName('soundex') . ' ASC')
     ->order($db->quoteName('r.lastname') . ' ASC')
     ->order($db->quoteName('r.firstname') . ' ASC');
