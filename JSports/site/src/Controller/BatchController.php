@@ -54,6 +54,7 @@ class BatchController extends BaseController
 
         $params = ComponentHelper::getParams('com_jsports');
         $salt = $params->get('cronkey');
+        $cronlog = $params->get('cronlog');
         $activeonly = $params->get('cronactiveonly',true);
         
         $app = Factory::getApplication();
@@ -97,7 +98,9 @@ class BatchController extends BaseController
             $content = "Invalid Key";
         }
 
-        LogService::info("Batch: [" . $cron_key . "] " . $content);
+        if ($cronlog) {
+            LogService::info("Batch: [" . $cron_key . "] " . $content);
+        }
         
         print $content;
         $app->close();
