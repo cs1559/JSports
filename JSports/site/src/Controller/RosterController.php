@@ -109,13 +109,15 @@ class RosterController extends FormController
         
         try {
             $result = RosterService::delete($id);
-            $this->setMessage("Roster ITEM was successfully deleted",'success');
+            if ($result) {
+                $this->setMessage("Roster ITEM was successfully deleted",'success');
+            } else {
+                $this->setMessage("Roster ITEM was NOT deleted",'error');
+            }
             $redirectURL = 'index.php?option=com_jsports&view=rosters&teamid=' . $item->teamid;
             
         } catch (\Exception $e) {
-            $errors = $item->getErrors();
-            $this->setError($errors[0]);
-            $app->enqueueMessage($errors[0],'error');
+            $this->setMessage("Roster ITEM was NOT deleted",'error');
             $redirectURL = 'index.php?option=com_jsports&view=rosters&teamid=' . $item->teamid;
         }
         
