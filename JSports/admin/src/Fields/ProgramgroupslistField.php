@@ -24,7 +24,7 @@ class ProgramgroupslistField extends ListField
         $result = parent::setup($element, $value, $group);
         
         $form = $this->form;
-        $this->programid = $form->getValue('programid');
+        $this->programid = (int) $form->getValue('programid');
         //$country = $app->input->get('country'); //country is the dynamic value which is being used in the view
         return $result;
         
