@@ -38,6 +38,29 @@
 	margin-bottom: 10px;
 }
 
+/* Sticky first column: the division name stays in view while the table scrolls sideways */
+.ps-sticky-first th:first-child,
+.ps-sticky-first td:first-child {
+	position: sticky;
+	left: 0;
+	z-index: 1;
+	text-align: left;
+	background-color: var(--bs-body-bg, #fff);
+	box-shadow: inset -1px 0 0 #d9dce3;
+}
+
+.ps-sticky-first thead th:first-child {
+	z-index: 2;
+}
+
+@media (max-width: 575.98px) {
+	.ps-sticky-first th:first-child,
+	.ps-sticky-first td:first-child {
+		max-width: 9rem;
+		white-space: normal;
+	}
+}
+
 /* Completion bars (inside the schedule table) */
 .ps-bar-col {
 	min-width: 160px;

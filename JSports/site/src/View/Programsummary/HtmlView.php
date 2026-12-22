@@ -14,7 +14,6 @@ use Joomla\CMS\MVC\View\GenericDataException;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Language\Text;
 use FP4P\Component\JSports\Site\Model\ProgramsummaryModel;
-use FP4P\Component\JSports\Site\Services\SecurityService;
 use FP4P\Component\JSports\Administrator\Table\ProgramsTable;
 
 /**
@@ -46,7 +45,10 @@ class HtmlView extends BaseHtmlView
     /** @var array<int, object> */
     protected $programlist = [];
 
-    /** @var string  Reason shown on the 'unavailable' layout */
+    /** @var int  Players (classification 'P') on participating teams' rosters */
+    protected $players = 0;
+
+    /** @var string  Notice shown above the figures while the program is still being set up */
     protected $message = '';
 
     public function display($tpl = null)
@@ -61,19 +63,18 @@ class HtmlView extends BaseHtmlView
             throw new GenericDataException(Text::_('COM_JSPORTS_PROGRAMSUMMARY_NOTFOUND'), 404);
         }
 
-        $notReady = !empty($this->program->registrationonly)
-            || (empty($this->program->setupfinal) && !SecurityService::isAdmin());
-
-        if ($notReady) {
+        // Always show what the system has (teams, divisions, players, games so far); empty
+        // figures show as 0 or '-'.  While setup isn't final, say the numbers may still change.
+        if (!empty($this->program->registrationonly) || empty($this->program->setupfinal)) {
             $this->message = Text::_('COM_JSPORTS_PROGRAMSUMMARY_NOTREADY');
-            $this->setLayout('unavailable');
-        } else {
-            $this->schedule        = $model->getSchedule();
-            $this->margins         = $model->getMargins();
-            $this->divisionmargins = $model->getDivisionmargins();
-            $this->highlights      = $model->getHighlights();
-            $this->leaders         = $model->getLeaders();
         }
+
+        $this->schedule        = $model->getSchedule();
+        $this->margins         = $model->getMargins();
+        $this->divisionmargins = $model->getDivisionmargins();
+        $this->highlights      = $model->getHighlights();
+        $this->leaders         = $model->getLeaders();
+        $this->players         = $model->getPlayers();
 
         if (count($errors = $model->getErrors())) {
             throw new GenericDataException(implode("\n", $errors), 500);

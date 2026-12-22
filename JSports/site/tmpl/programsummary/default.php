@@ -67,6 +67,12 @@ $gameSub = function (?array $g) : string {
 
 	<hr class="hr-bar">
 
+	<?php if ($this->message !== '') { ?>
+	<div class="teamprofile-section container">
+		<div class="alert alert-info" role="alert"><?php echo $this->escape($this->message); ?></div>
+	</div>
+	<?php } ?>
+
 	<!-- KEY FIGURES -->
 	<div class="teamprofile-section container">
 		<div class="teamsummary-tiles">
@@ -77,6 +83,10 @@ $gameSub = function (?array $g) : string {
 			<div class="ts-tile">
 				<div class="ts-label"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_DIVISIONS'); ?></div>
 				<div class="ts-value"><?php echo (int) $sched['divisions']; ?></div>
+			</div>
+			<div class="ts-tile">
+				<div class="ts-label"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_PLAYERS'); ?></div>
+				<div class="ts-value"><?php echo (int) $this->players; ?></div>
 			</div>
 			<div class="ts-tile">
 				<div class="ts-label"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_GAMES_PLAYED'); ?></div>
@@ -215,7 +225,7 @@ $gameSub = function (?array $g) : string {
 		<hr class="hr-bar">
 		<p class="ps-note"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_SCHEDULE_NOTE'); ?></p>
 		<div class="teamprofile-table-wrapper">
-			<table class="table teamsummary-table ps-table">
+			<table class="table teamsummary-table ps-table ps-sticky-first">
 				<thead>
 					<tr>
 						<th scope="col"><?php echo Text::_('COM_JSPORTS_PROGRAMSUMMARY_DIVISION'); ?></th>

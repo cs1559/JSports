@@ -49,6 +49,9 @@ class ProgramsummaryModel extends BaseDatabaseModel
     /** @var array<int, array<string, mixed>> divisionid => first standings row */
     protected $leaders = [];
 
+    /** @var int  Players (classification 'P') on participating teams' rosters */
+    protected $players = 0;
+
     /** @var bool */
     protected $loaded = false;
 
@@ -111,6 +114,7 @@ class ProgramsummaryModel extends BaseDatabaseModel
         $this->margins         = $stats->getOverallMargins();
         $this->divisionmargins = $stats->getDivisionMargins();
         $this->highlights      = $stats->getHighlights();
+        $this->players         = $this->loadPlayerCount($programid, array_keys($teams));
 
         // Division leaders, only when the program's standings are published.
         if (!empty($this->program->publishstandings)) {
@@ -137,6 +141,30 @@ class ProgramsummaryModel extends BaseDatabaseModel
         $db->setQuery($query);
 
         return $db->loadAssocList();
+    }
+
+    /**
+     * Number of players (classification 'P') rostered on the program's participating teams.
+     *
+     * @param int[] $teamids  published map rows only, so it matches the Teams figure
+     */
+    protected function loadPlayerCount(int $programid, array $teamids) : int
+    {
+        if (count($teamids) === 0) {
+            return 0;
+        }
+
+        $db = Factory::getContainer()->get(DatabaseInterface::class);
+        $query = $db->getQuery(true)
+            ->select('COUNT(*)')
+            ->from($db->quoteName('#__jsports_rosters', 'r'))
+            ->where($db->quoteName('r.programid') . ' = :pid')
+            ->where($db->quoteName('r.classification') . ' = ' . $db->quote('P'))
+            ->whereIn($db->quoteName('r.teamid'), array_map('intval', $teamids))
+            ->bind(':pid', $programid, ParameterType::INTEGER);
+        $db->setQuery($query);
+
+        return (int) $db->loadResult();
     }
 
     protected function loadDivisions(int $programid) : array
@@ -184,6 +212,12 @@ class ProgramsummaryModel extends BaseDatabaseModel
     {
         $this->load();
         return $this->highlights;
+    }
+
+    public function getPlayers() : int
+    {
+        $this->load();
+        return $this->players;
     }
 
     public function getLeaders() : array
