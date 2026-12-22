@@ -227,12 +227,13 @@ class Router extends RouterView
     {
 
         $db = $this->db;
+        $alias = (string) $segment;
         
         $q = $db->getQuery(true)
         ->select($db->quoteName('id'))
         ->from($db->quoteName('#__jsports_teams'))
         ->where($db->quoteName('alias') . ' = :alias')
-        ->bind(':alias', (string) $segment, ParameterType::STRING);
+        ->bind(':alias', $alias, ParameterType::STRING);
         
         $db->setQuery($q);
         $id = (int) $db->loadResult();
