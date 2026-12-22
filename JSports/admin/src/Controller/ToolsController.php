@@ -63,7 +63,7 @@ class ToolsController extends BaseController
     public function purgeLogs($cachable = false, $urlparams = array()) {
         
         $params = ComponentHelper::getParams('com_jsports');
-        $logdays = $params->get('logdays');
+        $logdays = (int) $params->get('logdays', 200);
         
         $rows = LogService::purge($logdays);
         
