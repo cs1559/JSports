@@ -17,6 +17,7 @@ class ReportFactory {
             'noroster' => new NoRosterReport(),
             'registrationlist' => new Registrationlist(),
             'duplicateplayers' => new Duplicateplayers(),
+            'rundifferential' => new RunDifferential(),
             'duplicateplayersbyagegroup' => new DuplicatePlayersByAgeGroup(), 
             'sponsorshipclick' => new SponsorshipclickReport(),
             'campaignsclick' => new CampaignsclickReport(),
