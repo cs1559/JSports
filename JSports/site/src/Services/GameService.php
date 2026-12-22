@@ -145,7 +145,10 @@ class GameService
         
         $table->bind($data);
         
-        $table->store();
+        if (!$table->store()) {
+            LogService::error("GameService::reset - Game {$id} could not be saved");
+            return false;
+        }
 
         $app->triggerEvent('onAfterGameReset', ['data' => $table]);
         
