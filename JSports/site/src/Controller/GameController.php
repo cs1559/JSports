@@ -135,12 +135,9 @@ class GameController extends FormController
             return (bool) $result;
             
         } catch (\Exception $e) {
-            $errors = $item->getErrors();
-            $this->setError($errors[0]);
-            $app->enqueueMessage($errors[0],'error');
             $redirectURL = 'index.php?option=com_jsports&view=schedules&teamid=' .
                 (int) $teamid . '&programid=' . (int) $item->programid;
-            $logger->error('Game ID: ' . $id. ' has NOT been deleted' );
+            $logger->error('Game ID: ' . $id. ' has NOT been deleted - ' . $e->getMessage());
             $this->setMessage(Text::_('COM_JSPORTS_GAME_NOT_DELETED'),'error');
                 
             $this->setRedirect(Route::_($redirectURL, false));
@@ -210,9 +207,8 @@ class GameController extends FormController
             $redirectURL = $rUrl;
             
         } catch (\Exception $e) {
-            $errors = $item->getErrors();
-            $this->setError($errors[0]);
-            $app->enqueueMessage($errors[0],'error');
+            $logger->error('Game ID: ' . $id . ' status was NOT reset - ' . $e->getMessage());
+            $this->setMessage("Game status was NOT reset",'error');
             // FIX: Changed $itemid to $teamid
             $redirectURL = 'index.php?option=com_jsports&view=schedules&teamid=' .
                 $teamid . '&programid=' . $item->programid;
