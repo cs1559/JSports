@@ -209,6 +209,7 @@ class GamesModel extends ListModel
 	        
 	        $db = $this->getDatabase();
 	        $pks = array_map('intval', (array) $pks);
+	        $value = (int) $value;
 	        
 	        if (!$pks) {
 	            return false;
@@ -218,7 +219,7 @@ class GamesModel extends ListModel
 	        ->update($db->quoteName('#__jsports_games'))
 	        ->set($db->quoteName('published') . ' = :value')
 	        ->whereIn($db->quoteName('id'), $pks)
-	        ->bind(':value', (int) $value, ParameterType::INTEGER);
+	        ->bind(':value', $value, ParameterType::INTEGER);
 	        
 	        $db->setQuery($query);
 	        $db->execute();
