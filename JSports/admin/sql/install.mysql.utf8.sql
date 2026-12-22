@@ -1,7 +1,11 @@
+-- NOTE:  Uninstalling JSports leaves its tables in place, so this script must be safe to run
+-- against an existing database (IF NOT EXISTS / INSERT IGNORE).  Add new columns to the CREATE
+-- TABLE statements here AND to a file in updates/mysql.
+
 -- ------------------------------------------------------------------------------------
 --  LOG table - JSports uses this table to log certain action events by users.
 -- ------------------------------------------------------------------------------------
-CREATE TABLE `#__jsports_action_logs` (
+CREATE TABLE IF NOT EXISTS `#__jsports_action_logs` (
 	 `id` int(11) NOT NULL AUTO_INCREMENT,
 	 `logdate` datetime NOT NULL,
 	 `userid` varchar(30) NOT NULL,
@@ -14,7 +18,7 @@ CREATE TABLE `#__jsports_action_logs` (
 --  Divisions Table - Divisions all exist within the context of a program.
 --  NOTE: There is a 1:n relationship between a program and divisions. 
 -- ------------------------------------------------------------------------------------
-CREATE TABLE `#__jsports_divisions` (
+CREATE TABLE IF NOT EXISTS `#__jsports_divisions` (
 	 `id` int(11) NOT NULL AUTO_INCREMENT,
 	 `name` varchar(50) NOT NULL DEFAULT '',
 	 `alias` varchar(60) DEFAULT NULL,
@@ -23,6 +27,7 @@ CREATE TABLE `#__jsports_divisions` (
 	 `crossdivisional` tinyint(2) NOT NULL DEFAULT 0,
 	 `published` tinyint(4) NOT NULL DEFAULT 0,
 	 `agegroup` int(11) DEFAULT NULL,
+	 `leaguemanaged` tinyint DEFAULT 0,
 	 `notes` text DEFAULT NULL,
  PRIMARY KEY (`id`),
 	 KEY `division_season_idx` (`programid`),
@@ -33,7 +38,7 @@ CREATE TABLE `#__jsports_divisions` (
 -- ------------------------------------------------------------------------------------
 --  Games Table - this is where all game information is stored.
 -- ------------------------------------------------------------------------------------
-CREATE TABLE `#__jsports_games` (
+CREATE TABLE IF NOT EXISTS `#__jsports_games` (
 	 `id` int(11) NOT NULL AUTO_INCREMENT COMMENT 'Game ID',
 	 `name` varchar(100) DEFAULT NULL,
 	 `divisionid` int(11) NOT NULL DEFAULT 0 COMMENT 'Division Id',
@@ -70,7 +75,7 @@ CREATE TABLE `#__jsports_games` (
 
 -- ------------------------------------------------------------------------------------
 -- ------------------------------------------------------------------------------------
-CREATE TABLE `#__jsports_groups` (
+CREATE TABLE IF NOT EXISTS `#__jsports_groups` (
 	 `code` varchar(4) NOT NULL,
 	 `name` varchar(30) NOT NULL,
 	 `published` tinyint(3) DEFAULT 0,
@@ -118,6 +123,32 @@ CREATE TABLE IF NOT EXISTS `#__jsports_map` (
 	 KEY `divmap_season_idx3` (`teamid`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+
+-- ------------------------------------------------------------------------------------
+-- Standings - current standings, rebuilt by the standings engine.  Columns must stay in the
+-- same order as past_standings because closing a program copies rows with SELECT *.
+-- ------------------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `#__jsports_standings` (
+	 `id` int(9) NOT NULL AUTO_INCREMENT,
+	 `programid` int(9) NOT NULL,
+	 `divisionid` int(9) NOT NULL,
+	 `position` int(9) NOT NULL,
+	 `teamid` int(9) NOT NULL,
+	 `teamname` varchar(50) NOT NULL,
+	 `headcoach` varchar(50) NOT NULL,
+	 `wins` int(5) NOT NULL,
+	 `losses` int(5) NOT NULL,
+	 `ties` int(5) NOT NULL,
+	 `gamesplayed` int(11) NOT NULL DEFAULT 0,
+	 `points` int(5) NOT NULL,
+	 `gamesback` decimal(5,2) NOT NULL,
+	 `winpct` float(7,5) NOT NULL DEFAULT 0.00000,
+	 `runsscored` int(11) NOT NULL,
+	 `runsallowed` int(11) NOT NULL,
+ PRIMARY KEY (`id`),
+	 KEY `standings_idx1` (`programid`,`divisionid`) USING BTREE,
+	 KEY `primary_idx` (`programid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ------------------------------------------------------------------------------------
 -- Past Standings - holds past standings information.  when a program is closed, the
@@ -284,10 +315,14 @@ CREATE TABLE IF NOT EXISTS `#__jsports_teams` (
 	 `contactemail` varchar(100) DEFAULT NULL,
 	 `contactphone` varchar(12) DEFAULT NULL,
 	 `ownerid` int(11) DEFAULT 0,
+	 `tournament` tinyint DEFAULT 0,
+	 `showcontactinfo` tinyint DEFAULT 0,
+	 `openroster` tinyint DEFAULT 0,
 	 `hits` int(11) DEFAULT 0,
 	 `dateupdated` timestamp NULL DEFAULT NULL,
 	 `updatedby` varchar(30) DEFAULT NULL,
 	 `properties` text DEFAULT NULL,
+	 `archived` tinyint(1) NOT NULL DEFAULT 0,
 	 `published` tinyint(4) NOT NULL DEFAULT 0,
  PRIMARY KEY (`id`),
  UNIQUE KEY `id` (`id`),
@@ -327,16 +362,9 @@ CREATE TABLE IF NOT EXISTS `#__jsports_teamprofile_audit` (
  `auditdate` datetime DEFAULT NULL,
  `status` int(11) NOT NULL DEFAULT 0,
  `messages` text DEFAULT NULL,
-PRIMARY KEY (`teamid`, 'programid')
+PRIMARY KEY (`teamid`, `programid`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
  
--- version 1.0.31 
-alter table `#__jsports_teams` add `tournament` tinyint default 0 after ownerid;
-alter table `#__jsports_teams` add `showcontactinfo` tinyint default 0 after tournament;
-alter table `#__jsports_teams` addd `openroster` tinyint  default 0 after show_contact_info;
--- version 1.1.0
-alter table `#__jsports_divisions` add `leaguemanaged` tinyint default 0 after agegroup;
-
 -- Version 1.1.1
 CREATE TABLE IF NOT EXISTS `#__jsports_bulletins` (
 	 `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -370,16 +398,12 @@ CREATE TABLE IF NOT EXISTS #__jsports_bulletin_categories (
  PRIMARY KEY (`category`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-insert into #__jsports_bulletin_categories values('G','General',0);
-insert into #__jsports_bulletin_categories values('T','Tournament',0);
-insert into #__jsports_bulletin_categories values('Y','Tryout',1);
-insert into #__jsports_bulletin_categories values('F','Fundraising',0);
-insert into #__jsports_bulletin_categories values('S','Sponsors',0);
+insert ignore into #__jsports_bulletin_categories values('G','General',0);
+insert ignore into #__jsports_bulletin_categories values('T','Tournament',0);
+insert ignore into #__jsports_bulletin_categories values('Y','Tryout',1);
+insert ignore into #__jsports_bulletin_categories values('F','Fundraising',0);
+insert ignore into #__jsports_bulletin_categories values('S','Sponsors',0);
 
--- Version 1.2.2 - introduce archived team attribute for FUTURE USE
-ALTER TABLE `#__jsports_teams` 
-    ADD COLUMN IF NOT EXISTS `archived` TINYINT(1) NOT NULL DEFAULT 0 AFTER `properties`;
-    
  -- =================================================================================
  --  Release 1.4.0
  -- =================================================================================
@@ -387,6 +411,11 @@ ALTER TABLE `#__jsports_teams`
 CREATE TABLE IF NOT EXISTS `#__jsports_sponsors` (
 	 `id` 			int(11) NOT NULL AUTO_INCREMENT,
 	 `name` 		varchar(50) NOT NULL DEFAULT '',
+	 `address1` 	varchar(35) DEFAULT NULL,
+	 `address2` 	varchar(35) DEFAULT NULL,
+	 `city` 		varchar(25) DEFAULT NULL,
+	 `state` 		varchar(2) DEFAULT NULL,
+	 `zipcode` 	varchar(10) DEFAULT NULL,
  	 `alias` 		varchar(100) NOT NULL DEFAULT '',	
   	 `email` 		varchar(100) DEFAULT NULL,
 	 `contactname` 	varchar(100) DEFAULT NULL,
@@ -395,6 +424,7 @@ CREATE TABLE IF NOT EXISTS `#__jsports_sponsors` (
  	 `website` 		varchar(150) DEFAULT NULL,
  	 `description` 	text DEFAULT NULL,
  	 `logo` 		varchar(100) DEFAULT NULL,
+	 `slogan` 		varchar(50) DEFAULT NULL,
 	 `notes` 		text DEFAULT NULL,
  	 `ordering`		tinyint default 0,
 	 `published` 	tinyint default 0,
@@ -449,8 +479,8 @@ CONSTRAINT UC_filename UNIQUE (sponsorid,filename)
 --
 --  CAMPAIGN TYPE - could be a banner, ad, link to asset, external link, etc.
 --
-CREATE TABLE `jos2823_jsports_campaigns` (
-  `id` tinyint(4) NOT NULL,
+CREATE TABLE IF NOT EXISTS `#__jsports_campaigns` (
+  `id` tinyint(4) NOT NULL AUTO_INCREMENT,
   `campaigntype` varchar(2) DEFAULT NULL,
   `title` varchar(70) DEFAULT NULL,
   `sponsorid` tinyint(4) DEFAULT 0,
@@ -468,7 +498,8 @@ CREATE TABLE `jos2823_jsports_campaigns` (
   `enddate` date NOT NULL,
   `classname` varchar(100) DEFAULT NULL,
   `customcss` varchar(500) DEFAULT '',
-  `published` tinyint(4) DEFAULT 0
+  `published` tinyint(4) DEFAULT 0,
+  PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
@@ -484,61 +515,47 @@ PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `#__jsports_sponsorship_plans` (plancode, name, bolton, ordering, entitlements)
-VALUES (
+SELECT
     'P',
     'Platinum',0,5,
     '{"max_campaigns":5,"positions":["standings-top","standings-bottom","venues-top"],"bulletins":true}'
-);
+FROM (SELECT 1) AS x
+WHERE NOT EXISTS (SELECT 1 FROM `#__jsports_sponsorship_plans` WHERE plancode = 'P');
 INSERT INTO `#__jsports_sponsorship_plans` (plancode, name, bolton, ordering, entitlements)
-VALUES (
+SELECT
     'G',
     'Gold',0,4,
     '{"max_campaigns":5,"positions":["standings-top","standings-bottom","venues-top"],"bulletins":true}'
-);
+FROM (SELECT 1) AS x
+WHERE NOT EXISTS (SELECT 1 FROM `#__jsports_sponsorship_plans` WHERE plancode = 'G');
 INSERT INTO `#__jsports_sponsorship_plans` (plancode, name, bolton, ordering, entitlements)
-VALUES (
+SELECT
     'S',
     'Silver',0,3,
     '{"max_campaigns":5,"positions":["standings-top","standings-bottom","venues-top"],"bulletins":true}'
-);
+FROM (SELECT 1) AS x
+WHERE NOT EXISTS (SELECT 1 FROM `#__jsports_sponsorship_plans` WHERE plancode = 'S');
 INSERT INTO `#__jsports_sponsorship_plans` (plancode, name, bolton, ordering, entitlements)
-VALUES (
+SELECT
     'B',
     'Bronze',0,2,
     '{"max_campaigns":5,"positions":["standings-top","standings-bottom","venues-top"],"bulletins":true}'
-);
+FROM (SELECT 1) AS x
+WHERE NOT EXISTS (SELECT 1 FROM `#__jsports_sponsorship_plans` WHERE plancode = 'B');
 INSERT INTO `#__jsports_sponsorship_plans` (plancode, name, bolton, ordering, entitlements)
-VALUES (
+SELECT
     'C',
     'Compliment',0,1,
     '{"max_campaigns":5,"positions":["standings-top","standings-bottom","venues-top"],"bulletins":true}'
-);
+FROM (SELECT 1) AS x
+WHERE NOT EXISTS (SELECT 1 FROM `#__jsports_sponsorship_plans` WHERE plancode = 'C');
 INSERT INTO `#__jsports_sponsorship_plans` (plancode, name, bolton, ordering, entitlements)
-VALUES (
+SELECT
     'X',
     'Bold-on 5',1,0,
     '{"max_campaigns":5,"positions":["standings-top","standings-bottom","venues-top"],"bulletins":true}'
-);
-
-
--- ========================================================================================
---  Release 1.4.4
--- ========================================================================================
--- Add address fields for the sponsor
-ALTER TABLE `#__jsports_sponsors` ADD `address1` 	VARCHAR(35) DEFAULT NULL AFTER `name`;
-ALTER TABLE `#__jsports_sponsors` ADD `address2` 	VARCHAR(35) DEFAULT NULL AFTER `address1`;
-ALTER TABLE `#__jsports_sponsors` ADD `city` 		VARCHAR(25) DEFAULT NULL AFTER `address2`;
-ALTER TABLE `#__jsports_sponsors` ADD `state` 		VARCHAR(2) 	DEFAULT NULL AFTER `city`;
-ALTER TABLE `#__jsports_sponsors` ADD `zipcode` 	VARCHAR(10) DEFAULT NULL AFTER `state`;
-ALTER TABLE `#__jsports_sponsors` ADD `slogan` 		VARCHAR(50) DEFAULT NULL AFTER `logo`;
-
--- ========================================================================================
---  Release 1.4.5
--- ========================================================================================
--- Add a LAYOUTS column in favor of campaign type
-ALTER TABLE `#__jsports_campaigns` ADD `layout` 	VARCHAR(25) DEFAULT NULL AFTER `sponsorid`;
-ALTER TABLE `#__jsports_campaigns` ADD `link` 		VARCHAR(1) 	DEFAULT 'S' AFTER `layout`;
-ALTER TABLE `#__jsports_campaigns` ADD `imageid` 	TINYINT 	DEFAULT 0 AFTER `link`;
+FROM (SELECT 1) AS x
+WHERE NOT EXISTS (SELECT 1 FROM `#__jsports_sponsorship_plans` WHERE plancode = 'X');
 
 
 -- ============================================================
@@ -574,7 +591,7 @@ ALTER TABLE `#__jsports_campaigns` ADD `imageid` 	TINYINT 	DEFAULT 0 AFTER `link
 -- (e.g. "3-Peat Champion") without any schema changes, and the
 -- app can drive badge lists/icons off this table.
 -- ------------------------------------------------------------
-CREATE TABLE #__jsports_badge_types (
+CREATE TABLE IF NOT EXISTS #__jsports_badge_types (
     id              int(11) NOT NULL AUTO_INCREMENT,
     code            VARCHAR(50)  NOT NULL,             -- stable machine key, e.g. 'LEAGUE_CHAMPION'
     name            VARCHAR(100) NOT NULL,             -- display name, e.g. 'League Champion'
@@ -591,7 +608,7 @@ CREATE TABLE #__jsports_badge_types (
 -- 2. #__jsports_team_badges
 -- Records an actual badge awarded to a team within a program.
 -- ------------------------------------------------------------
-CREATE TABLE #__jsports_team_badges (
+CREATE TABLE IF NOT EXISTS #__jsports_team_badges (
     id              int(11) NOT NULL AUTO_INCREMENT,
     teamid          int(11) NOT NULL,
     programid       int(11) NOT NULL,
@@ -619,7 +636,7 @@ CREATE TABLE #__jsports_team_badges (
 -- ------------------------------------------------------------
 -- Seed data: starter badge types
 -- ------------------------------------------------------------
-INSERT INTO #__jsports_badge_types (code, name, description, sort_order) VALUES
+INSERT IGNORE INTO #__jsports_badge_types (code, name, description, sort_order) VALUES
     ('TOURNAMENT_CHAMPION',     'Tournament Champion',      'Awarded to the team that wins the league tournament.',            1),
     ('LEAGUE_CHAMPION',         'League Champion',          'Awarded to the team that wins the regular season.',                2);
 
