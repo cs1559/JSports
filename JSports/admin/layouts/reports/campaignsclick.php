@@ -32,7 +32,7 @@ foreach ($displayData as $row) {
 				<td><?php echo $row->impressions; ?> </td>
 				<td><?php echo $row->clicks; ?> </td>
 				<td><?php 
-				        $ctr = ($row->clicks / $row->impressions)*100;
+				        $ctr = ($row->impressions > 0) ? ($row->clicks / $row->impressions)*100 : 0;
 				        echo number_format($ctr, 1);
 				    ?>
 				</td>
