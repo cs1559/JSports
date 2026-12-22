@@ -18,7 +18,7 @@ extract($displayData);
 <div class='jsports-campaign-container jsports-campaign-<?php echo htmlspecialchars($displayData['position'], ENT_QUOTES, 'UTF-8'); ?>-container'>
 <div class='jsports-text-campaign-container' style='width:100%; '>
 
-    <div id='jsports-campaign-<?php echo $campaign->id; ?>-<?php echo $position; ?>' class='jsports-text-campaign-content <?php echo $data->classname; ?>'>
+    <div id='jsports-campaign-<?php echo $campaign->id; ?>-<?php echo $position; ?>' class='jsports-text-campaign-content <?php echo $campaign->classname; ?>'>
     	<?php echo $campaign->content;?>
     </div>
         
