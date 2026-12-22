@@ -64,16 +64,15 @@ CONSTRAINT UC_filename UNIQUE (sponsorid,filename)
 --  Campaign is what actually generates the ad/banner on the site.  It ties the sponsor and particular asset together and will be used to render the asset/content
 --  in a specific position on the website.
 --
+--  NOTE: layout, link and imageid are added by 1.4.5.sql
+--
 --  CAMPAIGN TYPE - could be a banner, ad, link to asset, external link, etc.
 --
-CREATE TABLE `jos2823_jsports_campaigns` (
-  `id` tinyint(4) NOT NULL,
+CREATE TABLE IF NOT EXISTS `#__jsports_campaigns` (
+  `id` tinyint(4) NOT NULL AUTO_INCREMENT,
   `campaigntype` varchar(2) DEFAULT NULL,
   `title` varchar(70) DEFAULT NULL,
   `sponsorid` tinyint(4) DEFAULT 0,
-  `layout` varchar(25) DEFAULT NULL,
-  `link` varchar(1) DEFAULT 'S',
-  `imageid` tinyint(4) DEFAULT 0,
   `sponsorshipid` tinyint(4) DEFAULT 0,
   `assetid` tinyint(4) DEFAULT 0,
   `positions` varchar(150) DEFAULT NULL,
@@ -85,7 +84,8 @@ CREATE TABLE `jos2823_jsports_campaigns` (
   `enddate` date NOT NULL,
   `classname` varchar(100) DEFAULT NULL,
   `customcss` varchar(500) DEFAULT '',
-  `published` tinyint(4) DEFAULT 0
+  `published` tinyint(4) DEFAULT 0,
+  PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
