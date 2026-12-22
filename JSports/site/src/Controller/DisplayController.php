@@ -13,6 +13,7 @@ use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\Router\Route;
 // use Joomla\CMS\Component\ComponentHelper;
 // use Joomla\CMS\Uri\Uri;
+use FP4P\Component\JSports\Site\Services\ProgramsService;
 use FP4P\Component\JSports\Site\Services\SecurityService;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
@@ -20,7 +21,8 @@ use Joomla\CMS\Language\Text;
 /**
  * Default JSports SITE Component Controller. Resolves the requested view and,
  * for the 'bulletins' view specifically, gates access behind a permission
- * check before delegating to the base controller's display logic.
+ * check before delegating to the base controller's display logic. The
+ * 'registration' view (step 2) is only shown once step 1 has been completed.
  *
  * @since  1.5
  */
@@ -64,7 +66,35 @@ class DisplayController extends BaseController
             }
         }
 
+        // Step 2 of registration needs the program chosen in step 1.
+        if ($view === 'registration' && !$this->hasCompletedRegistrationStepOne()) {
+            $this->setMessage(Text::_('COM_JSPORTS_REGISTRATION_START_AT_STEP1'), 'warning');
+            $this->setRedirect(Route::_('index.php?option=com_jsports&view=register', false));
+            return $this;
+        }
 
 	    return parent::display($cachable, $urlparams);
 	}
+
+    /**
+     * Checks that step 1 of registration (the 'register' view) left a program in
+     * the session, and that the program is still open for registration.
+     *
+     * @return  boolean
+     *
+     * @since   1.4.12
+     */
+    private function hasCompletedRegistrationStepOne() : bool
+    {
+        $data      = Factory::getApplication()->getUserState('com_jsports.registration.data');
+        $programid = is_array($data) ? (int) ($data['programid'] ?? 0) : 0;
+
+        if ($programid < 1) {
+            return false;
+        }
+
+        $program = ProgramsService::getItem($programid);
+
+        return $program !== null && (int) $program->registrationopen === 1;
+    }
 }

@@ -48,7 +48,7 @@ class RegistrationController extends BaseController
      * @param   mixed   $key     Unused; present only for signature compatibility.
      * @param   string  $urlVar  Unused; present only for signature compatibility.
      *
-     * @return  boolean  Always true.
+     * @return  boolean  False if no valid program was selected.
      *
      * @since   1.6
      */
@@ -70,7 +70,15 @@ class RegistrationController extends BaseController
         $programid = $formdata->get('programid');
        
         $svc = new ProgramsService();
-        $program = $svc->getItem($programid);
+        $program = $svc->getItem((int) $programid);
+        
+        // No (valid) program was selected, so send the user back to step 1.
+        if (empty($program->id)) {
+            $this->setMessage(Text::_('COM_JSPORTS_REGISTRATION_START_AT_STEP1'), 'warning');
+            $this->setRedirect(Route::_('index.php?option=com_jsports&view=register', false));
+            return false;
+        }
+        
         $options = json_decode($program->registrationoptions);
         
         // $layout = $program->registrationtemplate;
