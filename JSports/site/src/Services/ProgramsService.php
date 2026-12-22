@@ -157,6 +157,11 @@ class ProgramsService
         
         $pgm = ProgramsService::getItem($programid);
         
+        // No program selected yet (e.g. a new registration), so there are no groups to list.
+        if ($pgm === null) {
+            return [];
+        }
+        
         $db = Factory::getContainer()->get(DatabaseInterface::class);
         $query = $db->getQuery(true);
         
