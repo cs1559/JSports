@@ -12,7 +12,7 @@ defined('_JEXEC') or die;
 
 use Joomla\CMS\MVC\Controller\AdminController;
 
-class VenuesController extends AdminController
+class BadgesController extends AdminController
 {
     protected $default_view = 'Badges';
     
