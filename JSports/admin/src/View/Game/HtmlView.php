@@ -79,7 +79,8 @@ class HtmlView extends BaseHtmlView
         }
         
         //@TODO This needs to be moved inside the model
-        $this->program = ProgramsService::getItem($this->item->programid);
+        // A new game has no program yet, so programid is null.
+        $this->program = ProgramsService::getItem((int) $this->item->programid);
         
         $this->addToolbar();
         
