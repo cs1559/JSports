@@ -135,7 +135,7 @@ $token = Session::getFormToken();
 					<td class="">
     					<?php 
     					//     canEditGame(team id of schedule being viewed, game object)
-    					if ($this->canEdit) {
+    					if ($this->canEdit && SecurityService::canEditBulletin($item)) {
     					 ?>
         							<a class="btn btn-primary btn-sm" href="<?php echo Route::_('index.php?option=com_jsports&view=bulletin&layout=edit&id=' . $item->id); ?>">Edit</a>
         							<a class="btn btn-danger btn-sm" onClick="return confirm('Are you sure?');" href="<?php echo Route::_('index.php?option=com_jsports&task=bulletin.delete&id=' . $item->id . '&' . $token . '=1'); ?>">Delete</a>

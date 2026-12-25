@@ -11,6 +11,7 @@ namespace FP4P\Component\JSports\Site\View\Game;
 defined('_JEXEC') or die;
 
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
+use FP4P\Component\JSports\Site\Services\SecurityService;
 use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\View\GenericDataException;
 use FP4P\Component\JSports\Administrator\Table\TeamsTable;
@@ -48,6 +49,12 @@ class HtmlView extends BaseHtmlView
         $model = $this->getModel();
         
         $this->item             = $model->getItem();
+        
+        // Check the stored game, or the team a new game is being added for.
+        SecurityService::requireAccess((int) ($this->item->id ?? 0) > 0
+            ? SecurityService::canManageGame($this->item)
+            : SecurityService::canEditTeamSchedule($input->getInt('teamid', 0), $input->getInt('programid', 0)));
+        
         $this->state            = $model->getState();
         $this->form             = $model->getForm($this->item,true);
         $this->form->bind($this->item);

@@ -26,6 +26,7 @@ use Joomla\CMS\Factory;
 use Joomla\Filesystem\Folder;
 use FP4P\Component\JSports\Site\Services\TeamService;
 use FP4P\Component\JSports\Site\Services\LogService;
+use FP4P\Component\JSports\Site\Services\SecurityService;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -78,6 +79,12 @@ class LogouploadController extends BaseController
             if ($teamid < 1) {
                 $this->setMessage(Text::_('COM_JSPORTS_TEAMLOGO_SAVE_FAILED'), 'error');
                 $this->setRedirect(Route::_('index.php?option=com_jsports&view=teams', false));
+                return false;
+            }
+            
+            if (!SecurityService::canEditTeam(array('teamid' => $teamid))) {
+                $this->setMessage(Text::_('COM_JSPORTS_NOT_AUTHORIZED'), 'error');
+                $this->setRedirect(Route::_('index.php?option=com_jsports&view=team&id=' . $teamid, false));
                 return false;
             }
             

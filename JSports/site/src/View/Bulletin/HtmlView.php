@@ -11,6 +11,8 @@ defined('_JEXEC') or die;
 
 use Joomla\CMS\MVC\View\GenericDataException;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
+use FP4P\Component\JSports\Site\Services\BulletinService;
+use FP4P\Component\JSports\Site\Services\SecurityService;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Component\ComponentHelper;
 
@@ -48,6 +50,14 @@ class HtmlView extends BaseHtmlView
 
         $this->state = $model->getState();
         $this->item  = $model->getItem();
+        
+        // Check the stored bulletin, because the model fills in a missing team from the URL.
+        $id       = (int) ($this->item->id ?? 0);
+        $bulletin = $id > 0 ? BulletinService::getItem($id) : null;
+        SecurityService::requireAccess($bulletin
+            ? SecurityService::canEditBulletin($bulletin)
+            : SecurityService::canCreateBulletin((int) ($this->item->teamid ?? 0)));
+        
         $this->form  = $model->getForm($this->item,true);      
         $this->team  = $model->getTeam(); 
 

@@ -20,6 +20,7 @@ use Joomla\CMS\Component\ComponentHelper;
 use FP4P\Component\JSports\Site\Objects\Application as Myapp;
 use FP4P\Component\JSports\Site\Services\BulletinService;
 use FP4P\Component\JSports\Site\Services\UserService;
+use FP4P\Component\JSports\Site\Services\SecurityService;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -101,6 +102,12 @@ class GameController extends FormController
                 );
         }
         
+        if (!SecurityService::canManageGame($item)) {
+            $this->setMessage(Text::_('COM_JSPORTS_NOT_AUTHORIZED'), 'error');
+            $this->setRedirect(Route::_('index.php?option=com_jsports&view=dashboard', false));
+            return false;
+        }
+        
         $redirectURL = 'index.php?option=com_jsports&view=dashboard';
         $rUrl = 'index.php?option=com_jsports&view=schedules&teamid=' .
             (int) $teamid . '&programid=' . (int) $item->programid;
@@ -177,6 +184,13 @@ class GameController extends FormController
         $svc = new GameService();
         $item = $svc->getItem($id);
         
+        // Only league administrators can reopen a completed game.
+        if (!$item || !SecurityService::isAdmin()) {
+            $this->setMessage(Text::_('COM_JSPORTS_NOT_AUTHORIZED'), 'error');
+            $this->setRedirect(Route::_('index.php?option=com_jsports&view=dashboard', false));
+            return false;
+        }
+        
         $redirectURL = 'index.php?option=com_jsports&view=dashboard';
         $rUrl = 'index.php?option=com_jsports&view=schedules&teamid=' . (int) $teamid
                 . '&programid=' . (int) $item->programid;
@@ -241,6 +255,28 @@ class GameController extends FormController
         if ($user->guest) {
             $app->enqueueMessage(Text::sprintf('COM_JSPORTS_INVALID_USERSESSION'), 'error');
             $this->setRedirect(Route::_('index.php?option=com_jsports&view=schedules&teamid=' . $teamid, false));
+            return false;
+        }
+        
+        // An existing game keeps its team and program, no matter what was submitted.
+        $gameid = (int) $gameid;
+        if ($gameid > 0) {
+            $item    = GameService::getItem($gameid);
+            $allowed = $item && SecurityService::canManageGame($item);
+            $teamid    = $item ? (int) $item->teamid : 0;
+            $programid = $item ? (int) $item->programid : 0;
+        } else {
+            $teamid    = (int) $teamid;
+            $programid = (int) $programid;
+            $allowed   = $teamid > 0 && SecurityService::canEditTeamSchedule($teamid, $programid);
+        }
+        $requestData['id']        = $gameid;
+        $requestData['teamid']    = $teamid;
+        $requestData['programid'] = $programid;
+        
+        if (!$allowed) {
+            $this->setMessage(Text::_('COM_JSPORTS_NOT_AUTHORIZED'), 'error');
+            $this->setRedirect(Route::_('index.php?option=com_jsports&view=dashboard', false));
             return false;
         }
         

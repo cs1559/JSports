@@ -20,6 +20,7 @@ use FP4P\Component\JSports\Site\Services\RosterService;
 use Joomla\CMS\Component\ComponentHelper;
 use Exception;
 use FP4P\Component\JSports\Site\Services\UserService;
+use FP4P\Component\JSports\Site\Services\SecurityService;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -90,7 +91,7 @@ class RosterController extends FormController
         // Check if the user is logged in
         if ($user->guest) {
             $app->enqueueMessage(Text::sprintf('COM_JSPORTS_INVALID_USERSESSION'), 'error');
-            $this->setRedirect(Route::_('index.php?option=com_jsports&view=schedules&teamid=' . $teamid, false));
+            $this->setRedirect(Route::_('index.php?option=com_jsports&view=dashboard', false));
             return false;
         }
        
@@ -102,6 +103,12 @@ class RosterController extends FormController
         
         $svc = new RosterService();
         $item = $svc->getItem($id);
+        
+        if (!$item || !SecurityService::canEditTeamRoster((int) $item->teamid, (int) $item->programid)) {
+            $this->setMessage(Text::_('COM_JSPORTS_NOT_AUTHORIZED'), 'error');
+            $this->setRedirect(Route::_('index.php?option=com_jsports&view=dashboard', false));
+            return false;
+        }
         
         // Default redirect URL
         $redirectURL = 'index.php?option=com_jsports&view=dashboard';
@@ -162,6 +169,23 @@ class RosterController extends FormController
         if ($user->guest) {
             $app->enqueueMessage(Text::sprintf('COM_JSPORTS_INVALID_USERSESSION'), 'error');
             $this->setRedirect(Route::_('index.php?option=com_jsports&view=team&id=' . $requestData['teamid'], false));
+            return false;
+        }
+        
+        // An existing record keeps its team and program, no matter what was submitted.
+        $rosterid = (int) ($requestData['id'] ?? 0);
+        if ($rosterid > 0) {
+            $item = (new RosterService())->getItem($rosterid);
+            $requestData['teamid']    = $item ? (int) $item->teamid : 0;
+            $requestData['programid'] = $item ? (int) $item->programid : 0;
+        }
+        $requestData['id'] = $rosterid;
+        $teamid    = (int) ($requestData['teamid'] ?? 0);
+        $programid = (int) ($requestData['programid'] ?? 0);
+        
+        if ($teamid <= 0 || !SecurityService::canEditTeamRoster($teamid, $programid)) {
+            $this->setMessage(Text::_('COM_JSPORTS_NOT_AUTHORIZED'), 'error');
+            $this->setRedirect(Route::_('index.php?option=com_jsports&view=dashboard', false));
             return false;
         }
         

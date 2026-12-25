@@ -19,6 +19,7 @@ use FP4P\Component\JSports\Site\Services\ProgramsService;
 use FP4P\Component\JSports\Site\Services\GameService;
 use Joomla\CMS\Component\ComponentHelper;
 use FP4P\Component\JSports\Site\Services\UserService;
+use FP4P\Component\JSports\Site\Services\SecurityService;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -96,6 +97,15 @@ class PostscoreController extends FormController
         if ($user->guest) {
             $app->enqueueMessage(Text::sprintf('COM_JSPORTS_INVALID_USERSESSION'), 'error');
             $this->setRedirect(Route::_('index.php?option=com_jsports&view=postscores&teamid=' . $redirectteamid, false));
+            return false;
+        }
+        
+        $requestData['id'] = (int) ($requestData['id'] ?? 0);
+        $game = $requestData['id'] > 0 ? GameService::getItem($requestData['id']) : null;
+        
+        if (!$game || !SecurityService::canPostScoreForGame($game)) {
+            $this->setMessage(Text::_('COM_JSPORTS_NOT_AUTHORIZED'), 'error');
+            $this->setRedirect(Route::_('index.php?option=com_jsports&view=postscores&teamid=' . (int) $redirectteamid, false));
             return false;
         }
         

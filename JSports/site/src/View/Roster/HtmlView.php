@@ -11,6 +11,7 @@ namespace FP4P\Component\JSports\Site\View\Roster;
 defined('_JEXEC') or die;
 
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
+use FP4P\Component\JSports\Site\Services\SecurityService;
 use FP4P\Component\JSports\Site\Services\TeamService;
 use Joomla\CMS\MVC\View\GenericDataException;
 use FP4P\Component\JSports\Administrator\Table\TeamsTable;
@@ -37,6 +38,10 @@ class HtmlView extends BaseHtmlView
         $model = $this->getModel();
         
         $this->item          = $model->getItem();
+        
+        SecurityService::requireAccess($this->item
+            && SecurityService::canEditTeamRoster((int) $this->item->teamid, (int) $this->item->programid));
+        
         $this->state         = $model->getState();
            
         $this->form = $model->getForm($this->item,true);

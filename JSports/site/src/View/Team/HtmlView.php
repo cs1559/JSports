@@ -56,6 +56,7 @@ class HtmlView extends BaseHtmlView
      * @var boolean
      */
     protected $canEdit = false;
+    protected $canChangeOwner = false;
     /**
      * This is an array of array of standings records.  The standingservice returns an associated list from the standings query.
      * @var array
@@ -167,6 +168,11 @@ class HtmlView extends BaseHtmlView
         );
         /** Check to see if the current user can EDIT the team profile */
         $this->canEdit = SecurityService::canEditTeam($context);
+        $this->canChangeOwner = SecurityService::canChangeTeamOwner((int) $this->data->id);
+        
+        if ($this->getLayout() === 'edit') {
+            SecurityService::requireAccess($this->canEdit);
+        }
 
         /** Increment the HIT counter ONLY if the user cannot EDIT the profile */
         if (!$this->canEdit) {

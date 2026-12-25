@@ -19,6 +19,7 @@ use Joomla\CMS\User\User;
 use FP4P\Component\JSports\Administrator\Table\GamesTable;
 use Joomla\CMS\Authentication\Authentication;
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\Access\Exception\NotAllowed;
 
 class SecurityService
 {
@@ -50,7 +51,7 @@ class SecurityService
             return false;
         }
         $ownerid = isset($context['ownerid']) ? (int) $context['ownerid'] : null;
-        $programid = isset($context['programid']) ? (int) $context['programid'] : TeamService::getMostRecentProgram($teamid);
+        $programid = isset($context['programid']) ? (int) $context['programid'] : (int) TeamService::getMostRecentProgramId($teamid);
         
         // Check to see if FRONT END ADMINISTRATIN is enabled.  Prevent all
         // users from editing items on the front end if disabled. League
@@ -86,10 +87,7 @@ class SecurityService
                 return false;
             }
             
-            if ((int) $team->ownerid === (int) $user->id) {
-                return true;
-            }
-            return false;
+            $ownerid = (int) $team->ownerid;
         }
         
         if ((int) $ownerid === (int) $user->id) {
@@ -117,30 +115,18 @@ class SecurityService
      *
      * @param number $teamid
      * @param number $programid
-     * @param number $ownerid
      * @return boolean
      */
-    public static function canEditTeamRoster(int $teamid, int $programid, ?int $ownerid = null) : bool {
+    public static function canEditTeamRoster(int $teamid, int $programid) : bool {
         
         // If the user is a "super user" or "administrator" immediately grant them access
         if (SecurityService::isAdmin()) {
             return true;
         }
 
-        if (is_null($ownerid)) {
-            $user = SecurityService::getUser();
-            $ownerid = $user->id;
-        }
-        
-        $context = array(
-            'teamid' => $teamid,
-            'ownerid' => $ownerid
-        );
-        $canEdit = SecurityService::canEditTeam($context);
-
         $pgm = ProgramsService::getItem($programid);
         
-        if ($pgm->rosterslocked) {
+        if (empty($pgm->id) || $pgm->rosterslocked) {
             return false;
         }
         
@@ -150,7 +136,8 @@ class SecurityService
             return false;
         }
         
-        return $canEdit;
+        // canEditTeam looks up the team's owner and its staff admins for this program.
+        return SecurityService::canEditTeam(array('teamid' => $teamid, 'programid' => $programid));
     }
     
     /**
@@ -160,10 +147,9 @@ class SecurityService
 
      * @param number $teamid
      * @param number $programid
-     * @param number $ownerid
      * @return boolean
      */
-    public static function canEditTeamSchedule(int $teamid, int $programid, ?int $ownerid = null) : bool {
+    public static function canEditTeamSchedule(int $teamid, int $programid) : bool {
 
         // If the user is a "super user" or "administrator" immediately grant them access
         if (SecurityService::isAdmin()) {
@@ -171,7 +157,7 @@ class SecurityService
         }
             
         $divisionid = TeamService::getTeamDivisionId($teamid, $programid);
-        $division = DivisionService::getItem($divisionid);
+        $division = $divisionid ? DivisionService::getItem($divisionid) : null;
         if (!$division) {
             return false;
         }
@@ -182,20 +168,13 @@ class SecurityService
             return false;
         }
         
-        if (is_null($ownerid)) {
-            $user = SecurityService::getUser();
-            $ownerid = $user->id;
-        }
-        
         $pgm = ProgramsService::getItem($programid);
-        if ($pgm->status == "C") {
+        if (empty($pgm->id) || $pgm->status == "C") {
             return false;
         }
-        $context = array(
-            'teamid' => $teamid,
-            'ownerid' => $ownerid
-        );
-        return SecurityService::canEditTeam($context);
+        
+        // canEditTeam looks up the team's owner and its staff admins for this program.
+        return SecurityService::canEditTeam(array('teamid' => $teamid, 'programid' => $programid));
         
     }
     
@@ -204,7 +183,7 @@ class SecurityService
      * @param number $teamid
      * @param GamesTable $item         
      */
-    public static function canEditGame(int $teamid, \stdClass $item ) : bool {
+    public static function canEditGame(int $teamid, object $item) : bool {
         
         // Get current user
         $user = SecurityService::getUser();
@@ -396,38 +375,129 @@ class SecurityService
 
 
     
-    public static function canPostGameScore(int $teamid, int $programid, ?int $ownerid = null) : bool {
+    public static function canPostGameScore(int $teamid, int $programid) : bool {
         
         // If the user is a "super user" or "administrator" immediately grant them access
         if (SecurityService::isAdmin()) {
             return true;
         }
         
-        if (is_null($ownerid)) {
-            $user = SecurityService::getUser();
-            $ownerid = $user->id;
-        }
-        
-        $context = array(
-            'teamid' => $teamid,
-            'ownerid' => $ownerid
-        );
-        
-        if (UserService::isTeamAdmin($teamid, $programid, $user->id)){
-            return true;
-        }
-        
-        $canEdit = SecurityService::canEditTeam($context);
-        
         // If program/season is closed, no game scores can be posted.
         $pgm = ProgramsService::getItem($programid);
-        if ($pgm->status == 'C') {
+        if (empty($pgm->id) || $pgm->status == 'C') {
             return false;
         }
         
-        return $canEdit;
+        // Either the owner of the team or one of its staff admins for the program.
+        $user = SecurityService::getUser();
+        return !$user->guest && UserService::isTeamAdmin($teamid, $programid, $user->id);
     }
     
+    /**
+     * Either team in a game can post its score.  Once the score is posted, the game is
+     * completed and an administrator must reset it before it can be posted again.
+     *
+     * @param object $game  Game record from the DATABASE, never from submitted values.
+     * @return boolean
+     */
+    public static function canPostScoreForGame(object $game) : bool {
+        
+        if (SecurityService::isAdmin()) {
+            return true;
+        }
+        
+        if ($game->gamestatus === 'C') {
+            return false;
+        }
+        
+        $teamids = array_unique(array_map('intval',
+            array($game->teamid, $game->opponentid, $game->hometeamid, $game->awayteamid)));
+        
+        foreach ($teamids as $teamid) {
+            if ($teamid > 0 && SecurityService::canPostGameScore($teamid, (int) $game->programid)) {
+                return true;
+            }
+        }
+        
+        return false;
+    }
+    
+    /**
+     * Can the user change or delete an existing game?  These are the same two checks the
+     * schedule page uses to show the Edit and Delete buttons.
+     *
+     * @param object $game  Game record from the DATABASE, never from submitted values.
+     * @return boolean
+     */
+    public static function canManageGame(object $game) : bool {
+        
+        $hometeamid = (int) $game->hometeamid;
+        
+        return SecurityService::canEditGame($hometeamid, $game)
+            && SecurityService::canEditTeamSchedule($hometeamid, (int) $game->programid);
+    }
+    
+    /**
+     * Only the team's current owner or a league administrator can change the owner.  Staff
+     * admins can do everything else the owner can.
+     *
+     * @param int $teamid
+     * @return boolean
+     */
+    public static function canChangeTeamOwner(int $teamid) : bool {
+        
+        if (SecurityService::isAdmin()) {
+            return true;
+        }
+        
+        $user = SecurityService::getUser();
+        $team = $teamid > 0 ? TeamService::getItem($teamid) : null;
+        
+        return !$user->guest && $team && (int) $team->ownerid === (int) $user->id;
+    }
+    
+    /**
+     * Any registered (logged in) user can post a bulletin.  Bulletins aren't tied to a team,
+     * but if one names a team, the user has to be associated with that team.
+     *
+     * @param int $teamid  0 when the bulletin isn't tied to a team.
+     * @return boolean
+     */
+    public static function canCreateBulletin(int $teamid = 0) : bool {
+        return !SecurityService::getUser()->guest
+            && ($teamid === 0 || SecurityService::canEditTeamBulletins($teamid));
+    }
+    
+    /**
+     * Only the person who posted a bulletin or a league administrator can change or delete it.
+     * The "manage bulletins" permission is deliberately not enough, because it can be given to
+     * all registered users so they can post.
+     *
+     * @param object $bulletin  Bulletin record from the DATABASE, never from submitted values.
+     * @return boolean
+     */
+    public static function canEditBulletin(object $bulletin) : bool {
+        
+        $user = SecurityService::getUser();
+        
+        if ($user->guest) {
+            return false;
+        }
+        
+        return SecurityService::isAdmin() || (int) $bulletin->ownerid === (int) $user->id;
+    }
+    
+    /**
+     * Stops an edit screen from being displayed (403) when the user isn't authorized.
+     *
+     * @param bool $allowed
+     * @throws NotAllowed
+     */
+    public static function requireAccess(bool $allowed) : void {
+        if (!$allowed) {
+            throw new NotAllowed(Text::_('COM_JSPORTS_NOT_AUTHORIZED'), 403);
+        }
+    }    
     
     public static function authenticate(string $username, string $password): array
     {

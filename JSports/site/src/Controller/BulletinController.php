@@ -23,6 +23,7 @@ use Joomla\CMS\Component\ComponentHelper;
 use Joomla\Filesystem\Folder;
 use FP4P\Component\JSports\Site\Model\BulletinModel;
 use FP4P\Component\JSports\Site\Services\UserService;
+use FP4P\Component\JSports\Site\Services\SecurityService;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -75,6 +76,26 @@ class BulletinController extends BaseController
         if ($user->guest) {
             $app->enqueueMessage(Text::_('COM_JSPORTS_INVALID_USERSESSION'), 'error');
             $this->setRedirect(Route::_(self::REDIRECTBULLETINS_URL . $teamid, false));
+            return false;
+        }
+        
+        $bulletinid = (int) ($requestData['id'] ?? 0);
+        $requestData['id'] = $bulletinid;
+        $allowed = $teamid === 0 || SecurityService::canEditTeamBulletins($teamid);
+        
+        if ($bulletinid > 0) {
+            $bulletin = BulletinService::getItem($bulletinid);
+            $allowed  = $bulletin && SecurityService::canEditBulletin($bulletin)
+                && ($allowed || $teamid === (int) $bulletin->teamid);
+            // Editing a bulletin never changes who owns it.
+            $requestData['ownerid'] = $bulletin ? (int) $bulletin->ownerid : 0;
+        } else {
+            $allowed = SecurityService::canCreateBulletin($teamid);
+        }
+        
+        if (!$allowed) {
+            $this->setMessage(Text::_('COM_JSPORTS_NOT_AUTHORIZED'), 'error');
+            $this->setRedirect(Route::_('index.php?option=com_jsports&view=dashboard', false));
             return false;
         }
         
@@ -157,6 +178,13 @@ class BulletinController extends BaseController
             return false;
         }
         
+        $bulletin = $id > 0 ? BulletinService::getItem($id) : null;
+        if (!$bulletin || !SecurityService::canEditBulletin($bulletin)) {
+            $this->setMessage(Text::_('COM_JSPORTS_NOT_AUTHORIZED'), 'error');
+            $this->setRedirect(Route::_('index.php?option=com_jsports&view=dashboard', false));
+            return false;
+        }
+        
         $filepath = BulletinService::getBulletinFilePath($id);
         $bulletinId = $id;
         if (is_dir($filepath)) {
@@ -223,6 +251,13 @@ class BulletinController extends BaseController
         
         $jinput = Factory::getApplication()->input;
         $bulletinid = $jinput->getInt('id');
+        
+        $bulletin = $bulletinid > 0 ? BulletinService::getItem($bulletinid) : null;
+        if (!$bulletin || !SecurityService::canEditBulletin($bulletin)) {
+            $this->setMessage(Text::_('COM_JSPORTS_NOT_AUTHORIZED'), 'error');
+            $this->setRedirect(Route::_('index.php?option=com_jsports&view=dashboard', false));
+            return false;
+        }
         
         if (BulletinService::deleteAttachmentFolder($bulletinid)) {
             Factory::getApplication()->enqueueMessage("Attachment has been deleted", 'message');
@@ -294,6 +329,13 @@ class BulletinController extends BaseController
         if ($id <= 0) {
             $app->enqueueMessage('Invalid ID value provided - Bulletin DELETE failed', 'error');
             $this->setRedirect(Route::_(self::REDIRECTBULLETINS_URL . $teamId, false));
+            return false;
+        }
+        
+        $bulletin = $id > 0 ? BulletinService::getItem($id) : null;
+        if (!$bulletin || !SecurityService::canEditBulletin($bulletin)) {
+            $this->setMessage(Text::_('COM_JSPORTS_NOT_AUTHORIZED'), 'error');
+            $this->setRedirect(Route::_('index.php?option=com_jsports&view=dashboard', false));
             return false;
         }
         

@@ -12,6 +12,7 @@ defined('_JEXEC') or die;
 
 use Joomla\CMS\MVC\View\GenericDataException;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
+use FP4P\Component\JSports\Site\Services\SecurityService;
 use FP4P\Component\JSports\Administrator\Table\TeamsTable;
 
 /**
@@ -41,6 +42,9 @@ class HtmlView extends BaseHtmlView
         
         $this->state      = $model->getState();
         $this->item       = $model->getItem();
+        
+        SecurityService::requireAccess(SecurityService::canEditTeam(array('teamid' => (int) ($this->item->id ?? 0))));
+        
         $this->form       = $model->getForm($this->item,true);
        
         //@TODO  This hardcoded value needs to be modified to be configurable from the component options feature of Joomla

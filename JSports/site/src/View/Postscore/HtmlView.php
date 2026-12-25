@@ -10,6 +10,7 @@ namespace FP4P\Component\JSports\Site\View\Postscore;
 defined('_JEXEC') or die;
 
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
+use FP4P\Component\JSports\Site\Services\SecurityService;
 use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\View\GenericDataException;
 use FP4P\Component\JSports\Administrator\Table\GamesTable;
@@ -43,6 +44,9 @@ class HtmlView extends BaseHtmlView
         $model = $this->getModel();
         
         $this->item         = $model->getItem();
+        
+        SecurityService::requireAccess(!empty($this->item->id) && SecurityService::canPostScoreForGame($this->item));
+        
         $this->state        = $model->getState();
         $this->form         = $model->getForm($this->item,true);
         

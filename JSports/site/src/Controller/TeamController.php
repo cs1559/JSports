@@ -21,6 +21,7 @@ use FP4P\Component\JSports\Site\Services\GameService;
 use FP4P\Component\JSports\Site\Helpers\JSHelper;
 use FP4P\Component\JSports\Site\Services\LogService;
 use FP4P\Component\JSports\Site\Services\UserService;
+use FP4P\Component\JSports\Site\Services\SecurityService;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -83,7 +84,6 @@ class TeamController extends BaseController
         $this->checkToken();
         
         $input = Factory::getApplication()->input;
-        $origowner     = $input->getInt("origowner");
         
         $app    = $this->app;
         
@@ -106,6 +106,22 @@ class TeamController extends BaseController
             $this->setRedirect(Route::_('index.php?option=com_jsports&view=team&id=' . $requestData['id'], false));
             return false;
         }
+        
+        // The id is what gets saved, so it is the only one to check.
+        $teamid = (int) ($requestData['id'] ?? 0);
+        
+        if (!SecurityService::canEditTeam(array('teamid' => $teamid))) {
+            $this->setMessage(Text::_('COM_JSPORTS_NOT_AUTHORIZED'), 'error');
+            $this->setRedirect(Route::_('index.php?option=com_jsports&view=dashboard', false));
+            return false;
+        }
+        
+        // Only the current owner or a league administrator can change the owner.
+        $origowner = (int) TeamService::getItem($teamid)->ownerid;
+        if (!SecurityService::canChangeTeamOwner($teamid) || !isset($requestData['ownerid'])) {
+            $requestData['ownerid'] = $origowner;
+        }
+        $requestData['id'] = $teamid;
         
         
         // Validate the posted data.
@@ -151,7 +167,7 @@ class TeamController extends BaseController
         
         LogService::writeArray($data,'TEAMPROFILE');
         
-        if ($origowner != $requestData['ownerid']) {
+        if ($return !== false && $origowner != (int) $requestData['ownerid']) {
             $myapp = myApp::getInstance();
             $myapp->triggerEvent('onAfterProfileOwnerUpdate', ['data' => $data, 'origowner' => $origowner, 'requestData' => $requestData]);
         }

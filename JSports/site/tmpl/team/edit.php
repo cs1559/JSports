@@ -33,7 +33,7 @@ HTMLHelper::_('behavior.keepalive');
 		<?php echo $this->form->renderField('state'); ?>
 		<?php echo $this->form->renderField('websiteurl'); ?>							
 		<?php echo $this->form->renderField('id'); ?>
-		<?php echo $this->form->renderField('ownerid'); ?>
+		<?php if ($this->canChangeOwner) { echo $this->form->renderField('ownerid'); } ?>
 		
 		
 		<?php 
