@@ -58,9 +58,7 @@ class AdController extends BaseController
     public function click() : void {
 
         $app   = Factory::getApplication();
-//         $input = $app->input;
         $input = $app->getInput();
-//         $db    = Factory::getContainer()->get(DatabaseInterface::class);
         
         // 1) Campaign id only
         $id = $input->getInt('id', 0);

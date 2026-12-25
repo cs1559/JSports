@@ -20,12 +20,6 @@ use Joomla\CMS\Layout\LayoutHelper;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Factory;
 
-// $listOrder = $this->escape($this->state->get('list.ordering'));
-// $listDirn  = $this->escape($this->state->get('list.direction'));
-// $editIcon = '<span class="fa fa-pen-square me-2" aria-hidden="true"></span>';
-
-// $clientId  = (int) $this->state->get('client_id', 0);
-
 // Load Web Asset Manager
 $wa = $this->document->getWebAssetManager();
 $wa->getRegistry()->addExtensionRegistryFile('com_jsports');
@@ -57,16 +51,13 @@ $wa->useStyle('com_jsports.teamlist.style');
 						<?php echo Text::_('COM_JSPORTS_CONTACTNAME'); ?>
 					</th>
 					<th scope="col" class="w-20">
-						<?php //echo HTMLHelper::_('searchtools.sort', 'COM_JSPORTS_DIVISION', 'c.divisionname', $listDirn, $listOrder); ?>
 						<?php echo Text::_('COM_JSPORTS_AGEGROUP'); ?>
 					</th>					
 					<th scope="col" class="w-20">
-						<?php //echo HTMLHelper::_('searchtools.sort', 'COM_JSPORTS_DIVISION', 'c.divisionname', $listDirn, $listOrder); ?>
 						<?php echo Text::_('COM_JSPORTS_DIVISION'); ?>
 					</th>
 									
 					<th scope="col" class="w-20 ">
-						<?php //echo HTMLHelper::_('searchtools.sort', 'COM_JSPORTS_CITY', 'a.city', $listDirn, $listOrder); ?>
 						<?php echo Text::_('COM_JSPORTS_CITY'); ?>
 					</th>
 					
@@ -102,7 +93,6 @@ $wa->useStyle('com_jsports.teamlist.style');
 		</table>
 
 		<?php // load the pagination. ?>
-		<?php //echo $this->pagination->getListFooter(); ?>
 	
 	</div>
 

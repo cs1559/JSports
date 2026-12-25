@@ -78,7 +78,6 @@ class HtmlView extends BaseHtmlView
         $defaults = array(
               'programid' => $this->programid,
         );
-//         $this->form->bind($defaults);
         $this->filterForm->bind($defaults);
         
         if (count($errors = $model->getErrors()))
@@ -95,7 +94,6 @@ class HtmlView extends BaseHtmlView
     protected function addToolBar()
     {
         
-        //         $toolbar = Toolbar::getInstance();
         $toolbar = $this->getDocument()->getToolbar();
 
         ToolbarHelper::title(Text::_('Sports Managment - Program Setup'));
@@ -144,13 +142,6 @@ class HtmlView extends BaseHtmlView
             ->listCheck(true);
         }
         
-        /*
-        $toolbar->standardButton('dashboard')
-        ->icon('fa fa-home')
-        ->text('Dashboard')
-        ->task('display.dashboard')
-        ->listCheck(false);
-        */
         if ($canDo->get('core.create'))
         {
             $toolbar->preferences('com_jsports');

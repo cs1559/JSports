@@ -10,7 +10,6 @@ namespace FP4P\Component\JSports\Site\Objects;
 interface ObserverIF
 {
         
-        //public function notify();
         public function notify($event,$args);
         
 }

@@ -58,8 +58,6 @@ class LogouploadModel extends FormModel
     public function getForm($data = array(), $loadData = true)
     {
         
-//         $form = $this->loadForm('com_jsports.logoupload', 'logoupload', ['control' => 'jform', 'load_data' => true]);
-        
         $form = $this->loadForm(
             'com_jsports_form.logoupload.data', // just a unique name to identify the form
             'logoupload',				     // the filename of the XML form definition

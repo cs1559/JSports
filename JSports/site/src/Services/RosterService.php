@@ -74,7 +74,7 @@ class RosterService
         $query = $db->getQuery(true);
         
         $conditions = array(
-            $db->quoteName('id') . ' = :id' //.$db->quote($id));
+            $db->quoteName('id') . ' = :id'
         );
         $query->delete($db->quoteName('#__jsports_rosters'));
         $query->where($conditions);

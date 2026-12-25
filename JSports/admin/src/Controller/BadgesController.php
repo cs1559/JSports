@@ -16,18 +16,6 @@ class BadgesController extends AdminController
 {
     protected $default_view = 'Badges';
     
-//     public function display($cachable = false, $urlparams = array())
-//     {
-        
-//         return parent::display($cachable, $urlparams);
-//     }
-
-//     public function publish() {
-//         $model = $this->getModel('Badge');
-        
-//         parent::publish();
-//     }
-    
     public function getModel($name = 'Badge', $prefix = 'Administrator', $config = ['ignore_request' => true])
     {
         return parent::getModel($name, $prefix, $config);

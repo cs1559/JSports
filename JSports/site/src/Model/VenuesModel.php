@@ -57,8 +57,6 @@ class VenuesModel extends ListModel
 	protected function populateState($ordering = 'a.id', $direction = 'asc')
 	{
 	    
-// 	    $app = Factory::getApplication();
-	    
 		$search = $this->getUserStateFromRequest($this->context . '.filter.search', 'filter_search');
 		$this->setState('filter.search', $search);
 
@@ -91,7 +89,6 @@ class VenuesModel extends ListModel
 		$id .= ':' . $this->getState('filter.search');
 		$id .= ':' . $this->getState('filter.published');
 		$id .= ':' . $this->getState('filter.city');
-// 		$id .= ':' . $this->getState('filter.name');
 
 		return parent::getStoreId($id);
 	}
@@ -107,11 +104,9 @@ class VenuesModel extends ListModel
 	protected function getListQuery()
 	{
 	    // Create a new query object.
-	    //$db    = $this->getDatabase();
 	    $db = Factory::getContainer()->get(DatabaseInterface::class);
 	    $query = $db->getQuery(true);
 	    
-	    // Select the required fields from the table.
 	    $query->select(
 	        $this->getState(
 	            'list.select',
@@ -122,7 +117,6 @@ class VenuesModel extends ListModel
 	    $query->from($db->quoteName('#__jsports_venues') . ' AS a');
 	    
 	    // Filter by published state
-	    //$published = (string) $this->getState('filter.published');
 	    $published = 1;
 	    
 	    if (is_numeric($published))
@@ -132,19 +126,10 @@ class VenuesModel extends ListModel
 	    }
 	    elseif ($published === '')
 	    {
-// 	        $query->whereIn($db->quoteName('a.published'), array(0, 1));
 	        $query->where($db->quoteName('a.published') . ' IN (0,1)');
 	    }
 	    
 	    
-	    // Filter by search in date.
-// 	    $city = $this->getState('filter.city');
-// 	    if (!empty($city)) {
-// 	        $search = '%' . trim($city) . '%';
-// 	        $query->where($db->quoteName('a.city') . ' like :city');
-// 	        $query->bind(':city', $status, ParameterType::STRING);
-// 	    }
-
 	    // Filter by search in date.
 	    $search = $this->getState('filter.search');
 	    
@@ -159,10 +144,7 @@ class VenuesModel extends ListModel
 	    $orderCol  = $this->state->get('list.ordering', 'a.id');
 	    $orderDirn = $this->state->get('list.direction', 'ASC');
 	    
-// 	    $ordering = [$db->quoteName('a.name') . ' ' . $db->escape($orderDirn), ];
-	    
 	    $query->order($db->escape($orderCol . ' ' . $orderDirn));
-// 	    $query->order($ordering);
 	    return $query;
 	}
 	

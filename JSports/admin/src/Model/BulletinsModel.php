@@ -14,7 +14,6 @@ defined('_JEXEC') or die;
 use Joomla\CMS\MVC\Model\ListModel;
 use Joomla\Database\ParameterType;
 use Joomla\CMS\Factory;
-//use FP4P\Component\JSports\Administrator\Services\RegistrationService;
 use FP4P\Component\JSports\Site\Services\RegistrationService;
 use Joomla\CMS\Filter\OutputFilter; 
 
@@ -119,7 +118,6 @@ class BulletinsModel extends ListModel
 	    $db    = $this->getDatabase();
 	    $query = $db->getQuery(true);
 	    
-	    // Select the required fields from the table.
 	    $query->select(
 	        $this->getState(
 	            'list.select',
@@ -163,7 +161,6 @@ class BulletinsModel extends ListModel
 	    $orderCol  = $this->state->get('list.ordering', 'a.id');
 	    $orderDirn = $this->state->get('list.direction', 'ASC');
 	    
-// 	    $ordering = [$db->quoteName('a.createdate') . ' ' . $db->escape($orderDirn), ];
 	    $ordering = [$db->quoteName($orderCol) . ' ' . $db->escape($orderDirn), ];
 	    	    
 	    $query->order($ordering);

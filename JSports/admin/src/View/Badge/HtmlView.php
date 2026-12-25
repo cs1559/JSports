@@ -80,7 +80,6 @@ class HtmlView extends BaseHtmlView
         
         $wa = $this->getDocument()->getWebAssetManager();
         $wa->getRegistry()->addExtensionRegistryFile('com_jsports');
-        //$wa->useStyle('com_jsports.campaigns.style');
         $wa->useScript('com_jsports.badges.script');
         
         return parent::display($tpl);
@@ -99,7 +98,6 @@ class HtmlView extends BaseHtmlView
         Factory::getApplication()->input->set('hidemainmenu', true);
         $isNew      = ($this->item->id == 0);
         
-        //         $toolbar = Toolbar::getInstance();
         $toolbar = $this->getDocument()->getToolbar();
         
         ToolbarHelper::title(

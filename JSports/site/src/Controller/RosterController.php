@@ -54,7 +54,6 @@ class RosterController extends FormController
     {
         
         $app            = $this->app;
-//         $user           = $this->app->getIdentity();
         $user = UserService::getUser();
         
         $params = ComponentHelper::getParams('com_jsports');
@@ -144,14 +143,12 @@ class RosterController extends FormController
     {
                 
         // Check for request forgeries.
-//         $this->checkToken();
         $this->checkToken($this->input->getMethod() == 'GET' ? 'get' : 'post');
 
         
         $app    = $this->app;
         
         $model  = $this->getModel('Roster', 'Site');
-//         $user   = $this->app->getIdentity();
         $user = UserService::getUser();
         
         // Get the user data.
@@ -218,26 +215,6 @@ class RosterController extends FormController
         
         // Redirect the user and adjust session state based on the chosen task.
         switch ($this->getTask()) {
-//             case 'apply':
-//                 // Check out the profile.
-//                 $app->setUserState('com_users.edit.profile.id', $return);
-                
-//                 // Redirect back to the edit screen.
-//                 $this->setMessage(Text::_('COM_USERS_PROFILE_SAVE_SUCCESS'));
-                
-//                 $redirect = $app->getUserState('com_users.edit.profile.redirect', '');
-                
-//                 // Don't redirect to an external URL.
-//                 if (!Uri::isInternal($redirect)) {
-//                     $redirect = null;
-//                 }
-                
-//                 if (!$redirect) {
-//                     $redirect = 'index.php?option=com_users&view=profile&layout=edit&hidemainmenu=1';
-//                 }
-                
-//                 $this->setRedirect(Route::_($redirect, false));
-//                 break;
                 
             default:
                 // Clear the profile id from the session.

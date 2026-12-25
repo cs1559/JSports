@@ -11,7 +11,6 @@ use Joomla\CMS\Router\Route;
 ?>
 
 <style>
-<?php //echo $customcss; ?>
 </style>
 <div class="jsports-sponsor jsports-sponsor-container">
 

@@ -113,13 +113,7 @@ abstract class AbstractReport implements Report {
         
         $displayData = array();
         $displayData['totalrows'] = $this->totalrows;
-// //         $displayData['generated'] = (new \DateTime('now'))->format('Y-m-d g:i A');
         
-//         $tz = new \DateTimeZone(Factory::getApplication()->get('offset', 'UTC'));
-
-//         $displayData['generated'] =
-//             (new \DateTimeImmutable('now', $tz))->format('Y-m-d g:i A');
-
         $displayData['generated'] = DateHelper::nowFormatted();
         $displayData['layout'] = $this->getLayout();
         

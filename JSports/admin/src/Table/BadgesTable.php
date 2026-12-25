@@ -20,12 +20,5 @@ class BadgesTable extends Table
         parent::__construct('#__jsports_team_badges', 'id', $db);
 
     }
-//     function check() {
         
-//         // Apply the FilterOutput stringURLUnicodeSlug function
-//         if (strlen($this->alias)<1) {
-//             $this->alias = OutputFilter::stringURLUnicodeSlug($this->name);
-//         }
-//         return parent::check();
-//     }
 }

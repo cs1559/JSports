@@ -27,14 +27,6 @@ class CampaignsclickReport extends AbstractReport
         
         $query = $db->getQuery(true);
 
-/*
-
-SELECT c.*, s.name as sponsorname 
-FROM `jos2823_jsports_campaigns` as c, jos2823_jsports_sponsors as s
-where c.sponsorid = s.id
-
-*/
-        
         $query
         ->select([
             $db->quoteName('c') . '.*',
@@ -58,7 +50,6 @@ where c.sponsorid = s.id
     {
 
         $this->filters      = $context['filters'];
-//         $this->programid    = isset($this->filters['programid']) ? $this->filters['programid'] : 0;
         $this->format       = isset($context['format']) ? $context['format'] : 0;
         
     }

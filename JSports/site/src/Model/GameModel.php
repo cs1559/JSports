@@ -82,7 +82,6 @@ class GameModel extends FormModel
             }
         }
         
-// //         if (!SecurityService::isAdmin()) {
             $date = $data['gamedate'] ?? null;
             if ($date) {
                 $today = Factory::getDate('now');
@@ -96,7 +95,6 @@ class GameModel extends FormModel
                     return false;
                 }
             }
-// //         }
         
         
         return parent::validate($form, $data, $group);
@@ -109,7 +107,6 @@ class GameModel extends FormModel
         $input = Factory::getApplication()->input;
         $data   = $input->post->get('jform', [], 'array');
         
-//         $id = $pk ?? $input->getInt('id');
         $id = $pk ?? (int) ($data['id'] ?? $input->getInt('id'));
         $this->contextid = $input->getInt("contextid");
         
@@ -122,7 +119,6 @@ class GameModel extends FormModel
         
         if ($id == 0) {
             $this->teamid = (int) ($data['teamid'] ?? $input->getInt('teamid'));
-//             $this->teamid = (int) ($data['teamid'] ?? 0);
             $this->programid = (int) ($data['programid'] ?? $input->getInt('programid'));
             $this->divisionid = TeamService::getTeamDivisionId($this->teamid, $this->programid);
         }
@@ -150,7 +146,6 @@ class GameModel extends FormModel
             throw new \Exception(implode("\n", $errors), 500);
         }
         $game = $this->getItem($this->getState('game.id'));
-//         $game = $this->getItem();
         return $form;
     }
     
@@ -165,9 +160,6 @@ class GameModel extends FormModel
         
         if (empty($data)) {
             $data = $this->getItem();
-//             echo "GameModel::loadFormData";
-//             var_dump($data);
-//             exit;
         }
         
         $this->preprocessData('com_jsports.game', $data);
@@ -234,8 +226,6 @@ class GameModel extends FormModel
             }
             $table->name = $table->awayteamname . " @ " . $table->hometeamname;
         }
-        
-        //$table->name = $awayteam->name . " @ " . $hometeam->name;
         
         $table->check();
         

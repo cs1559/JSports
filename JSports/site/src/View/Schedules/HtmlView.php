@@ -17,7 +17,6 @@ use FP4P\Component\JSports\Site\Services\TeamService;
 use FP4P\Component\JSports\Site\Services\DivisionService;
 use Joomla\CMS\MVC\View\GenericDataException;
 use Joomla\CMS\Pagination\Pagination;
-// use Joomla\CMS\Pagination\Pagination;
 use Joomla\CMS\Form\Form;
 use FP4P\Component\JSports\Administrator\Table\TeamsTable;
 use FP4P\Component\JSports\Site\Model\SchedulesModel;
@@ -97,22 +96,6 @@ class HtmlView extends BaseHtmlView
             if ($isUnavailable) {
                 $this->setLayout('unavailable');
             }
-            
-//             if ($this->program->registrationonly) {
-//                 $this->setLayout("unavailable");
-//             }
-//             if ($this->program->status == 'C') {
-//                 $this->setLayout("unavailable");
-//             }
-//             if ($this->program->status == 'P') {
-//                 $this->setLayout("unavailable");
-//             }
-//             if (!$this->program->setupfinal && !SecurityService::isAdmin())  {
-//                 $this->setLayout("unavailable");
-//             }
-//             if ($division->leaguemanaged && !SecurityService::isAdmin())  {
-//                 $this->setLayout("leaguemanaged");
-//             }
             
             // Check for errors.
             if (count($errors = $model->getErrors()))

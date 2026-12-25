@@ -35,30 +35,12 @@ class ProgramsetupController extends AdminController
      */
     public function assignDivisions() : bool {
         
-//         $input = Factory::getApplication()->input;
-//         $requestData = $input->post->get('jform', [], 'array');
-        
-//         $programid = $_REQUEST['programid'];
-        
-//         $assignments = $_REQUEST["div-assignment"];
-        
-//         foreach ($assignments as $key => $value) {
-//             $this->updateMap($key, $value);
-//         }
-        
-//         Factory::getApplication()->enqueueMessage("Assignments have been saved", 'message');
-        
-//         $this->setRedirect('index.php?option=com_jsports&view=programsetup&programid=' . $programid);
-        
             // CSRF protection
             if (!Session::checkToken('request')) {
                 throw new \RuntimeException(Text::_('JINVALID_TOKEN'), 403);
             }
             
-            //Text::_('JINVALID_TOKEN')
-            
             $app   = Factory::getApplication();
-//             $input = $app->input;
             $input = $app->getInput();
             
             // Always use Joomla input filters
@@ -126,16 +108,6 @@ class ProgramsetupController extends AdminController
         $db->setQuery($query);
         $db->execute();
         
-//         $db    = Factory::getContainer()->get(DatabaseInterface::class);
-        
-//         $query = $db->getQuery(true);
-        
-//         $query->update($db->quoteName('#__jsports_map'))
-//             ->set($db->quoteName('divisionid') . ' = :divisionid')
-//             ->bind(':divisionid', $divisionid , ParameterType::INTEGER)
-//             ->where($db->quoteName('id'). ' = ' . $db->quote($id));
-//         $db->setQuery($query);
-//         $db->execute(); 
     }
     
 }

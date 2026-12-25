@@ -48,7 +48,6 @@ $url = $site.'/index.php?option=com_jsports&task=batch.updatestandings&validatio
     else {
         require_once('HTTP/Request3.php');
         $r = new HTTP_Request2($url, HTTP_Request2::METHOD_POST);
-	//$r->addPostParameter('validationid', $bkey);
         $page = $r->send();
         $resultstring .= 'Refreshing standings ' . "\n". 'Result: ' . $page->getBody() . "\n\n";
     }

@@ -55,7 +55,6 @@ class TeamController extends BaseController
     {
         
         $app            = $this->app;
-//         $user           = $this->app->getIdentity();
         $user = UserService::getUser();
         
         
@@ -91,7 +90,6 @@ class TeamController extends BaseController
         $logger = Myapp::getLogger();
         
         $model  = $this->getModel('Team', 'Site');
-//         $user   = $this->app->getIdentity();
         $user = UserService::getUser();
         
         
@@ -172,26 +170,6 @@ class TeamController extends BaseController
         
         // Redirect the user and adjust session state based on the chosen task.
         switch ($this->getTask()) {
-            //             case 'apply':
-            //                 // Check out the profile.
-            //                 $app->setUserState('com_users.edit.profile.id', $return);
-            
-            //                 // Redirect back to the edit screen.
-            //                 $this->setMessage(Text::_('COM_USERS_PROFILE_SAVE_SUCCESS'));
-            
-            //                 $redirect = $app->getUserState('com_users.edit.profile.redirect', '');
-            
-            //                 // Don't redirect to an external URL.
-            //                 if (!Uri::isInternal($redirect)) {
-            //                     $redirect = null;
-            //                 }
-            
-            //                 if (!$redirect) {
-            //                     $redirect = 'index.php?option=com_users&view=profile&layout=edit&hidemainmenu=1';
-            //                 }
-            
-            //                 $this->setRedirect(Route::_($redirect, false));
-            //                 break;
             
             default:
                 // Clear the profile id from the session.
@@ -254,7 +232,6 @@ class TeamController extends BaseController
      */
     public function downloadSchedule() {
         $app = Factory::getApplication();
-//         $input = $app->input;
         $input = $app->getInput();
         
         $teamid     = $input->getInt("teamid");

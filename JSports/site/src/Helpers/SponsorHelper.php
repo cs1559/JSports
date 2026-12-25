@@ -54,11 +54,7 @@ final class SponsorHelper
         
         $imageFolder = "/media/com_jsports/images/sponsors/logos/";
      
-//         if (!empty($alias)) {
             $sponsorfolder = 'sponsor-' . $sponsorid . '/';
-//         } else {
-//             $sponsorfolder = trim($alias) . '-' . $sponsorid;
-//         }
             
         $filepath = Folder::makeSafe( $imageFolder . $sponsorfolder );
         
@@ -86,11 +82,7 @@ final class SponsorHelper
         
         $imageFolder = "/media/com_jsports/images/sponsors/assets/";
         
-        //         if (!empty($alias)) {
         $sponsorfolder = 'sponsor-' . $sponsorid . '/';
-        //         } else {
-        //             $sponsorfolder = trim($alias) . '-' . $sponsorid;
-        //         }
         
         $filepath = Folder::makeSafe( $imageFolder . $sponsorfolder );
         
@@ -113,10 +105,6 @@ final class SponsorHelper
         
         $fullfilename = JPATH_ROOT . 'sponsor-' . $sponsorid .'/' . $filename;
         $ext = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
-        
-//         if ($ext === 'pdf') {
-//             return Uri::root() . '/' . $pdfimage;
-//         }
         
         return Uri::root() . $imageFolder . 'sponsor-' . $sponsorid .'/' . $filename;
         

@@ -33,7 +33,6 @@ class BulletinController extends FormController
     public function save($key = null, $urlVar = null)
     {
             $app   = Factory::getApplication();
-//             $input = $app->input;
             $input = $app->getInput();
             
             // Posted form data
@@ -54,7 +53,6 @@ class BulletinController extends FormController
                 $msg = Text::_('COM_JSPORTS_ERR_SAVINGBULLETIN');
                 if ($model->uploadError) {
                     $app->enqueueMessage(Text::_('COM_JSPORTS_ERR_FILEUPLOAD'), "error");
-//                     $msg = $msg . " " . Text::_('');
                 }
                 LogService::error($msg);
                 $app->enqueueMessage($msg, "error");

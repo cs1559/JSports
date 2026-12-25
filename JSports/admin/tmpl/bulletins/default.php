@@ -80,12 +80,10 @@ $user = UserService::getUser();
 					</td>
 
 <?php 
-//     $canChange  = $user->authorise('core.edit.state', 'com_modules.module.' . $item->id) && $canCheckin; 
     $canChange  = $user->authorise('core.edit.state', 'com_jsports.bulletins.' . $item->id);
 
 ?>
                  <td class="text-center">   
-                        <?php //echo HTMLHelper::_('jgrid.published', $item->published, $i, 'modules.', $canChange, 'cb', $item->publish_up, $item->publish_down); ?>
                         <?php echo HTMLHelper::_('jgrid.published', $item->published, $i,'bulletins.', true);  ?>
                  
                 </td>

@@ -50,30 +50,9 @@ class HtmlView extends BaseHtmlView
             $data['password'] = '';
         }
         
-//         $this->programId     = $model->getState('program.id');
-//         $this->lastProgramId = $model->getState('program.lastid');
-//         $this->returningTeam = $model->getState('team.returning');
-//         $this->teamId        = $model->getState('team.id');
-   
-//         $this->data = $model->getItem();
         $this->form = $model->getForm($this->data, true);
         
         $isNew = false;
-        
-//         // This user state element is set via the controller.
-//         $programid =        Factory::getApplication()->getUserState('com_jsports.edit.registration.programid',0);
-//         $registrationid =   Factory::getApplication()->getUserState('com_jsports.edit.registration.registrationid',0);
-//         $agreementurl =     Factory::getApplication()->getUserState('com_jsports.edit.registration.agreementurl','');
-        
-//         if ($programid) {
-//             $isNew = true;
-//         }
-        
-       // $this->form        = $model->getForm($this->item,true);
-        
-//         if ($isNew) {
-//             $this->item->programid = $this->programId;
-//         }
         
         $this->program = ProgramsService::getItem($this->data['programid']);
         
@@ -84,13 +63,11 @@ class HtmlView extends BaseHtmlView
         $this->form->bind($this->item);
         
          // Check for errors.
-//         if (count($errors = $this->get('Errors')))
         if (count($errors = $model->getErrors()))
         {
             throw new GenericDataException(implode("\n", $errors), 500);
         }
         
-        // $layout = $program->registrationtemplate;
         $layout = $this->options->registrationtemplate;
         $this->agreementurl = $this->options->agreementurl;        
         /**

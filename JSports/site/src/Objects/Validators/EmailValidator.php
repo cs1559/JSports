@@ -15,11 +15,6 @@ class EmailValidator
    
     private $responseMsg = ""; 
         
-//     function __construct($email) {
-//         $this->email = $email;
-//     }
-    
-   // function checkEmailBounce($email) {
     function validate($email) {
         $emailParts = explode('@', $email);
         $domain = $emailParts[1];
@@ -61,7 +56,6 @@ class EmailValidator
             $result = new ValidatorResponse(102,"Email address is invalid or will bounce - " . $response);
         } else {
             $result = new ValidatorResponse(103,"Unable to determine:" . $response);
-            //"Unable to determine. Response: $response";
         }
         
         // Clean up

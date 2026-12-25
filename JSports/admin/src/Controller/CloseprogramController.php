@@ -31,7 +31,6 @@ class CloseprogramController extends AdminController
         
         $this->checkToken() or jexit(Text::_('JINVALID_TOKEN'));
         
-//         parent::cancel($key);
         $this->setRedirect(Route::_('index.php?option=com_jsports&view=programs', false));
         return true;
     }
@@ -46,7 +45,6 @@ class CloseprogramController extends AdminController
 
         $this->checkToken() or jexit(Text::_('JINVALID_TOKEN'));
         
-//         $input = Factory::getApplication()->input;
         $app = Factory::getApplication();
         $programid     = $this->input->getInt("programid");
             

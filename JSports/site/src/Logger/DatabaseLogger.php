@@ -69,7 +69,6 @@ class DatabaseLogger extends Logger
          * NOTE:  the save functions need to be "tightened" up to check for an authenticate session before allowing a save to 
          * be performed.
          */
-//         die  ("Databaselogger: die");
         if (!$user->id) {
             $userid = 0;
             $username = "No User";
@@ -94,14 +93,6 @@ class DatabaseLogger extends Logger
         $db->execute();
         
         
-//         // open file
-//         $fd = fopen($this->getFilename(), 'a');
-        
-//         // write string
-//         fwrite($fd, $time . " " . $msg . PHP_EOL);
-        
-//         // close file
-//         fclose($fd);
     }
     
     public function debug($msg) {
@@ -114,23 +105,6 @@ class DatabaseLogger extends Logger
     
     public function writeObject($obj) {
         
-//         if (!$this->isEnabled()) {
-//             return;
-//         }
-        
-//         ob_start ();
-//         print_r($obj);
-//         $content = ob_get_contents ();
-//         ob_end_clean ();
-               
-//         $time = @date('[d/M/Y:H:i:s]');
-        
-//         // open file
-//         $fd = fopen($this->getFilename(), 'a');
-        
-//         fwrite($fd, $time . " [OBJECT]  " . get_class($obj) . " " . PHP_EOL);
-//         fwrite($fd, "Object: " . $content);
-//         fclose($fd);
     }
     
     public function info($msg)

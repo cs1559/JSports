@@ -40,7 +40,6 @@ class HtmlView extends BaseHtmlView
      */
     public function display($tpl = null)
     {
-//         $app = Factory::getApplication();
         $params = ComponentHelper::getParams('com_jsports');
         $this->attachmentsenabled = (bool) $params->get('bulletinattachments');
         
@@ -52,16 +51,6 @@ class HtmlView extends BaseHtmlView
         $this->form  = $model->getForm($this->item,true);      
         $this->team  = $model->getTeam(); 
 
-//         $isNew = false;
-//         $programid = Factory::getApplication()->getUserState('com_jsports.edit.bulletin.programid',0);
-//         if ($programid) {
-//             $isNew = true;
-//         }
-                  
-//         if ($isNew) {
-//             $this->item->programid = $programid;
-//         }
-                
          // Check for errors.
         $errors = $model->getErrors();
         if (!empty($errors)) 

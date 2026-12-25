@@ -108,7 +108,6 @@ class VenuesModel extends ListModel
 	    $db    = $this->getDatabase();
 	    $query = $db->getQuery(true);
 	    
-	    // Select the required fields from the table.
 	    $query->select(
 	        $this->getState(
 	            'list.select',
@@ -179,32 +178,6 @@ class VenuesModel extends ListModel
 	
 	
 
-// 	    /**
-// 	     * Method to change the published state of one or more records.
-// 	     *
-// 	     * @param   array    &$pks   A list of the primary keys to change.
-// 	     * @param   integer  $value  The value of the published state.
-// 	     *
-// 	     * @return  boolean  True on success.
-// 	     *
-// 	     * @since   4.0.0
-// 	     */
-// 	    public function publish(&$pks, $value = 1) {
-	        
-// 	        /* this is a very simple method to change the state of each item selected */
-// 	        $db = $this->getDatabase();
-	        
-// 	        $query = $db->getQuery(true);
-	        
-// 	        $query->update($db->quoteName('#__jsports_venues'))
-// 	        ->set($db->quoteName('published') . ' = :value')
-// 	        ->bind(':value', $value , ParameterType::INTEGER)
-// 	        ->whereIn($db->quoteName('id'), $pks);
-// 	        $db->setQuery($query);
-// 	        $db->execute();
-// 	    }
-	
-	    
 	    /**
 	     * Method to DELETE one or more records from the database
 	     *

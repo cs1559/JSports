@@ -11,35 +11,17 @@ use Joomla\Filesystem\File;
 
 return new class () implements InstallerScriptInterface
 {
-//     private string $minimumJoomla = '5.0.0';
-//     private string $minimumPhp = '8.1.0';
 
     private array $installMessages = [];
     
     public function preflight(string $type, InstallerAdapter $adapter): bool
     {
-//         if (version_compare(PHP_VERSION, $this->minimumPhp, '<')) {
-//             Factory::getApplication()->enqueueMessage(
-//                 sprintf(Text::_('JLIB_INSTALLER_MINIMUM_PHP'), $this->minimumPhp),
-//                 'error'
-//                 );
-//             return false;
-//         }
-        
-//         if (version_compare(JVERSION, $this->minimumJoomla, '<')) {
-//             Factory::getApplication()->enqueueMessage(
-//                 sprintf(Text::_('JLIB_INSTALLER_MINIMUM_JOOMLA'), $this->minimumJoomla),
-//                 'error'
-//                 );
-//             return false;
-//         }
         
         return true;
     }
     
     public function install(InstallerAdapter $adapter): bool
     {
-//         Factory::getApplication()->enqueueMessage('com_jsports installed successfully.', 'message');
         
 //         // put first-time install logic here
 //         // example:
@@ -62,8 +44,6 @@ return new class () implements InstallerScriptInterface
             $this->installMessages[] = "/site/src/Objects/Reports folder deleted.";
         } 
         
-        //Factory::getApplication()->enqueueMessage('JSports has been successfully updated.', 'message');
-        
         // put update-only logic here
         // example:
         // - migrate old params
@@ -76,7 +56,6 @@ return new class () implements InstallerScriptInterface
     
     public function uninstall(InstallerAdapter $adapter): bool
     {
-//         Factory::getApplication()->enqueueMessage('com_jsports uninstalled.', 'message');
         
 //         // put uninstall cleanup here if needed
         
@@ -89,9 +68,6 @@ return new class () implements InstallerScriptInterface
 //         // good place for final messages or cleanup
         
 //         Factory::getApplication()->enqueueMessage(
-//             'com_jsports postflight complete for action: ' . $type,
-//             'message'
-//             );
         if (in_array($type, ['install', 'update'], true)) {
             $this->removeObsoleteFiles();
         }

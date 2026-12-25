@@ -102,7 +102,6 @@ class HtmlView extends BaseHtmlView
         
         $pgmstat = $this->program->status;
         
-        //         $toolbar = Toolbar::getInstance();
         $toolbar = $this->getDocument()->getToolbar();
         
         ToolbarHelper::title(
@@ -117,7 +116,6 @@ class HtmlView extends BaseHtmlView
                 $toolbar->apply('game.apply');
                 $toolbar->save('game.save');
                 $toolbar->save2new('game.save2new');
-    //             ToolbarHelper::custom('game.savenew', 'save', 'save', 'Save / New', false, 'game-form');
             }
             if ($canDo->get('core.delete')) {
                 $toolbar->delete('game.delete');

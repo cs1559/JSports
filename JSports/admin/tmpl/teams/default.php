@@ -33,8 +33,6 @@ $user = UserService::getUser();
 ?>
 
 <?php 
-//     use FP4P\Component\JSports\Site\Campaigns\CampaignManager;
-//     echo CampaignManager::renderCampaigns('teams-top'); 
 ?>
 
 <form action="<?php echo Route::_('index.php?option=com_jsports&view=teams'); ?>" method="post" name="adminForm" id="adminForm">
@@ -97,7 +95,6 @@ $user = UserService::getUser();
 
 ?>
                  <td class="text-center">   
-                        <?php //echo HTMLHelper::_('jgrid.published', $item->published, $i, 'modules.', $canChange, 'cb', $item->publish_up, $item->publish_down); ?>
                         <?php echo HTMLHelper::_('jgrid.published', $item->published, $i,'teams.', true);  ?>
                  
                 </td>

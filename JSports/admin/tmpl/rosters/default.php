@@ -22,9 +22,6 @@ $editIcon = '<span class="fa fa-pen-square me-2" aria-hidden="true"></span>';
 $clientId  = (int) $this->state->get('client_id', 0);
 $user = UserService::getUser();
 
-// $canCheckin = $user->authorise('core.manage', 'com_checkin') || $item->checked_out == $user->get('id') || is_null($item->checked_out);
-//$canChange  = $user->authorise('core.edit.state', 'com_modules.module.' . $item->id) && $canCheckin;
-
 $wa = $this->document->getWebAssetManager();
 $wa->getRegistry()->addExtensionRegistryFile('com_jsports');
 $wa->useScript('com_jsports.rosters.script');
@@ -105,7 +102,6 @@ $wa->useStyle('com_jsports.jsports.style')
 					</td>
 
 <?php 
-//     $canChange  = $user->authorise('core.edit.state', 'com_modules.module.' . $item->id) && $canCheckin; 
                     $canChange  = $user->authorise('core.edit.state', 'com_jsports.rosters.' . $item->id);
 
 ?>

@@ -102,7 +102,6 @@ class LogsModel extends ListModel
 	    $db    = $this->getDatabase();
 	    $query = $db->getQuery(true);
 	    
-	    // Select the required fields from the table.
 	    $query->select(
 	        $this->getState(
 	            'list.select',

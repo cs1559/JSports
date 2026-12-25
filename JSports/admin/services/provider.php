@@ -36,7 +36,6 @@ return new class implements ServiceProviderInterface
             
                 $component = new JSportsComponent($container->get(ComponentDispatcherFactoryInterface::class));
                 
-//                 $component = new MVCComponent($container->get(ComponentDispatcherFactoryInterface::class));
                 $component->setMVCFactory($container->get(MVCFactoryInterface::class));
                 $component->setRegistry($container->get(Registry::class));
                 $component->setMVCFactory($container->get(MVCFactoryInterface::class));

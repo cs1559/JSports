@@ -21,14 +21,6 @@ $wa = $this->document->getWebAssetManager();
 $wa->getRegistry()->addExtensionRegistryFile('com_jsports');
 $wa->useScript('com_jsports.roster.script');
 
-/*
-if ($this->item->classification == "S") {
-    ?><script>showStaffElements(); </script><?php
-} else {
-    ?><script>hideStaffElements(); </script><?php
-}
-*/
-
 ?>
 
 <form action="<?php echo Route::_('index.php?option=com_jsports&view=roster&layout=edit&id=' . (int) $this->item->id); ?>"

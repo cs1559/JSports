@@ -27,16 +27,6 @@ class SponsorshipclickReport extends AbstractReport
         
         $query = $db->getQuery(true);
 
-/*
-
-SELECT s.name, p2.name, p.plancode,  p.startdate, p.enddate, impressions, clicks 
-FROM `jos2823_jsports_sponsors` as s, jos2823_jsports_sponsorships as p, jos2823_jsports_sponsorship_plans as p2
-WHERE s.id = p.sponsorid
-and p.plancode = p2.plancode
-and p2.bolton <> 1
-order by s.name;
-
-*/
         $query
         ->select([
             $db->quoteName('s.name', 'sponsor_name'),

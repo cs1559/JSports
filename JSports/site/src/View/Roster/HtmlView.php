@@ -33,7 +33,6 @@ class HtmlView extends BaseHtmlView
     
     public function display($tpl = null)
     {
-//         $input = Factory::getApplication()->input;
         /** @var \FP4P\Component\JSports\Site\Model\RosterModel $model */
         $model = $this->getModel();
         

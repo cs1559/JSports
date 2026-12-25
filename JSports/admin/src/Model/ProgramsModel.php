@@ -124,7 +124,6 @@ class ProgramsModel extends ListModel
 	    $db    = $this->getDatabase();
 	    $query = $db->getQuery(true);
 	    
-	    // Select the required fields from the table.
 	    $query->select(
 	        $this->getState(
 	            'list.select',
@@ -181,14 +180,6 @@ class ProgramsModel extends ListModel
 	    
 	    
 	    
-	    // 	    if ($orderCol === 'date') {
-	    // 	        $ordering = [
-	    // 	            $db->quoteName('a.date') . ' ' . $db->escape($orderDirn),
-	    // 	        ];
-	    // 	    } else {
-	    // 	        $ordering = $db->escape($orderCol) . ' ' . $db->escape($orderDirn);
-	    // 	    }
-	    
 	    $query->order($ordering);
 	    return $query;
 	}
@@ -209,33 +200,6 @@ class ProgramsModel extends ListModel
 		return $items;
 	}
 	
-	
-
-// 	    /**
-// 	     * Method to change the published state of one or more records.
-// 	     *
-// 	     * @param   array    &$pks   A list of the primary keys to change.
-// 	     * @param   integer  $value  The value of the published state.
-// 	     *
-// 	     * @return  boolean  True on success.
-// 	     *
-// 	     * @since   4.0.0
-// 	     */
-// 	    public function publish(&$pks, $value = 1) {
-	        
-// 	        /* this is a very simple method to change the state of each item selected */
-// 	        $db = $this->getDatabase();
-	        
-// 	        $query = $db->getQuery(true);
-	        
-// 	        /* 2/12/2024 - added $db->quote to $value */
-// 	        $query->update($db->quoteName('#__jsports_programs'))
-// 	        ->set($db->quoteName('published') . ' = :value')
-// 	        ->bind(':value', $db->quote($value) , ParameterType::INTEGER)
-// 	        ->whereIn($db->quoteName('id'), $pks);
-// 	        $db->setQuery($query);
-// 	        $db->execute();
-// 	    }
 	
 
 	    /**

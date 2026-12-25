@@ -79,27 +79,6 @@ class RegistrationService
         $db = Factory::getContainer()->get(DatabaseInterface::class);
         $query = $db->getQuery(true);
         
-        /*
-        $id = 1;
-        
-        // Select the required fields from the table.
-        $query->select($db->quoteName('registrationenabled'));
-        $query->from($db->quoteName('#__jsports_leagues'));
-        $query->where($db->quoteName('id') . ' = :id' );
-        $query->bind(':id', $id, ParameterType::INTEGER);
-        
-        $db->setQuery($query);
-        
-        // Load the results as a list of stdClass objects (see later for more options on retrieving data).
-        $row = $db->loadAssoc();
-
-        
-        if (!$row['registrationenabled']) {
-            Factory::getApplication()->enqueueMessage("Platform does not have registration enabled", 'error');
-            return false;
-        }
-        */
-        
         $query = $db->getQuery(true);
         // Query Programs table to see if there are any programs current open for registration
         $query->select($db->quoteName(array('name','registrationopen')));
@@ -141,7 +120,6 @@ class RegistrationService
         
         $query->order('a.grouping, a.teamname');
 
-        // $query->where($conditions);
         $db->setQuery($query);
         
         return $db->loadAssocList();
@@ -155,7 +133,6 @@ class RegistrationService
         }
         
         // Check if admin and not logged in.
-//         $user = Factory::getUser($userid);
         $user = UserService::getUserById($userid);
         if ($user->authorise('core.admin')) {
             return true;
@@ -263,13 +240,6 @@ class RegistrationService
         return $teamid === 0
             || $teamid === (int) Factory::getApplication()->getUserState(self::VERIFIED_TEAM, 0);
     }
-    
-//     public static function canRegisterTeam($username, $password, $teamid) {
-        
-//         return true;
-        
-//     }
-    
     
 }
 

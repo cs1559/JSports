@@ -34,7 +34,6 @@ $clientId  = (int) $this->state->get('client_id', 0);
 $user = UserService::getUser();
 
 // Set Page Title and load specific stylesheet
-// $document = Factory::getDocument();
 $document = Factory::getApplication()->getDocument();
 
 // Load Web Asset Manager
@@ -100,7 +99,6 @@ $document->setTitle(Text::_('COM_JSPORTS_TEAMSCHEDULE_PAGE_TITLE'));
 					</th>				
 					
 					<th scope="col" class="w-5 d-none d-md-table-cell">
-						<?php // echo Text::_('JGRID_HEADING_ID');  ?>
 					</th>
 				</tr>
 			</thead>
@@ -137,11 +135,9 @@ $document->setTitle(Text::_('COM_JSPORTS_TEAMSCHEDULE_PAGE_TITLE'));
 						<?php echo $item->gamestatus; ?>
 					</td>
 					<td class="">
-							<?php // echo $item->id; ?>
     					<?php 
     					//     canEditGame(team id of schedule being viewed, game object)
     					if ($this->canEdit && (SecurityService::canEditGame($this->team->id, $item))) {
-    					//if ($this->canEdit) {
     					    // Remove all buttons if the game has been completed.
         					    if ($item->gamestatus != 'C') {
         					    ?>

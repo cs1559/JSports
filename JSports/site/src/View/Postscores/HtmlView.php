@@ -68,10 +68,7 @@ class HtmlView extends BaseHtmlView
             'programid' => $this->program->id
         );
         /** Check to see if the current user can EDIT the team profile */
-//         $this->canEdit = SecurityService::canEditTeam($context);
             $this->canEdit = SecurityService::canPostGameScore($this->team->id, $this->program->id);
-//         $this->canEdit      = SecurityService::canEditTeamSchedule($this->team->id,$this->program->id);
-        //$this->canEdit = SecurityService::canEditTeamSchedule($context);
 
         if (!$this->program->postscores) {
             $this->setLayout("unavailable");

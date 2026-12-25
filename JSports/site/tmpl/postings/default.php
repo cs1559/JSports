@@ -40,12 +40,12 @@ $wa->useStyle('com_jsports.postings.style');
     echo AdsManager::renderCampaign('bulletins-top');
 ?>
 
-	<h2>Postings <?php //echo $this->program->name; ?></h2>
+	<h2>Postings </h2>
 	
 	<p><strong>NOTE:</strong>Use the CATEGORY/SEARCH field to limit the postings listed.  Select 'TRYOUT' if you are looking
 	for only current tryout information.</p>
 
-<form action="#<?php //echo Route::_('index.php?option=com_jsports&view=teams'); ?>" method="post" name="adminForm" id="adminForm">
+<form action="#" method="post" name="adminForm" id="adminForm">
 	
 	<div class="row">
 		<div class="col-sm-3">
@@ -87,7 +87,6 @@ $wa->useStyle('com_jsports.postings.style');
 	<?php foreach ($this->items as $item) {	?>
 		<tr>
 			<?php 
-			 //$bdate = (new DateTime($item->createdate))->format('Y-m-d');
 			$bdate = (new DateTime($item->updatedate))->format('Y-m-d');
 			?>
 			<th scope="row"><?php echo $bdate; ?></th>
@@ -105,7 +104,6 @@ $wa->useStyle('com_jsports.postings.style');
 			<td>
 				<?php 
 					if (!empty($item->attachment)) {
-					 //   echo substr($item->attachment,0,10) . "...";
 					    echo "<a href='" . JSHelper::getBulletinAttachmentURL($item->id, $item->attachment)
 					          . "'  target='_blank'>Click Here </a>";
 					}?>

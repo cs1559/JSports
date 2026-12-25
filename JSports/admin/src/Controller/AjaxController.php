@@ -52,8 +52,6 @@ class AjaxController extends BaseController
      */
     public function buildDivisionList() : void {
 
-        // Session::checkToken('get') or jexit('Invalid Token');
-        
         $input = Factory::getApplication()->input;
         $programid = $input->getInt('programid');
         
@@ -77,7 +75,6 @@ class AjaxController extends BaseController
      * drop down list based on a selected Program id and division id.
      */
     public function buildTeamList() : void {
-        // Session::checkToken('get') or jexit('Invalid Token');
         
         $input = Factory::getApplication()->input;
         $programid  = $input->getInt('programid');
@@ -107,8 +104,6 @@ class AjaxController extends BaseController
      */
     public function buildGroupList() : void {
         
-        // Session::checkToken('get') or jexit('Invalid Token');
-        
         $input = Factory::getApplication()->input;
         $programid = $input->getInt('programid');
         
@@ -131,12 +126,6 @@ class AjaxController extends BaseController
     {
         $app = Factory::getApplication();
         
-        // CSRF check (use 'get' if you call via GET token)
-//         if (!Session::checkToken('get')) {
-//             echo new JsonResponse(null, 'Invalid token', true);
-//             return;+
-//         }
-        
         $sponsorid = $app->input->getInt('sponsorid', 0);
         
         $sponsorships = SponsorService::getSponsorships($sponsorid);       
@@ -145,7 +134,6 @@ class AjaxController extends BaseController
         
         foreach ($sponsorships as $sponsorship) {
             $id = htmlspecialchars((string) ($sponsorship->id ?? ''), ENT_QUOTES, 'UTF-8');
-            //$plancode = SponsorHelper::translatePlancode()
             $plancode = htmlspecialchars((string) (SponsorHelper::translatePlancode($sponsorship->plancode) ?? ''), 
                 ENT_QUOTES, 'UTF-8');
             
@@ -159,12 +147,6 @@ class AjaxController extends BaseController
     public function getAssets(): void
     {
         $app = Factory::getApplication();
-        
-        // CSRF check (use 'get' if you call via GET token)
-        //         if (!Session::checkToken('get')) {
-        //             echo new JsonResponse(null, 'Invalid token', true);
-        //             return;+
-        //         }
         
         $sponsorid = $app->input->getInt('sponsorid', 0);
         
@@ -186,12 +168,6 @@ class AjaxController extends BaseController
     public function getRegistrationTeamList() : void {
          
         $app = Factory::getApplication();
-        
-        // CSRF check (use 'get' if you call via GET token)
-        //         if (!Session::checkToken('get')) {
-        //             echo new JsonResponse(null, 'Invalid token', true);
-        //             return;+
-        //         }
         
         echo "hello world";
         exit;
@@ -216,12 +192,6 @@ class AjaxController extends BaseController
     public function getProgramTeamList() : void {
         
         $app = Factory::getApplication();
-        
-        // CSRF check (use 'get' if you call via GET token)
-        //         if (!Session::checkToken('get')) {
-        //             echo new JsonResponse(null, 'Invalid token', true);
-        //             return;+
-        //         }
         
         $programid = $app->input->getInt('programid', 0);
         

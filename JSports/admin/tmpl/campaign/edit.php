@@ -44,7 +44,6 @@ window.JSportsDefaults = {
 						<?php echo $this->form->renderField('sponsorid'); ?>
 						<?php echo $this->form->renderField('sponsorshipid'); ?>
 						<?php echo $this->form->renderField('layout'); ?>
-						<?php //echo $this->form->renderField('campaigntype'); ?>
 						<?php echo $this->form->renderField('startdate'); ?>
 						<?php echo $this->form->renderField('enddate'); ?>
 						<?php echo $this->form->renderField('positions'); ?>
@@ -90,14 +89,12 @@ window.JSportsDefaults = {
 			</div>
 			<div class="col-md-6">
 			<h2>Current Image</h2>
-			<?php // if (!empty($this->imageurl)) {?>
 				<div class="campaign-image-wrapper">  <!-- GOOD -->
 					<img class="campaign-image img-responsive"
 						src="<?php echo $this->imageurl; ?>"/>
 				</div>  <!-- GOOD -->
 				
 				<hr/>
-			<?php //} ?>
 			</div>
 		</div>
 		<?php echo HTMLHelper::_('uitab.endTab'); ?>

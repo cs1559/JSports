@@ -66,11 +66,6 @@ class HtmlView extends BaseHtmlView
     public function display($tpl = null)
     {
         $model = $this->getModel();
-//         $this->items         = $model->getItems();
-//         $this->pagination    = $model->getPagination();
-//         $this->state         = $model->getState();
-//         $this->filterForm    = $model->getFilterForm();
-//         $this->activeFilters = $model->getActiveFilters();
         
         if (count($errors = $model->getErrors()))
         {
@@ -92,11 +87,8 @@ class HtmlView extends BaseHtmlView
      */
     protected function addToolbar()
     {
-        //         $toolbar = Toolbar::getInstance();
         $toolbar = $this->getDocument()->getToolbar();
         
-//         ToolbarHelper::title(Text::_('Sports Managment - Programs'));
-
         ToolbarHelper::title(
             Text::_('COM_JSPORTS_TOOLS_PAGE_TITLE')
             );

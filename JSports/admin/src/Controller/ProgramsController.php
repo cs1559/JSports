@@ -20,17 +20,8 @@ class ProgramsController extends AdminController
 {
     protected $default_view = 'programs';
     
-//     public function getModel($name = 'Program', $prefix = 'Administrator', $config = ['ignore_request' => true])
-//     {
-//         return parent::getModel($name, $prefix, $config);
-//     }
- 
     public function close() {
         
-        //          ALTERNATIVE WAY TO CHECK TOKEN
-        //         if (!Session::checkToken('request')) {
-        //             throw new \RuntimeException('Invalid token', 403);
-        //         }
         $this->checkToken();
      
         $id = $this->getSingleSelectedId();
@@ -41,31 +32,13 @@ class ProgramsController extends AdminController
         $this->setRedirect(Route::_('index.php?option=com_jsports&view=closeprogram&id=' . $id, false));
         return true;
         
-//         // @TODO   Refactor this code to return a single ID and eliminate use of $ids[0]
-//         $ids = $this->input->post->get('cid', array(), 'array');
-//         $ids = array_values(array_filter(array_map('intval', $ids)));
-        
-//         if (count($ids) > 1) {
-//             $this->app->enqueueMessage("You can only close one program at a time", 'warning');
-//             $this->setRedirect(Route::_('index.php?option=com_jsports&view=programs',false));
-//             return false;
-//         } else {
-//             $this->setRedirect(Route::_('index.php?option=com_jsports&view=closeprogram&id=' . $ids[0], false));
-//             return true;
-//         }
     }
     
     public function refreshstandings(){
 
-        //          ALTERNATIVE WAY TO CHECK TOKEN
-        //         if (!Session::checkToken('request')) {
-        //             throw new \RuntimeException('Invalid token', 403);
-        //         }
         $this->checkToken();
         
         // @TODO   Refactor this code to return a single ID and eliminate use of $ids[0]
-//         $ids = $this->input->post->get('cid', array(), 'array');
-//         $ids = array_values(array_filter(array_map('intval', $ids)));
         
         $id = $this->getSingleSelectedId();
         if (!$id) {
@@ -112,11 +85,6 @@ class ProgramsController extends AdminController
      */
     public function setup() {
 
-        //          ALTERNATIVE WAY TO CHECK TOKEN
-        //         if (!Session::checkToken('request')) {
-        //             throw new \RuntimeException('Invalid token', 403);
-        //         }
-        
         $this->checkToken();
 
         $id = $this->getSingleSelectedId();
@@ -142,28 +110,6 @@ class ProgramsController extends AdminController
         return true;
         
         
-//         $app = $this->app;
-        
-//         // @TODO   Refactor this code to return a single ID and eliminate use of $ids[0]
-//         $ids = $this->input->post->get('cid', array(), 'array');
-//         $ids = array_values(array_filter(array_map('intval', $ids)));
-        
-//         if (count($ids) > 1) {
-//             $this->app->enqueueMessage("You can only SETUP one program at a time", 'warning');
-//             $this->setRedirect(Route::_('index.php?option=com_jsports&view=programs',false));
-//             return false;
-//         } 
-
-//         $program = ProgramsService::getItem($ids[0]);
-        
-//         if ($program->registrationonly) {
-//             $this->app->enqueueMessage("Setup does not apply to REGISTRATION ONLY programs", 'warning');
-//             $this->setRedirect(Route::_('index.php?option=com_jsports&view=programs'));
-//             return false;
-//         }
-        
-//         $this->setRedirect(Route::_('index.php?option=com_jsports&view=programsetup&programid=' . $ids[0], false));
-//         return true;
     }
     
     

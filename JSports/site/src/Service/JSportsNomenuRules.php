@@ -113,7 +113,6 @@ class JSportsNomenuRules implements RulesInterface
         {
             return;
         }
-        //$segments[] = $query['view'] . '-' . $query['id'];
         $segments[] = $query['view'];
         
         if (isset($query['view'])) {

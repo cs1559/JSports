@@ -84,8 +84,6 @@ class HtmlView extends BaseHtmlView
         $this->state = $model->getState();
         $this->clickurl = $model->getClickUrl($this->item);
         
-        //$this->hasAttachment = $this->item->hasAttachment;
-        
         if (count($errors = (array) $model->getErrors()))
         {
             throw new GenericDataException(implode("\n", $errors), 500);
@@ -101,7 +99,6 @@ class HtmlView extends BaseHtmlView
        $wa = $this->getDocument()->getWebAssetManager();
        $wa->getRegistry()->addExtensionRegistryFile('com_jsports');
        $wa->useStyle('com_jsports.campaigns.style');
-//        $wa->useScript('com_jsports.phone-formatter.script');
        $wa->useScript('com_jsports.campaigns.script');
        
         return parent::display($tpl);
@@ -120,7 +117,6 @@ class HtmlView extends BaseHtmlView
         Factory::getApplication()->input->set('hidemainmenu', true);
         $isNew      = ($this->item->id == 0);
         
-        //         $toolbar = Toolbar::getInstance();
         $toolbar = $this->getDocument()->getToolbar();
         
         ToolbarHelper::title(

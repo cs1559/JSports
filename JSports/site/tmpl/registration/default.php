@@ -15,7 +15,6 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Uri\Uri;
 
-// $document = Factory::getDocument();
 $document = Factory::getApplication()->getDocument();
 $document->addStyleSheet(Uri::base() . 'components\com_jsports\assets\css\registration.css');
 HTMLHelper::_('bootstrap.tooltip', '.hasTooltip');
@@ -39,7 +38,6 @@ HTMLHelper::_('behavior.keepalive');
 
 <div class="row">
 
-<?php //echo $this->program->name; ?>
 <?php echo $this->form->renderField('id');?>
 <?php echo $this->form->renderField('programid');?>
 <?php echo $this->form->renderField('teamname');?>

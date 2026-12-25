@@ -14,12 +14,7 @@ use Joomla\Database\ParameterType;
 
 class Registrationlist extends AbstractReport
 {
-//     private $name       = "Registration List Report";
-//     private $layout     = "reports.registrationlist"; 
-//     private $data;
     private $programid;
-//     private $format;
-//     private $filters;
         
     public function __construct() {
         $this->setName("Registration List Report");
@@ -29,13 +24,6 @@ class Registrationlist extends AbstractReport
     
     public function getData() : array {
         
-        /*
-         * select teamname, grouping, name as 'coach name', address, city, email, phone, cellphone, registeredby, skilllevel, if (playoffs=1,'Yes','No') as "Playoffs"
-from jos2823_jsports_registrations
-where published = 0 and programid= 35
-order by grouping, name;
-
-         */        
         $db = Factory::getContainer()->get(DatabaseInterface::class);
         
 

@@ -24,7 +24,7 @@ $user = UserService::getUser();
 ?>
 
 <h1>JSports System/Users Logs</h1>
-<form action="#<?php //echo Route::_('index.php?option=com_jsports&view=venues'); ?>" method="post" name="adminForm" id="adminForm">
+<form action="#" method="post" name="adminForm" id="adminForm">
 	<?php  echo LayoutHelper::render('joomla.searchtools.default', array('view' => $this)); ?>
 	
 	<?php if (empty($this->items)) : 

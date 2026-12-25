@@ -29,7 +29,6 @@ class SchedulesModel extends ListModel
      * @var TeamsTable $team
      */
     protected $team;
-//     protected $teamlastyearplayed;
     
     /**
      * @var int
@@ -64,7 +63,6 @@ class SchedulesModel extends ListModel
         parent::populateState($ordering, $direction);
         
         $app = Factory::getApplication();
-//         $input = $app->input;
         $input = $app->getInput();
 
         $this->setState('schedules.teamid', $input->getInt('teamid'));
@@ -87,8 +85,6 @@ class SchedulesModel extends ListModel
 	    // Get Team Id
 	    $teamid ??= (int) $this->getState('schedules.teamid', 0);
 	    $programid ??= (int) $this->getState('schedules.programid', 0);
-// 	    $teamid     = $input->getInt("teamid");
-// 	    $programid     = $input->getInt("programid");
 	    
 	    $svc = new TeamService();
 	    $this->team = $svc->getItem($teamid);

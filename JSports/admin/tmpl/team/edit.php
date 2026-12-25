@@ -57,8 +57,6 @@ HTMLHelper::_('behavior.keepalive');
 				<div class="row">
 					<div class="col-md-8">
 						<?php echo $this->form->renderField('ownerid'); ?>
-						<?php //echo $this->form->renderField('dateupdated'); ?>
-						<?php //echo $this->form->renderField('updatedby'); ?>
 						<?php echo $this->form->renderField('hits'); ?>
 					</div>
 				</div>

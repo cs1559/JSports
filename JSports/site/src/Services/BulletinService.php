@@ -68,7 +68,6 @@ class BulletinService
      */
     public static function bump(int $id = 0) : bool {
         
-//         $logger = Myapp::getLogger();
         if ($id === 0) {
             LogService::error('Bulletin Record ID ' . $id . ' is required ');
             return false;
@@ -104,13 +103,11 @@ class BulletinService
      */
     public static function delete(int $id = 0) : bool {
         
-//         $logger = Myapp::getLogger();
         if ($id === 0) {
             LogService::error('Bulletin Record ID ' . $id . ' is required ');
             return false;
         }
         
-//         $svc = new BulletinService();
         $item = BulletinService::getItem($id);
         if ($item === null) {
             LogService::error("Bulletin record not found (id=$id)");
@@ -155,25 +152,6 @@ class BulletinService
         
         return Folder::makeSafe($path . '/Bulletin-' . $key . '/');
         
-//         $params = ComponentHelper::getParams('com_jsports');
-//         $attachmentdir = trim((string) $params->get('attachmentdir',''));
-        
-//         $path = JPATH_ROOT . '/' . $attachmentdir;
-
-//         $value = rtrim($path); // optional: remove trailing whitespace
-//         if (str_ends_with($path, '/') || str_ends_with($path, '\\')) {
-//             $endswithsep = true;
-//         } else {
-//             $endswithsep = false;
-//         }
-        
-// //         if (!$endswithsep) {
-// //             $filepath = Folder::makeSafe( $path . '/Bulletin-' . $key .'/');
-// //         } else {
-// // 	       $filepath = Folder::makeSafe( $path . '/Bulletin-' . $key .'/');
-// //         }
-//         $filepath = $path . '/Bulletin-' . $key .'/';
-//         return $filepath;
     }
     
     /**

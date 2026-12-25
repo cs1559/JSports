@@ -47,10 +47,8 @@ class RostersModel extends ListModel
 	    parent::populateState($ordering, $direction);
 	    
 	    $app = Factory::getApplication();
-// 	    $input = $app->input;
 	    $input = $app->getInput();
 	    
-// 	    $this->setState('rosters.id', $input->getInt('id'));
 	    $this->setState('rosters.teamid', $input->getInt('teamid'));
 	    $this->setState('rosters.programid', $input->getInt('programid'));
 	}
@@ -66,7 +64,6 @@ class RostersModel extends ListModel
 	{
 	    
 	    $input = Factory::getApplication()->input;
-// 	    $id     = $input->getInt("teamid");
 	    $id ??= (int) $this->getState('rosters.teamid', 0);
 	    
 	    $svc = new TeamService();
@@ -79,7 +76,6 @@ class RostersModel extends ListModel
 	    }
 	    
 	    if (isset($result['lastprogramid'])) {
-// 	       $this->teamlastprogramid = $result['lastprogramid'];
 	        $this->teamlastprogramid = $result['lastprogramid'];
 	    } else {
 	        $this->teamlastprogramid = null;
@@ -93,7 +89,6 @@ class RostersModel extends ListModel
 	    $db    = $this->getDatabase();
 	    $query = $db->getQuery(true);
 	    
-	    // Select the required fields from the table.
 	    $query->select(
 	        $this->getState(
 	            'list.select',

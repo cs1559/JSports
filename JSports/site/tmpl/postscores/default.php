@@ -17,11 +17,9 @@ use FP4P\Component\JSports\Site\Services\SecurityService;
 use FP4P\Component\JSports\Site\Services\UserService;
 use FP4P\Component\JSports\Site\Helpers\JSHelper;
 
-// $clientId  = (int) $this->state->get('client_id', 0);
 $user = UserService::getUser();
 
 // Set Page Title and load specific stylesheet
-// $document = Factory::getDocument();
 $document = Factory::getApplication()->getDocument();
 
 // Load Web Asset Manager
@@ -80,7 +78,6 @@ $document->setTitle(Text::_('COM_JSPORTS_POSTSCORES_PAGE_TITLE'));
 
                     <div class="col-sm">
 					<?php 
-				//if ($this->canEdit && (SecurityService::canEditGame($this->team->id, $item))) {
 
 				if ($this->canEdit && $this->program->status == 'A') {
 ?>	

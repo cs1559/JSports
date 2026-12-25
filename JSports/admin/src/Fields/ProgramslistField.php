@@ -9,7 +9,6 @@ namespace FP4P\Component\JSports\Administrator\Fields;
 
 defined('_JEXEC') or die;
     
-// use Joomla\CMS\Form\FormFieldList;
 use Joomla\CMS\Form\Field\ListField;
 use Joomla\CMS\HTML\HTMLHelper;
 use FP4P\Component\JSports\Site\Services\ProgramsService;

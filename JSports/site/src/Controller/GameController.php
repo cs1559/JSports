@@ -76,20 +76,6 @@ class GameController extends FormController
         $teamid    = $input->getInt('teamid', $contextid);
         $user   = UserService::getUser();
         
-//         $method = strtoupper($this->input->getMethod());
-        
-//         if ($method === 'GET') {
-//             $this->checkToken('get');
-//         } else {
-//             // Check for request forgeries.
-//             $this->checkToken();
-//         }
-        
-//         $lasturl = $_SERVER['HTTP_REFERER'];
-//         if ($lastUrl && Uri::isInternal($lastUrl)) {
-//             $this->setRedirect($lastUrl);
-//         }
-        
         // Check if the user is logged in
         if ($user->guest) {
             $app->enqueueMessage(Text::sprintf('COM_JSPORTS_INVALID_USERSESSION'), 'error');
@@ -144,8 +130,6 @@ class GameController extends FormController
                 return false;
         }
 
-//         $this->setRedirect(Route::_($redirectURL, false));
-        
     }
 
     
@@ -217,69 +201,6 @@ class GameController extends FormController
         $this->setRedirect(Route::_($redirectURL, false));
         return true;
     }
-    
-//     /**
-//      * Function to support the RESET of a game from the team schedule.  This function resets the status to 'S'
-//      * @return boolean
-//      */
-//     public function reset() {
-        
-//         $this->checkToken($this->input->getMethod() == 'GET' ? 'get' : 'post');
-        
-//         $logger = Myapp::getLogger();
-//         $app = Factory::getApplication();
-        
-//         $input = Factory::getApplication()->input;
-//         $id     = $input->getInt("id");
-//         $teamid     = $input->getInt("teamid");
-        
-//         /* Code to prevent further action if user is NOT logged in */
-//         $user = UserService::getUser();
-//         // Check if the user is logged in
-//         if ($user->guest) {
-//             $app->enqueueMessage(Text::sprintf('COM_JSPORTS_INVALID_USERSESSION'), 'error');
-//             $logger->info('Game ID: ' . $id. ' Game RESET failed due to user session invalid');
-//             $this->setRedirect(Route::_('index.php?option=com_jsports&view=schedules&teamid=' . $teamid, false));
-//             return false;
-//         }
-        
-//         if ($id == 0) {
-//             $this->setMessage(Text::_('COM_JSPORTS_GAME_INVALID_ID_RESET_FAILED'),'error');
-//             $this->setRedirect(Route::_('index.php?option=com_jsports&view=dashboard', false));
-//             return false;
-//         }
-        
-//         // Get the record to be reset so you know the team ID and the program ID.
-//         $svc = new GameService();
-//         $item = $svc->getItem($id);
-        
-//         $redirectURL = 'index.php?option=com_jsports&view=dashboard';
-// //         $rUrl = 'index.php?option=com_jsports&view=schedules&teamid=' . $item->teamid . '&programid=' . $item->programid;
-//         $rUrl = 'index.php?option=com_jsports&view=schedules&teamid=' . $teamid . '&programid=' . $item->programid;
-//             try {
-//                 $result = GameService::reset($id);
-//                 if ($result) {
-//                     $logger->info('Game ID: ' . $id . ' status has been reset');
-//                     $this->setMessage(Text::_('COM_JSPORTS_GAME_RESET_SUCCESSFUL'),'info');
-//                 } else {
-//                     $this->setMessage("Game status was NOT reset",'info');
-//                 }
-//                 $redirectURL = $rUrl;
-                
-//             } catch (\Exception $e) {
-//                 $errors = $item->getErrors();
-//                 $this->setError($errors[0]);
-//                 $app->enqueueMessage($errors[0],'error');
-//                 $redirectURL = 'index.php?option=com_jsports&view=schedules&teamid=' .
-//                     $itemid   . '&programid=' . $item->programid;
-//             }
-        
-            
-//         $this->setRedirect(Route::_($redirectURL), false);
-        
-//     }
-    
-    
     
     /**
      * Validates and saves a game item (create or update) from posted
@@ -354,7 +275,6 @@ class GameController extends FormController
             // Redirect back to the edit screen.
             // @TODO  Need to look at how the context id is set
             $this->setRedirect(Route::_('index.php?option=com_jsports&view=game&layout=edit&id=' .$gameid . '&teamid=' . $teamid . '&programid=' . $programid, false));
-            //$this->setRedirect(Route::_('index.php?option=com_jsports&view=game&layout=edit&id=' .$gameid . '&teamid=' . $contextid, false));
             
             return false;
         }
@@ -394,8 +314,6 @@ class GameController extends FormController
                     $redirect = 'index.php?option=com_jsports&view=schedules&teamid=' .  $data['teamid'] .
                         '&programid='  . $data['programid'];
                     //@TODO  need to look at.
-                    //$redirect = 'index.php?option=com_jsports&view=schedules&teamid=' .  $data['contextid'] .
-//                     '&programid='  . $data['programid'];
                 }
                 
 
@@ -435,6 +353,5 @@ class GameController extends FormController
         // Redirect to team schedule.
         $this->setMessage(Text::_('COM_JSPORTS_OPERATION_CANCELLED'),'success');
         $this->setRedirect(Route::_('index.php?option=com_jsports&view=schedules&teamid=' . $teamid, false));
-//         $this->setRedirect(Route::_('index.php?option=com_jsports&view=schedules&teamid=' . $contextid, false));
     }
 }

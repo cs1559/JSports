@@ -79,13 +79,9 @@ Game ID:  " . $data->id . "
         
         $adminrecipients = array();
         if ($ccadmin) {
-//             echo "email the admins";
-//             echo $adminemails;
             if ($multiadmins) {
-//                 echo "there are multiple";
                 $adminrecipients = explode(',', $adminemails);
             } else {
-//                 echo $adminemails;
                 $adminrecipients = $adminemails;
             }
         }
@@ -155,13 +151,9 @@ Game ID:  " . $data->id . "
         
         $adminrecipients = array();
         if ($ccadmin) {
-            //             echo "email the admins";
-            //             echo $adminemails;
             if ($multiadmins) {
-                //                 echo "there are multiple";
                 $adminrecipients = explode(',', $adminemails);
             } else {
-                //                 echo $adminemails;
                 $adminrecipients = $adminemails;
             }
         }
@@ -226,17 +218,7 @@ Email: " . $orgemail . "<br/>
         $recipients = array_merge($homeemails, $awayemails);
         
         $adminrecipients = array();
-//         if ($ccadmin) {
-//             //             echo "email the admins";
-//             //             echo $adminemails;
-//             if ($multiadmins) {
-//                 //                 echo "there are multiple";
-//                 $adminrecipients = explode(',', $adminemails);
-//             } else {
-//                 //                 echo $adminemails;
                 $adminrecipients = $adminemails;
-//             }
-//         }
 
         // Code to override email address for testing purposes.
         if (JSHelper::isTestServer() || Application::inTestMode()) {

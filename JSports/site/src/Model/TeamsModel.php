@@ -71,11 +71,6 @@ class TeamsModel extends ListModel
 			
 		$programid = $this->getUserStateFromRequest($this->context . '.filter.programid', 'filter_programid',0);
 
-// 		$programid = $this->getUserStateFromRequest($this->context . '.filter.programid', 'filter_programid',
-// 		    ProgramsService::getDefaultProgram()->id
-		    
-// 		$this->setState('filter.programid', $programid);
-		
 		// List state information.
 		parent::populateState($ordering, $direction);
 	}
@@ -119,7 +114,6 @@ class TeamsModel extends ListModel
 	    $db    = $this->getDatabase();
 	    $query = $db->getQuery(true);
 	    
-	    // Select the required fields from the table.
 	    $query->select(
 	        $this->getState(
 	            'list.select',

@@ -21,7 +21,6 @@ class SponsorassetModel extends AdminModel
 {
 
     /** @var array<int, \stdClass> */
-    // protected $sponsorships;
 
     /**
      */
@@ -55,7 +54,6 @@ class SponsorassetModel extends AdminModel
         if ($isNew) {
             $sponsorid = (int) $app->input->getInt('sponsorid', (int) $app->getUserState('com_jsports.edit.sponsorasset.sponsorid', 0));
 
-            // $data might be an object or array depending on your code path
             if (is_array($data)) {
                 $data['sponsorid'] = $data['sponsorid'] ?? $sponsorid;
             } else {
@@ -71,7 +69,6 @@ class SponsorassetModel extends AdminModel
     public function save($data)
     {
         $app = Factory::getApplication();
-//         $input = $app->input;
         $input = $app->getInput();
         $user = UserService::getUser();
 
@@ -103,13 +100,8 @@ class SponsorassetModel extends AdminModel
             $sponsorid = (int) $input->getInt('sponsorid');
         }
 
-        // if ($isNew) {
-        // LogService::info("Bulletin created - {$bulletinTitle} - ID: {$bulletinId}");
-        // }
-
         // Handle attachment upload
         $afile = $files['filename'] ?? null;
-        // $afile = $files['afile'] ?? null;
 
         if (! empty($afile['name']) && ! empty($afile['tmp_name']) && $sponsorid > 0) {
             $filepath = SponsorHelper::getAssetFolder($sponsorid);
@@ -140,15 +132,7 @@ class SponsorassetModel extends AdminModel
 
                 $data['filename'] = $safeName;
                 $data['filesize'] = $afile['size'];
-                // LogService::info("Bulletin " . $bulletinId . ": File " . $safeName . " has been uploaded");
-                // if (!SponsorService::updateLogoFilename($sponsorid, $safeName)) {
-                // // LogService::error("Bulletin " . $bulletinId . ": failed to update the filename to " . $safeName . " ");
-                // $this->uploadError = true;
-                // } else {
-                // // LogService::info("Bulletin " . $bulletinId . ": Record filename has been updated to " . $safeName . " ");
-                // }
             } else {
-                // LogService::error("Error uploading attachment " . $safeName . " for bulletin " . $bulletinId);
                 $this->uploadError = true;
             }
         }

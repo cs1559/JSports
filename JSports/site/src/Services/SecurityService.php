@@ -29,7 +29,6 @@ class SecurityService
      * @return User
      */
     public static function getUser() : User {
-//         $user = Factory::getApplication()->getIdentity();
         $user = UserService::getUser();
         return $user;
     }
@@ -52,11 +51,6 @@ class SecurityService
         }
         $ownerid = isset($context['ownerid']) ? (int) $context['ownerid'] : null;
         $programid = isset($context['programid']) ? (int) $context['programid'] : TeamService::getMostRecentProgram($teamid);
-//         if (isset($context['programid'])) {
-//             $programid = $context['programid'];
-//         } else {
-//             $programid = TeamService::getMostRecentProgram($teamid);
-//         }
         
         // Check to see if FRONT END ADMINISTRATIN is enabled.  Prevent all
         // users from editing items on the front end if disabled. League
@@ -104,7 +98,6 @@ class SecurityService
         
         // Check to see if user is listed on the Staff Rosters of a team.
 
-        //$pgm = ProgramsService::getMostRecentProgram();
         if (UserService::isTeamAdmin($teamid, $programid, $user->id)){
             return true;
         }
@@ -212,8 +205,6 @@ class SecurityService
      * @param GamesTable $item         
      */
     public static function canEditGame(int $teamid, \stdClass $item ) : bool {
-      //  $params = ComponentHelper::getParams('com_jsports');
-      //  $editawaygame = $params->get('editawaygame');
         
         // Get current user
         $user = SecurityService::getUser();
@@ -233,15 +224,10 @@ class SecurityService
             return false;
         }
         
-        // IF THE COMPONENT IS CONFIGURED TO NOT ALLOW USERS TO EDIT AWAY GAMES
-//         if (!$editawaygame) {
-            
             if ($teamid != $item->hometeamid) {
                 return false;
             }
             
-//         }
-        
         if ($item->gamestatus === 'C') {
             return false;
         }
@@ -282,11 +268,6 @@ class SecurityService
         if ($user->authorise('core.admin','com_jsports')) {
             return true;
         }
-        // If the user is assigned "ownership" of a profile, then YES.
-        //$teams = UserService::getUserteams($user->id);
-//         if (count($teams)>0) {
-//             return true;
-//         }
         
         return false;
     }
@@ -409,15 +390,6 @@ class SecurityService
         {
             return true;
         }
-        
-//         $params = ComponentHelper::getParams('com_jsports');
-//         $authorizedgroup = $params->get('groupid');
-        
-//         // If user is in a specific group -- MAY NOT BE NEEDED
-//         if (in_array($authorizedgroup, $user->getAuthorisedGroups()))
-//         {
-//             return true;
-//         }
         
         return false;
     }

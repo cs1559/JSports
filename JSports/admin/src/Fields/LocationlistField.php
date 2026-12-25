@@ -12,7 +12,6 @@ defined('_JEXEC') or die;
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\Form\FormField;
-// use Joomla\CMS\Form\FormFieldList;
 use Joomla\CMS\Form\Formhelper;
 use Joomla\CMS\Form\Field\ListField;
 use Joomla\CMS\Form\Field\ComboField;
@@ -31,7 +30,6 @@ class LocationlistField extends ComboField
         
         $options = array();
         
-//         $db    = Factory::getDbo();
         $db = Factory::getContainer()->get(DatabaseInterface::class);
         $query = $db->getQuery(true);
         

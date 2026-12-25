@@ -133,21 +133,6 @@ class PostscoresModel extends ListModel
 	    return $this->program;
 	}
 	
-// 	/**
-// 	 * Method to get a list of GAME RECORDS.
-// 	 * Overridden to add a check for access levels.
-// 	 *
-// 	 * @return  mixed  An array of data items on success, false on failure.
-// 	 *
-// 	 * @since   1.0.0
-// 	 */
-// 	public function getItems()
-// 	{
-// 		return parent::getItems();
-
-	
-// 	}
-		
 	/**
 	 * This function is an override function of the FormModel validate function.
 	 *

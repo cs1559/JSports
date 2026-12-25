@@ -56,15 +56,6 @@ class AuditteamprofilesController extends AdminController
         }
         exit;
         
-        /*
-        $input = Factory::getApplication()->input;
-        $programid     = $input->getInt("programid");
-        
-            $programid = 33;
-          
-            $result = ProgramsService::closeProgram($programid);
-            */
-        
         $result = true;
              
             if ($result) {

@@ -21,7 +21,6 @@ HTMLHelper::_('behavior.formvalidator');
 HTMLHelper::_('behavior.keepalive');
 
 // Set Page Title and load specific stylesheet
-// $document = Factory::getDocument();
 $document = Factory::getApplication()->getDocument();
 
 // Load Web Asset Manager
@@ -376,7 +375,6 @@ foreach ($this->head2headdata as $head2headitem) {
 											<td><a
 												href="<?php
 												echo Route::_('index.php?option=com_jsports&view=teamsummary&teamid=' . $item->teamid . '&programid=' . $item->programid);
-// 												echo Route::_('index.php?option=com_jsports&view=schedules&teamid=' . $item->teamid . '&programid=' . $item->programid);
                                 ?>"><?php echo $item->programname; ?></a></td>
 											<td>
 											<?php  

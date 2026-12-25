@@ -52,13 +52,6 @@ class LogService
     public static function writeArray(array $data, $context = '') : void {
         
         $msg = " [" . $context . "] " . json_encode($data);
-//         if (json_validate($data)) {
-//             $msg = " DATA: " . $data;
-//         } elseif (is_array($data)) {
-//                 $msg = " DATA: " . json_encode($data);
-//             } else {
-//                 return;
-//         }
    
         
         $logger = Myapp::getLogger();

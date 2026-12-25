@@ -13,7 +13,6 @@ defined('_JEXEC') or die;
 use Joomla\CMS\MVC\Model\ListModel;
 use Joomla\Database\ParameterType;
 use Joomla\CMS\Factory;
-//use FP4P\Component\JSports\Administrator\Services\RegistrationService;
 use FP4P\Component\JSports\Site\Services\RegistrationService;
 use Joomla\CMS\Filter\OutputFilter; 
 
@@ -79,12 +78,6 @@ class CampaignsModel extends ListModel
 		$published = $this->getUserStateFromRequest($this->context . '.filter.published', 'filter_published', '');
 		$this->setState('filter.published', $published);
 
-// 		$grouping = $this->getUserStateFromRequest($this->context . '.filter.grouping', 'filter_grouping', '');
-// 		$this->setState('filter.grouping', $grouping);
-		
-// 		$existingteam = $this->getUserStateFromRequest($this->context . '.filter.existingteam', 'filter_existingteam', '');
-// 		$this->setState('filter.existingteam', $existingteam);
-		
 		// List state information.
 		parent::populateState($ordering, $direction);
 	}
@@ -106,7 +99,6 @@ class CampaignsModel extends ListModel
 	{
 		// Compile the store id.
 		$id .= ':' . $this->getState('filter.search');
-// 		$id .= ':' . $this->getState('filter.programid');
 		$id .= ':' . $this->getState('filter.sponsorid');
 		$id .= ':' . $this->getState('filter.positionid');
 		$id .= ':' . $this->getState('filter.published');
@@ -128,7 +120,6 @@ class CampaignsModel extends ListModel
 	    $db    = $this->getDatabase();
 	    $query = $db->getQuery(true);
 	    
-	    // Select the required fields from the table.
 	    $query->select(
 	        $this->getState(
 	            'list.select',

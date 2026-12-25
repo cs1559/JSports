@@ -27,7 +27,6 @@ $wa->useStyle('com_jsports.jsports.style');
 	method="post" name="adminForm" id="game-form" class="form-validate">
 
 	<?php 
-	//echo "DivID=" . $this->state->get('divisionid');
 	
 	echo LayoutHelper::render('joomla.edit.title_alias', $this); ?>
 	<div hidden id="spinner"></div>
@@ -42,8 +41,6 @@ $wa->useStyle('com_jsports.jsports.style');
 					<?php echo $this->form->renderField('programid'); ?>
 					<?php echo $this->form->renderField('divisionid'); ?>
 					<?php echo $this->form->renderField('teamid'); ?>
-						<?php //echo $this->form->renderField('hometeamid'); ?>
-						<?php //echo $this->form->renderField('awayteamid'); ?>
 						<?php echo $this->form->renderField('opponentid'); ?>
 						<?php echo $this->form->renderField('location'); ?>
 						<?php echo $this->form->renderField('gamedate'); ?>

@@ -31,10 +31,8 @@ $app = \Joomla\CMS\Factory::getApplication();
 	<div hidden id="spinner"></div>
 	<div class="row">
 		<div class="col-md-8">
-			<?php //echo $this->form->renderField('title'); ?>
 		</div>
 		<div class="col-md-4">
-			<?php //echo $this->form->renderField('published')?>
 		</div>
 	</div>
 	
@@ -60,7 +58,6 @@ $app = \Joomla\CMS\Factory::getApplication();
 					<div class="card-body">
 						<?php echo $this->form->renderField('id'); ?>
 						<?php echo $this->form->renderField('published')?>			
-						<?php //echo LayoutHelper::render('joomla.edit.global', $this); ?>
 					</div>
 				</div>
 			</div>

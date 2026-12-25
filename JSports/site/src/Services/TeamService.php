@@ -98,17 +98,6 @@ class TeamService
         $db = Factory::getContainer()->get(DatabaseInterface::class);
         $query = $db->getQuery(true);
 
-        // Select the required fields from the table.
-        // $query->select($db->quoteName(array('lastplayed', 'lastprogramid')));
-        // $query->from($db->quoteName('#__jsports_view_lastplayed'));
-        // $query->where($db->quoteName('teamid') . ' = :id' );
-        // $query->bind(':id', $teamid, ParameterType::INTEGER);
-
-        // $query->select($db->quoteName(array('max(programid)')));
-        // $query->from($db->quoteName('#__jsports_map'));
-        // $query->where($db->quoteName('teamid') . ' = :id' );
-        // $query->bind(':id', $teamid, ParameterType::INTEGER);
-
         $sql = "SELECT max(programid) as lastprogramid FROM `#__jsports_map` WHERE teamid = :id";
         $query->setQuery($sql);
         $query->bind(':id', $teamid, ParameterType::INTEGER);
@@ -206,16 +195,6 @@ class TeamService
         $query = $db->getQuery(true);
 
         if (is_null($divisionid)) {
-//             $sql = "SELECT a.id as teamid, a.name as teamname, m.divisionid, d.name as divisionname,
-//                             d.agegroup, a.contactname FROM " . $db->quoteName('#__jsports_teams') . " as a, " . $db->quoteName('#__jsports_map') . " as m, " . $db->quoteName('#__jsports_divisions') . " as d
-//                 where m.teamid = a.id
-//                 and m.divisionid = d.id
-//                 and m.divisionid in (
-//                     select divisionid from " . $db->quoteName('#__jsports_map') . " as m, " . $db->quoteName('#__jsports_divisions') . " as d
-//                     where m.divisionid = d.id
-//                     and m.teamid = " . $db->quote($teamid) . " and m.programid = " . $db->quote($programid) . "
-//                     )
-// 		          order by teamname";
             $sql = "SELECT a.id as teamid, a.name as teamname, m.divisionid, d.name as divisionname,
                         d.agegroup, a.contactname, a.contactphone, a.contactemail, a.city, a.state
                 FROM " . $db->quoteName('#__jsports_teams') . " as a, " . $db->quoteName('#__jsports_map') . " as m, " . $db->quoteName('#__jsports_divisions') . " as d
@@ -264,24 +243,7 @@ class TeamService
     public static function getTeamList2($programid, $divisionid)
     {
         return self::getTeamsByDivision($programid, $divisionid);
-//         $db = Factory::getContainer()->get(DatabaseInterface::class);
-//         $query = $db->getQuery(true);
 
-//         $sql = "SELECT a.id as teamid, a.name as teamname, m.divisionid, d.name as divisionname, 
-//                         d.agegroup, a.contactname FROM " . $db->quoteName('#__jsports_teams') . " as a, " . $db->quoteName('#__jsports_map') . " as m, " . $db->quoteName('#__jsports_divisions') . " as d
-//                 where m.teamid = a.id
-//                 and m.divisionid = d.id
-//                 and m.divisionid in (
-//                     select divisionid from #__jsports_map as m, #__jsports_divisions as d
-//                     where m.divisionid = d.id
-//                     and m.divisionid = " . $divisionid . " and m.programid = " . $programid . "
-//                     )";
-
-//         $query->setQuery($sql);
-//         $db->setQuery($query);
-
-//         // Load the results as a list of stdClass objects (see later for more options on retrieving data).
-//         return $db->loadAssocList();
     }
 
     /**
@@ -456,27 +418,10 @@ select distinct email from (
             ->where('m.published = 1')
             ->where('p.status = "A"')
             ->bind(':teamid', $teamid, ParameterType::INTEGER);
-//             ->bind(':status', "A", ParameterType::STRING);
             
             $db->setQuery($query, 0, 1);
             
             return (bool) $db->loadResult();
-            
-    //         $db = Factory::getContainer()->get(DatabaseInterface::class);
-    //         $query = $db->getQuery(true);
-            
-    //         $sql = "
-    //             SELECT * FROM `#__jsports_teams` 
-    //             WHERE id in (
-    //                 select teamid from #__jsports_map m, #__jsports_programs p 
-    //                 where m.programid = p.id and teamid = " . $teamid . " and p.status = 'A' 
-    //                     and m.published = 1
-    //         )";
-            
-    //         $query->setQuery($sql);
-    //         $db->setQuery($query);
-    //         $rows = $db->loadObjectList();
-    //         return count($rows);
             
         }
     

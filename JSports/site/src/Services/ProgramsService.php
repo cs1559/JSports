@@ -53,9 +53,6 @@ class ProgramsService
             $db->quoteName('p.registrationonly') . ' = 0',
             $db->quoteName('p.published') . ' in (1) '
         );
-//         if ($activeonly) {
-//             $conditions[] = $db->quoteName('p.status') . ' = "A"';
-//         }
         $query->where($conditions);
         $query->order('id desc');
         $db->setQuery($query);
@@ -171,10 +168,8 @@ class ProgramsService
             $db->quoteName('p.groupcode') . ' = ' . $db->quote($pgm->groupingscode),
         );
         $query->where($conditions);
-        //$query->order('id asc');
         $db->setQuery($query);
         return $db->loadAssocList();
-//        return $db->loadObjectList();
     }
     
     
@@ -268,9 +263,6 @@ class ProgramsService
         $table->store();
 
         
-        //echo "DELETING CURRENT STANDINGS <br/>";
-        //         // DELETE CURRENT STANDINGS
-        //         // INSERT CURRENT STANDINGS INTO PAST STANDINGS (MIGRATE)
         $query = $db->getQuery(true);
         $sql = "delete from #__jsports_standings
                     where programid = " . $db->quote($programid);
@@ -296,10 +288,6 @@ class ProgramsService
     public static function rollbackProgram($programid) {
         
         return false;
-        // Check authorization to close out program.
-        //         if (!SecurityService::isAdmin()) {
-        //             throw new \Exception('Not Authorized');
-        //         }
         
         echo "DELETING STANDINGS FROM PAST STANDINGS TABLE<br/>";
         $db = Factory::getContainer()->get(DatabaseInterface::class);
@@ -358,16 +346,6 @@ class ProgramsService
         
         
         echo "DELETING CURRENT STANDINGS <br/>";
-        //         // DELETE CURRENT STANDINGS
-        //         $query = $db->getQuery(true);
-        //         $conditions = array(
-        //             $db->quoteName('programid') . ' = ' . $db->quoteName($programid),
-        //             $db->quoteName('1'),
-        //         );
-        //         $query->delete($db->quoteName('#__jsports_standings'));
-        //         $query->where($conditions);
-        //         $db->setQuery($query);
-        //         $result = $db->execute();
         
         
     }

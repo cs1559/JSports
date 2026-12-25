@@ -85,20 +85,16 @@ class HtmlView extends BaseHtmlView
      */
     protected function addToolbar()
     {
-        //         $toolbar = Toolbar::getInstance();
         $toolbar = $this->getDocument()->getToolbar();
         
         $canDo = ContentHelper::getActions('com_jsports');       
         
         Factory::getApplication()->input->set('hidemainmenu', false);
         
-//         $isNew      = ($this->item->id == 0);
-        
         ToolbarHelper::title(
             Text::_('COM_JSPORTS_CLOSEPROGRAM_PAGE_TITLE')
             );
         
-//         $canDo = ContentHelper::getActions('com_jsports');
        $toolbar->cancel('Closeprogram.cancel', 'JTOOLBAR_CANCEL');
        $toolbar->preferences('com_jsports');
         

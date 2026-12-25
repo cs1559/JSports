@@ -9,7 +9,6 @@ namespace FP4P\Component\JSports\Site\Reports;
 
 interface Report
 {
-//     public function __construct($context);
     public function getData();
     public function setContext(array $context);
     public function render();

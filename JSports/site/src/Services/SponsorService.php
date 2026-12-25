@@ -233,40 +233,6 @@ class SponsorService
         return $db->loadObjectList();
     }
 
-    // public static function deleteSponsorship(int $id = 0) : bool {
-
-    // if ($id === 0) {
-    // LogService::error('Sponsorship Record ID ' . $id . ' is required - delete attempted');
-    // return false;
-    // }
-
-    // // @TODO - add rule for when a DELETE operation CANNOT be executed.
-    // $app = Application::getInstance();
-
-    // $db = Factory::getContainer()->get(DatabaseInterface::class);
-    // $table = new SponsorshipsTable($db);
-    // if (!$table->load($id)) {
-    // LogService::error("Sponsorship ID {$id} not found - delete attempted");
-    // return false;
-    // }
-
-    // try {
-    // $rc = $table->delete($id);
-
-    // if ($rc) {
-    // LogService::info("Sponsorship " . $id . " - sponsorship [ " . $table->name . "] deleted ");
-    // return true;
-    // } else {
-    // LogService::error("Error deleting sponsorship " . $id . " - sponsorship [ " . $table->name . "] ");
-    // return false;
-    // }
-    // } catch (\Throwable $e) {
-    // LogService::error("Exception deleting sponsorship (" . $id . ") - " . $e->getMessage());
-    // return false;
-    // }
-    // // return $rc;
-    // }
-
     /**
      * This function will update the Sponsor's filename.
      *
@@ -302,7 +268,6 @@ class SponsorService
             LogService::error($e->getMessage());
             return false;
         }
-        // return true;
     }
 
     /**
@@ -430,14 +395,11 @@ class SponsorService
     {
         $db = Factory::getContainer()->get(DatabaseInterface::class);
         $query = $db->getQuery(true);
-        // $query = $db->getQuery(true)
-        // ->select('COUNT(*)')
 
         $query->select('count(*)');
         $query->from($db->quoteName('#__jsports_sponsorships') . ' AS a,' . $db->quoteName('#__jsports_sponsorship_plans') . ' AS sp ')
             ->where($db->quoteName('a.plancode') . ' = ' . $db->quoteName('sp.plancode'))
             ->where($db->quoteName('sponsorid') . ' = :sponsorid')
-//             ->where($db->quoteName('programid') . ' = :seasonid')
             ->where('CURDATE() BETWEEN ' . $db->quoteName('a.startdate') . ' AND ' . $db->quoteName('a.enddate'))
             ->where($db->quoteName('a.published') . ' = 1')
             -> // <- adjust field
@@ -445,8 +407,6 @@ class SponsorService
 
         $query->bind(':sponsorid', $sponsorid, ParameterType::INTEGER);
         
-
-//         $query->bind(':seasonid', $programid, ParameterType::INTEGER);
 
         $db->setQuery($query);
 
@@ -463,20 +423,16 @@ class SponsorService
     {
         $db = Factory::getContainer()->get(DatabaseInterface::class);
         $query = $db->getQuery(true);
-        // $query = $db->getQuery(true)
-        // ->select('COUNT(*)')
         
         $query->select('a.*,sp.entitlements');
         $query->from($db->quoteName('#__jsports_sponsorships') . ' AS a,' . $db->quoteName('#__jsports_sponsorship_plans') . ' AS sp ')
         ->where($db->quoteName('a.plancode') . ' = ' . $db->quoteName('sp.plancode'))
         ->where($db->quoteName('sponsorid') . ' = :sponsorid')
-//         ->where($db->quoteName('programid') . ' = :seasonid')
         ->where($db->quoteName('a.published') . ' = 1')
         ->where('CURDATE() BETWEEN ' . $db->quoteName('a.startdate') . ' AND ' . $db->quoteName('a.enddate'))
             ;        
         
         $query->bind(':sponsorid', $sponsorid, ParameterType::INTEGER);
-//         $query->bind(':seasonid', $programid, ParameterType::INTEGER);
         
         if ($debug) {
             echo (string) $query;

@@ -26,23 +26,17 @@ class HtmlView extends BaseHtmlView
     public function display($tpl = null)
     {
         $model = $this->getModel();
-//         $this->items         = $model->getItems();
-//         $this->pagination    = $model->getPagination();
         $this->state         = $model->getState();
-//         $this->filterForm    = $model->getFilterForm();
-//         $this->activeFilters = $model->getActiveFilters();
         
         if (count($errors = $model->getErrors()))
         {
             throw new GenericDataException(implode("\n", $errors), 500);
         }
-//         $this->programs         = ProgramsService::getNonCompletedPrograms();
 //@TODO  This call to ProgramsService should be placed within the model.
         $this->programs         = ProgramsService::getPrograms();
 
         $this->addToolbar();
         
-//         $document = Factory::getApplication()->getDocument();
         $wa = $this->getDocument()->getWebAssetManager();
         $wa->getRegistry()->addExtensionRegistryFile('com_jsports');
         $wa->useStyle('com_jsports.reports.style');
@@ -53,7 +47,6 @@ class HtmlView extends BaseHtmlView
     protected function addToolbar()
     {
         
-        //         $toolbar = Toolbar::getInstance();
         $toolbar = $this->getDocument()->getToolbar();
         
         ToolbarHelper::title(Text::_('Sports Managment - Reports'));

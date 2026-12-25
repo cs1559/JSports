@@ -110,40 +110,6 @@ class CampaignService
         return $db->loadObjectList();
     }
 
-//     public static function getEligibleCampaigns($position, $filter = null) {
-
-//         $db = Factory::getContainer()->get(DatabaseInterface::class);
-//         $query = $db->getQuery(true);
-
-//         /*
-//          *         $query->from($db->quoteName('#__jsports_sponsors') . ' AS a,' .
-//             $db->quoteName('#__jsports_sponsor_assets') . ' AS sa '
-//             );
-//          */
-//         $query->select('c.*,s.name as sponsorname, s.logo as sponsorlogo, s.website as sponsorurl');
-//         $query->from($db->quoteName('#__jsports_campaigns') . ' AS c, ' .
-//             $db->quoteName('#__jsports_sponsors') . 'AS s');
-//         $conditions = array(
-//             $db->quoteName('c.sponsorid') . ' = ' . $db->quoteName('s.id'),
-//             $db->quoteName('c.positions') . ' like \'%' . $position . '%\'',
-//             $db->quoteName('c.published') . ' in (1) ',
-//             $db->quoteName('c.enddate') . ' >= CURDATE()'
-//         );
-        
-//         if (!is_null($filter)) {
-//             $conditions[] = $db->quoteName('c.sponsorid') . ' = ' . $filter;
-//         }
-// //         if ($activeonly) {
-// //             $conditions[] = $db->quoteName('p.status') . ' = "A"';
-// //         }
-//         $query->where($conditions);
-// //         $query->order('id desc');
-//         $db->setQuery($query);
-//         return $db->loadObjectList();
-        
-//     }
-    
-    
     /**
      * This function will return a single sponsor asset record, joined with its sponsor's name,
      * based on the sponsor ID and asset ID.

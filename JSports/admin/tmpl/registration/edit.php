@@ -33,7 +33,6 @@ $wa->useStyle('com_jsports.jsports.style');
 			<?php echo $this->form->renderField('teamname'); ?>
 		</div>
 		<div class="col-md-3">
-			<?php //echo $this->form->renderField('published')?>
 		</div>
 	</div>
 	
@@ -46,7 +45,6 @@ $wa->useStyle('com_jsports.jsports.style');
 				<div class="row">
 					<div class="col-md-8">
 						<?php echo $this->form->renderField('programid'); ?>
-						<?php //echo $this->form->renderField('teamname'); ?>
 						<?php echo $this->form->renderField('name'); ?>
 						<?php echo $this->form->renderField('address'); ?>
 						<?php echo $this->form->renderField('city'); ?>
@@ -66,7 +64,6 @@ $wa->useStyle('com_jsports.jsports.style');
 						<?php echo $this->form->renderField('skilllevel'); ?>
 						<?php echo $this->form->renderField('playoffs'); ?>						
 						<?php echo $this->form->renderField('published')?>
-						<?php //echo LayoutHelper::render('joomla.edit.global', $this); ?>
 					</div>
 				</div>
 			</div>

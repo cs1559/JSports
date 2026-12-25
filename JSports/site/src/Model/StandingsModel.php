@@ -34,7 +34,6 @@ class StandingsModel extends BaseModel
         parent::populateState($ordering, $direction);
         
         $app = Factory::getApplication();
-//         $input = $app->input;
         $input = $app->getInput();
         
         $this->setState('standings.programid', $input->getInt('programid'));
@@ -48,9 +47,6 @@ class StandingsModel extends BaseModel
     public function getProgramStandings(){
   
         $programid ??= (int) $this->getState('standings.programid', 0);
-        
-//         $input = Factory::getApplication()->input;
-//         $programid = (int) $input->get('programid');
         
         if ($programid < 1) {
             $program = ProgramsService::getDefaultProgram();

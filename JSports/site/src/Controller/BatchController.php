@@ -80,7 +80,6 @@ class BatchController extends BaseController
             // 2024-03-11 Made changes to support issue#8 - remove hardcoded value.
             // Retrieve the non completed programs.  'true' will filter only ACTIVE programs.
             $programs = ProgramsService::getNonCompletedPrograms($activeonly);
-//             $programs = ProgramsService::getNonCompletedPrograms();
             foreach ($programs as $program) {
                 print "- Processing Program " . $program->id . "\n";
                 $engine->generateStandings($program->id);

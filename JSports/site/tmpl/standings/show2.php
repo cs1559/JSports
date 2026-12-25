@@ -24,7 +24,7 @@ $wa->useStyle('com_jsports.standings.style');
 
 		<h1><span id="standings-league-description">League Standings - <?php echo $this->program->name; ?></span></h1>
 		<br/>
-		<span class="system_message"><?php // echo $season_note; ?></span>
+		<span class="system_message"></span>
 
 		<?php
 			$x		= 0;
@@ -42,7 +42,6 @@ $wa->useStyle('com_jsports.standings.style');
 				    
 				    
 				    
-					//$divobj = $divdao->findById($obj->getDivisionId());
 					if ($first) {
 					    echo "<h3>" . $item['divisionname'] . "</h3>"; 
 						?>
@@ -53,9 +52,7 @@ $wa->useStyle('com_jsports.standings.style');
 					<tr class="standings-table-division-header-row"><td class="standings-table-division-header" colspan="99"><a name="divid-<?php echo $item['divisionid'];?>"><?php echo $item['divisionname']; ?></a></td></tr>
 					
 					<tr class="standings-table-division-subheader-row">
-						<?php // if ($_config->getProperty('show_position_in_standings')) { ?>
 						<td class="standings-table-stats-cell-header"><?php echo Text::_('COM_JSPORTS_POSITION'); ?></td>
-						<?php // } ?>
 						<td class="standings-table-stats-cell-header"><?php echo Text::_('COM_JSPORTS_TEAMNAME'); ?></td>
 						<td class="standings-table-stats-cell-header"><?php echo Text::_('COM_JSPORTS_WINS'); ?></td>
 						<td class="standings-table-stats-cell-header"><?php echo Text::_('COM_JSPORTS_LOSSES'); ?></td>
@@ -73,18 +70,13 @@ $wa->useStyle('com_jsports.standings.style');
 	?>
 				<tr class="<?php echo $rowclass; ?>">
 					<?php 
-					//if ($_config->getProperty('show_position_in_standings')) {
 					?>
 				
 					<td class="standings-table-stats-cell">
 						<?php echo $item['position']; ?>
 					</td>	
-					<?php // } ?>									
 					<td>
 						<?php 
-//							//$link		= JRoute::_( 'index.php?option=com_jleague&controller=teams&task=viewTeamProfile&teamid=' .$obj->getTeamId() );						
-							//$link		= JRoute::_( 'index.php?option=com_jleague&controller=teams&task=viewTeamProfile&teamid=' .$obj->getSlug() . "&Itemid=9999999" );
-							//echo JHTML::_('link', $link , $obj->getTeamName(), array('id' => "team".$obj->getTeamId() ));
 							echo $item['teamname']; 
 						
 						?>
@@ -113,11 +105,9 @@ $wa->useStyle('com_jsports.standings.style');
 					</td>
 					<td class="standings-table-stats-cell">
 						<?php echo $item['runsscored'] - $item['runsallowed'];?>
-						<?php // echo $obj->getRunsScored() - $obj->getRunsAllowed();?>
 					</td>					
 					<td class="standings-table-stats-cell">
 						<?php
-							//echo number_format($obj->getWinningPercentage(),4);
 						   echo $item['winpct'];
 						   ?>
 						

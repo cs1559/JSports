@@ -50,13 +50,11 @@ class RegisterController extends BaseController
         $this->checkToken();
         
         // Flush the data from the session.
-//         $this->app->setUserState('com_jsports.edit.registrations', null);
         $this->app->setUserState('com_jsports.registration.data', null);
         RegistrationService::setVerifiedTeam(0);
         
         // Redirect to register view.
         $this->setMessage(Text::_('COM_JSPORTS_OPERATION_CANCELLED'),'success');
-//         $this->setRedirect(Route::_('index.php?option=com_jsports&view=register', false));
         $this->setRedirect('index.php');
     }
     

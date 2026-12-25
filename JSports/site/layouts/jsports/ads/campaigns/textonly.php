@@ -13,7 +13,6 @@ extract($displayData);
 ?>
 
 <style>
-<?php //echo $customcss; ?>
 </style>
 <div class='jsports-campaign-container jsports-campaign-<?php echo htmlspecialchars($displayData['position'], ENT_QUOTES, 'UTF-8'); ?>-container'>
 <div class='jsports-text-campaign-container' style='width:100%; '>

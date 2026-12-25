@@ -13,12 +13,7 @@ use Joomla\Database\ParameterType;
 
 class Duplicateplayers extends AbstractReport
 {
-//     private $name       = "Possible Duplicate Players";
-//     private $layout     = "reports.duplicateplayers"; 
-//     private $data;
     private $programid;
-//     private $format;
-//     private $filters;
 
     public function __construct() {
         $this->setName("Possible Duplicate Players");
@@ -28,41 +23,10 @@ class Duplicateplayers extends AbstractReport
     
     public function getData() : array {
         
-        /*
-         * 
-         * select d.name, d.agegroup, t.name, lastname, firstname,  soundex(concat(lastname,firstname)) as soundex 
-from jos2823_jsports_rosters r, jos2823_jsports_teams t, jos2823_jsports_map m, jos2823_jsports_divisions d
-where m.programid = 35
-and r.programid = m.programid
-and r.teamid = t.id
-and t.id = m.teamid
-and m.divisionid = d.id
-order by soundex, lastname, firstname;
-
-         */        
         $db = Factory::getContainer()->get(DatabaseInterface::class);
         
         $query = $db->getQuery(true);
 
-/*
-SELECT 
-    d.name AS divisionname,
-    d.agegroup,
-    t.name AS teamname,
-    r.lastname,
-    r.firstname,
-    SOUNDEX(CONCAT(r.lastname, r.firstname)) AS soundex
-FROM xkrji_jsports_rosters r
-INNER JOIN xkrji_jsports_teams t 
-    ON r.teamid = t.id
-INNER JOIN xkrji_jsports_map m 
-    ON r.teamid = m.teamid 
-    AND r.programid = m.programid
-INNER JOIN xkrji_jsports_divisions d 
-    ON m.divisionid = d.id
-WHERE m.programid = 35
-ORDER BY soundex, r.lastname, r.firstname;
-*/
 // Only include players (classification 'P') in this report
 $classification = 'P';
 

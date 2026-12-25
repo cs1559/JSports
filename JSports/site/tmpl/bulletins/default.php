@@ -25,7 +25,6 @@ $user = UserService::getUser();
 
 
 // Set Page Title and load specific stylesheet
-// $document = Factory::getDocument();
 $document = Factory::getApplication()->getDocument();
 
 // Load Web Asset Manager
@@ -108,7 +107,6 @@ $token = Session::getFormToken();
 						<th scope="row" class="has-context">
 
 					<?php 
-// 				       echo $item->updatedate;
 				       $bdate = (new DateTime($item->updatedate))->format('Y-m-d');
 				       echo $bdate;
 					?>
@@ -126,7 +124,6 @@ $token = Session::getFormToken();
 					<td class="">
 						<?php 
 						if (!empty($item->attachment)) {
-						 //   echo substr($item->attachment,0,10) . "...";
 						    echo "<a href='" . JSHelper::getBulletinAttachmentURL($item->id, $item->attachment)
 						          . "'  target='_blank'>Click Here </a>";
 						}?>

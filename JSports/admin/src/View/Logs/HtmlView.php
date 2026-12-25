@@ -84,7 +84,6 @@ class HtmlView extends BaseHtmlView
     protected function addToolBar()
     {
         
-        //         $toolbar = Toolbar::getInstance();
         $toolbar = $this->getDocument()->getToolbar();
 
         ToolbarHelper::title(Text::_('Sports Managment - View System/User Logs'));

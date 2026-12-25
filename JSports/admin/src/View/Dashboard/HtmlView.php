@@ -36,7 +36,6 @@ class HtmlView extends BaseHtmlView
     protected function addToolBar() {
         
     
-//         $toolbar = Toolbar::getInstance();
         $toolbar = $this->getDocument()->getToolbar();
         $toolbar->preferences('com_jsports');
         

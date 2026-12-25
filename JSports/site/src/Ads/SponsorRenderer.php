@@ -24,7 +24,6 @@ class SponsorRenderer implements RendererInterface
         // set local variables
         $logo = SponsorHelper::getLogoURL($sponsor->id, $sponsor->logo);
         $website = $sponsor->website;
-        //$sponsorship = Sponsorservice::getActiveSponsorship($sponsor->id);
         $sponsorshipid = $sponsor->sponsorshipid;
     
         

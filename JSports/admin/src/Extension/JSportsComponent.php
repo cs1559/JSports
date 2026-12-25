@@ -24,7 +24,6 @@ use Psr\Container\ContainerInterface;
 class JSportsComponent extends MVCComponent implements
 BootableExtensionInterface, RouterServiceInterface
 {
-    //use RouterServiceTrait;
     use HTMLRegistryAwareTrait;
     use RouterServiceTrait;
     
@@ -43,6 +42,5 @@ BootableExtensionInterface, RouterServiceInterface
      */
     public function boot(ContainerInterface $container)
     {
-        //$this->getRegistry()->register('jsportsadministrator', new AdministratorService);
     }
 }

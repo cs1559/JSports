@@ -33,8 +33,6 @@ class HtmlView extends BaseHtmlView
     protected $canEdit = false;    
     protected $state;
     
-//     protected $program;
-    
     /** @var int $teamid  Maps to team id */
     protected $teamid;
     
@@ -55,7 +53,6 @@ class HtmlView extends BaseHtmlView
         $this->form->bind($this->item);
               
         $this->team             = $model->team;
-//         $this->program          = $model->program;
         $this->teamid           = $model->teamid;
         $this->programid        = $model->programid;
         $this->contextid        = $model->contextid;

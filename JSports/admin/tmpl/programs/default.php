@@ -28,8 +28,6 @@ $editIcon = '<span class="fa fa-pen-square me-2" aria-hidden="true"></span>';
 
 $clientId  = (int) $this->state->get('client_id', 0);
 $user = UserService::getUser();
-// $canCheckin = $user->authorise('core.manage', 'com_checkin') || $item->checked_out == $user->get('id') || is_null($item->checked_out);
-//$canChange  = $user->authorise('core.edit.state', 'com_modules.module.' . $item->id) && $canCheckin;
 
 
 
@@ -87,12 +85,10 @@ $user = UserService::getUser();
 					</td>
 
 <?php 
-//     $canChange  = $user->authorise('core.edit.state', 'com_modules.module.' . $item->id) && $canCheckin; 
     $canChange  = $user->authorise('core.edit.state', 'com_jsports.programs.' . $item->id);
 
 ?>
                  <td class="text-center">   
-                        <?php //echo HTMLHelper::_('jgrid.published', $item->published, $i, 'modules.', $canChange, 'cb', $item->publish_up, $item->publish_down); ?>
                         <?php echo HTMLHelper::_('jgrid.published', $item->published, $i,'programs.', true);  ?>
                  
                 </td>

@@ -107,7 +107,6 @@ class PostingsModel extends ListModel
 	    $db    = $this->getDatabase();
 	    $query = $db->getQuery(true);
 	    
-	    // Select the required fields from the table.
 	    $query->select(
 	        $this->getState(
 	            'list.select',
@@ -135,11 +134,6 @@ class PostingsModel extends ListModel
 	           ->bind(':search', $search, ParameterType::STRING);
 	    }
 	        
-// 	    // Add the list ordering clause.
-// 	    $orderCol  = $this->state->get('list.ordering', 'a.name');
-// 	    $orderDirn = $this->state->get('list.direction', 'asc');
-	    
-// 	    $query->order('a.createdate desc');
 	    $query->order('a.updatedate desc');
 
 	    return $query;

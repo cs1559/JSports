@@ -47,20 +47,6 @@ class Campaign extends Ad
         $this->type="Campaign";
     }
     
-//     public function getClickUrl() {
-        
-//         $params = ComponentHelper::getParams('com_jsports');
-//         $secret = $params->get('secretkey', "jsports");
-               
-//         $id = $this->id;
-//         $ts = time();
-        
-//         $token = hash_hmac('sha256', $id . '|' . $ts, $secret);
-//         $urlstring = "index.php?option=com_jsports&task=campaign.click&id={$this->id}&ts={$ts}&sig={$token}";
-//         $clickurl = Route::_($urlstring);   
-//         return $clickurl;
-//     }
-    
     /**
      * @return string
      */
@@ -181,13 +167,6 @@ class Campaign extends Ad
      * @see \FP4P\Component\JSports\Site\Ads\Ad::getLayout()
      */
     public function getLayout() {
-//         static $map = [
-//             'T1' => 'textonly',
-//             'T2' => 'textwithlink',
-//             'I1' => 'imageonly',
-//             'I2' => 'imagewithtext',
-//             'P' => 'promobanner',
-//         ];
         
         return $this->layout;
         

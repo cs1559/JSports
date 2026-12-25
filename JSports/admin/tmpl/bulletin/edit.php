@@ -33,7 +33,6 @@ $wa->useStyle('com_jsports.jsports.style');
 			<?php echo $this->form->renderField('title'); ?>
 		</div>
 		<div class="col-md-4">
-			<?php //echo $this->form->renderField('published')?>
 		</div>
 	</div>
 	
@@ -48,8 +47,6 @@ $wa->useStyle('com_jsports.jsports.style');
 						<?php echo $this->form->renderField('category'); ?>
 						<?php echo $this->form->renderField('content'); ?>
 						<?php echo $this->form->renderField('location'); ?>
-						<?php //echo $this->form->renderField('startdate'); ?>
-						<?php //echo $this->form->renderField('enddate'); ?>
 						<?php echo $this->form->renderField('externalurl'); ?>
 
 					</div>
@@ -62,7 +59,6 @@ $wa->useStyle('com_jsports.jsports.style');
 						<?php echo $this->form->renderField('published')?>
 						<?php echo $this->form->renderField('approved')?>
 						<?php echo $this->form->renderField('teamid'); ?>				
-						<?php //echo LayoutHelper::render('joomla.edit.global', $this); ?>
 					</div>
 				</div>
 			</div>
@@ -75,8 +71,6 @@ $wa->useStyle('com_jsports.jsports.style');
 				<div class="row">
 					<div class="col-md-8">
 						<?php echo $this->form->renderField('ownerid'); ?>
-						<?php //echo $this->form->renderField('createdate'); ?>
-						<?php //echo $this->form->renderField('updatedate'); ?>
 						<?php echo $this->form->renderField('updatedby'); ?>
 					</div>
 				</div>

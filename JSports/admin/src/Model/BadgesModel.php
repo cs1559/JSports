@@ -113,7 +113,6 @@ class BadgesModel extends ListModel
 	    $db    = $this->getDatabase();
 	    $query = $db->getQuery(true);
 	    
-	    // Select the required fields from the table.
 	    $query->select(
 	        $this->getState(
 	            'list.select',
@@ -121,20 +120,12 @@ class BadgesModel extends ListModel
 	            )
 	        );
 
-// 	    $query->from($db->quoteName('#__jsports_teams') . ' AS a, ' .
-// 	        $db->quoteName('#__jsports_map') . ' AS b ');
-// 	    $query->where($db->quoteName('a.id') . ' = ' . $db->quoteName('b.teamid'));
-// 	    $query->where ($db->quoteName('a.id') . ' in (select teamid from ' . $db->quotename('#__jsports_map')
-// 	        . ' where programid = :programid )' );
 	    $query->from($db->quoteName('#__jsports_team_badges') . ' AS a,' .
 	        $db->quoteName('#__jsports_programs') . ' AS p,' .
 	        $db->quoteName('#__jsports_teams') . ' AS t');
 	    $query->where($db->quoteName('a.programid') . ' = ' . $db->quoteName('p.id'));
 	    $query->where($db->quoteName('a.teamid') . ' = ' . $db->quoteName('t.id'));
 
-// 	    echo $query;
-// 	    exit;
-	    
 	    // Filter by published state
 	    $published = (string) $this->getState('filter.published');
 	    

@@ -139,8 +139,6 @@ class GamesModel extends ListModel
 	        $limit = 300;
 	    }
 
-// 	    die('view type=' . $viewtype);
-// 	    $limit = 100;
 	    if ($viewtype === "U") {
 	       return GameService::getUpcomingGamesByDivision($programid, $divisionid, $limit, $teamid);
 	    } 

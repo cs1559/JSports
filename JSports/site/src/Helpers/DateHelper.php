@@ -36,7 +36,6 @@ final class DateHelper
         
         return (new \DateTimeImmutable('now', $tz))->format($format);
         
-//         return Factory::getDate()->format($format, true);
     }
     
     /**

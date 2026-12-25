@@ -46,9 +46,7 @@ class BulletinModel extends FormModel
         $bulletin = $bsvc->getBulletinsTable();
         
         $app   = Factory::getApplication();
-//         $input = $app->input;
         $input = $app->getInput();
-//         $user   = $app->getIdentity();
         $user = UserService::getUser();
         
         // Posted form data
@@ -77,8 +75,6 @@ class BulletinModel extends FormModel
         $bulletin->bind($data);
         $bulletin->check();
                 
-//         $bulletin->updatedby = $user->username;
-        
         $result = $bulletin->save($data);
         if (!$result) {
             $this->setError($bulletin->getError());
@@ -200,7 +196,6 @@ class BulletinModel extends FormModel
      */
     protected function canDelete($record)
     {
-//         $user = Factory::getApplication()->getIdentity();
         $user = UserService::getUser();
         
         if (empty($record->id) || (int) $record->published !== -2) {
@@ -237,7 +232,6 @@ class BulletinModel extends FormModel
             throw new \Exception(implode("\n", $errors), 500);
         }
         $game = $this->getItem($this->getState('bulletin.id'));
-        //         $game = $this->getItem();
         return $form;
     }
     

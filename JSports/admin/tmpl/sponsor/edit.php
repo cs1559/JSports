@@ -102,7 +102,6 @@ $return = base64_encode('index.php?option=com_jsports&view=sponsor&layout=edit&i
 			<div class="col-md-12"> 
 				<div class="row">  <!-- GOOD -->
 				
-						<?php //echo LayoutHelper::render('joomla.edit.global', $this); ?>
 						<h3>Sponsorship(s)</h3>
 <?php if (empty($sponsorships)) : ?>
                     	<div class="alert alert-info">   <!-- GOOD -->

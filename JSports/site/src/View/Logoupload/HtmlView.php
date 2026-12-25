@@ -49,8 +49,6 @@ class HtmlView extends BaseHtmlView
         $this->teamname = $this->item->name;
         $this->teamid = $this->item->id;
         
-//         $this->form->bind($this->item);        
-        
         // Check for errors.
         $errors = $model->getErrors();
         if (!empty($errors))

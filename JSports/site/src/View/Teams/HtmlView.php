@@ -78,9 +78,6 @@ class HtmlView extends BaseHtmlView
         $this->isProgramPending = false;
         $this->showdivision = true;
         
-        /* removed 12/6/2024 - this caused pagination issues */
-        //$this->pagination->limit = 30;
-        
         $programid = (int) ($this->state->get('filter.programid') ?? 0);
         $this->program = ProgramsService::getItem($programid);
         

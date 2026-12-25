@@ -23,7 +23,6 @@ class MailService
     public function __construct(MailerInterface $mailer = null) {
         
         if (is_null($mailer)) {
-//             $this->mailer = Factory::getMailer();
             $this->mailer = Factory::getContainer()
                 ->get(MailerFactoryInterface::class)
                 ->createMailer();
@@ -131,7 +130,6 @@ class MailService
                 }
             }
             
-//             $this->mailer->addCC($cc);
             try {
                 $send = $this->mailer->Send();
                 if ( $send !== true ) {

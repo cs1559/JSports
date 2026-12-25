@@ -11,8 +11,6 @@ defined('_JEXEC') or die;
 
 use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\Router\Route;
-// use Joomla\CMS\Component\ComponentHelper;
-// use Joomla\CMS\Uri\Uri;
 use FP4P\Component\JSports\Site\Services\ProgramsService;
 use FP4P\Component\JSports\Site\Services\RegistrationService;
 use FP4P\Component\JSports\Site\Services\SecurityService;
@@ -49,13 +47,7 @@ class DisplayController extends BaseController
     {
         
         $app = Factory::getApplication();
-        //$user = $app->getIdentity();
         
-//         $uri = Uri::getInstance();
-//         $params = ComponentHelper::getParams('com_jsports');
-//         $itemid = $params->get('itemid');
-//         $uri->setVar('Itemid', $itemid);
-
         // What view is being requested?
         $view = $app->input->getCmd('view', $this->default_view);
 

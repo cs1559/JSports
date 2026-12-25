@@ -18,7 +18,6 @@ use FP4P\Component\JSports\Administrator\Helpers\Html;
 HTMLHelper::_('behavior.formvalidator');
 HTMLHelper::_('behavior.keepalive');
 // Set Page Title and load specific stylesheet
-// $document = Factory::getDocument();
 $document = Factory::getApplication()->getDocument();
 $document->setTitle(Text::_('COM_JSPORTS_POSTSCORE_PAGE_TITLE'));
 ?>
@@ -27,9 +26,6 @@ $document->setTitle(Text::_('COM_JSPORTS_POSTSCORE_PAGE_TITLE'));
 <form action="<?php echo Route::_('index.php'); ?>"
 	method="post" name="postscoreForm" id="postscore-form" class="form-validate">
 
-	<?php // echo "Home: " . Html::getHomeTeamlist($this->teamid, $this->programid); ?>
-	<?php // echo "Away: " . Html::getAwatTeamlist($this->teamid, $this->programid); ?>
-	
 	<?php echo $this->form->renderField('name'); ?>
 	<?php echo $this->form->renderField('hometeamid'); ?>
 	<?php echo $this->form->renderField('hometeamname'); ?>

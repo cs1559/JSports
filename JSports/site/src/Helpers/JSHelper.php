@@ -196,7 +196,6 @@ final class JSHelper
             return true;
         }
         
-//         $bots = ['bot','crawl','spider','slurp','mediapartners'];
         $bots = [
             // Generic patterns (catch most well-behaved crawlers)
             'bot', 'crawl', 'spider', 'slurp', 'mediapartners',

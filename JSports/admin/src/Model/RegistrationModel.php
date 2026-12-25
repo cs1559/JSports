@@ -16,7 +16,6 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Model\AdminModel;
 use Joomla\CMS\Table\Table;
 use Joomla\CMS\MVC\Model\ListModel;
-//use FP4P\Component\JSports\Administrator\Services\RegistrationService;
 use FP4P\Component\JSports\Site\Services\RegistrationService;
 use Joomla\CMS\Filter\OutputFilter;
 use FP4P\Component\JSports\Site\Services\TeamService;
@@ -36,45 +35,10 @@ class RegistrationModel extends AdminModel
      *
      * @since   1.6
      */
-//     protected function canDelete($record)
-//     {
         
-//            if (empty($record->id) || $record->published != -2) {
-//                 return false;
-//             }
-            
-//             if (!empty($record->id)) {
-//                 return $this->getCurrentUser()->authorise('core.delete', 'com_jsports.registration.' . (int) $record->id);
-//             }
-            
-//             return parent::canDelete($record);
-//     }
-        
-        
-    
-//     /**
-//      * Method to test whether a record can have its state edited.
-//      *
-//      * @param   object  $record  A record object.
-//      *
-//      * @return  boolean  True if allowed to change the state of the record. Defaults to the permission set in the component.
-//      *
-//      * @since   1.6
-//      */
-//     protected function canEditState($record)
-//     {
-
 //         // You cannot "unpublish" a registration record once it's been published.  This is because of all the actions that take place to setup
 //         // the team, etc. in the database.
         
-//         if ($record->published > 0) {
-//             return false;
-//         }
-        
-//         // Default to component settings if neither article nor category known.
-//         return parent::canEditState($record);
-//     }
-    
     /**
      * Method to get a table object, load it if necessary.
      *
@@ -219,18 +183,6 @@ class RegistrationModel extends AdminModel
                 $createteam = true;
             }
             
-//             if ($item->teamid) {
-//                 $team = TeamService::getitem($item->teamid);
-// //                 if (is_null($item)) {
-//                 if (is_null($team)) {
-//                     $createteam = true;
-//                 } else {
-//                     $createteam = false;
-//                 }
-//             } else {
-//                 $createteam = true;
-//             }
-            
             // begin transactio
             $db->transactionStart();
             
@@ -279,7 +231,6 @@ class RegistrationModel extends AdminModel
                 $logger->info('Team Profile ' . $item->teamname . ' was published/created - ID: ' . $new_row_id);
                 
             } else {
-//                 $new_row_id = $item->teamid;
                 // =========================================================================================
                 // Update existing Team record with data from the registration
                 // =========================================================================================
@@ -413,13 +364,9 @@ Email: info@swibl.org<br/>
         
         $adminrecipients = array();
         if ($ccadmin) {
-            //             echo "email the admins";
-            //             echo $adminemails;
             if ($multiadmins) {
-                //                 echo "there are multiple";
                 $adminrecipients = explode(',', $adminemails);
             } else {
-                //                 echo $adminemails;
                 $adminrecipients = $adminemails;
             }
         }

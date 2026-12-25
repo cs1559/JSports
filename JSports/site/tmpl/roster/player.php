@@ -21,33 +21,19 @@ $wa = $this->document->getWebAssetManager();
 $wa->getRegistry()->addExtensionRegistryFile('com_jsports');
 $wa->useScript('com_jsports.roster.script');
 
-/*
- * Removed as part of rule changes to SWIBL for 2025
-if ($this->item->classification == "S") {
-    ?><script>showStaffElements(); </script><?php 
-} else {
-    ?><script>hideStaffElements(); </script><?php
-}
-*/
-
 ?>
 
-<h1><?php //echo $this->team->name; ?> Add/Edit Player</h1>
+<h1> Add/Edit Player</h1>
 <form action="<?php echo Route::_('index.php?option=com_jsports&view=roster&layout=player&id=' . (int) $this->item->id); ?>"
 	method="post" name="teamForm" id="team-form" class="form-validate">
 	
 		<?php echo $this->form->renderField('id'); ?>
 		<?php echo $this->form->renderField('teamid'); ?>
 		<?php echo $this->form->renderField('programid'); ?>
-		<?php //echo $this->form->renderField('classification'); ?>				
 		<?php echo $this->form->renderField('firstname'); ?>
 		<?php echo $this->form->renderField('lastname'); ?>
 		<?php echo $this->form->renderField('playernumber'); ?>
 		<?php echo $this->form->renderField('substitute'); ?>
-		<?php //echo $this->form->renderField('role'); ?>
-		<?php //echo $this->form->renderField('userid'); ?>
-		<?php //echo $this->form->renderField('staffadmin'); ?>
-		<?php //echo $this->form->renderField('email'); ?>
 
 	<input type="hidden" id="jform_classification" name="jform[classification]" value="P">
 

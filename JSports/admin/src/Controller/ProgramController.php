@@ -50,14 +50,6 @@ class ProgramController extends FormController
         
         $this->checkToken();
         
-//         // Optional but recommended: ACL
-//         if (!$this->app->getIdentity()->authorise('core.edit', 'com_jsports'))
-//         {
-//             throw new \Exception(Text::_('JERROR_ALERTNOAUTHOR'), 403);
-//         }
-        
-//         $programid = $this->input->getInt('id', 0);
-
         $data = $this->input->post->get('jform', [], 'array');
         $programid = (int) ($this->input->getInt('id') ?: ($data['id'] ?? 0));
         

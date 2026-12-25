@@ -25,7 +25,6 @@ HTMLHelper::_('behavior.keepalive');
 
 <strong>Please select the program you are wanting to register for:</strong>
 <br/><br/>
-<?php //echo $this->form->renderField('programid');?>
 
 	<input type="hidden" name="task" value="">
 <?php echo HTMLHelper::_('form.token'); ?>

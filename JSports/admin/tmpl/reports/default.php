@@ -68,7 +68,6 @@ foreach ($db->loadAssocList() as $r) {
             <label class="form-label">Program</label>
             <select id="programid" class="form-select">
                 <?php 
-                    //foreach ($programs as $id => $name) :
                     foreach ($this->programs as $program) :
                     ?>
                     <option value="<?php echo (int) $program->id; ?>">

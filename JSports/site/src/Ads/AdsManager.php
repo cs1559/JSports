@@ -59,7 +59,6 @@ class AdsManager {
       
         return;
         
-        //print_r($sponsor);
         exit;
         
         
@@ -67,9 +66,6 @@ class AdsManager {
         $website = $sponsor->website;
         $sponsorship = Sponsorservice::getActiveSponsorship($sponsor->id);
         $sponsorshipid = $sponsor->sponsorshipid;
-        
-        //         $urlstring = "index.php?option=com_jsports&task=sponsor.click&id={$sponsor->id}";
-        //         $clickurl = Route::_($urlstring);
         
         $clickurl = SponsorHelper::getClickUrl($sponsor->id);
         

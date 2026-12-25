@@ -9,7 +9,6 @@ namespace FP4P\Component\JSports\Administrator\Fields;
 
 defined('_JEXEC') or die;
     
-// use Joomla\CMS\Form\FormFieldList;
 use Joomla\CMS\Form\Field\ListField;
 use Joomla\CMS\HTML\HTMLHelper;
 use FP4P\Component\JSports\Site\Services\ProgramsService;
@@ -25,7 +24,6 @@ class ProgramgroupslistField extends ListField
         
         $form = $this->form;
         $this->programid = (int) $form->getValue('programid');
-        //$country = $app->input->get('country'); //country is the dynamic value which is being used in the view
         return $result;
         
     }

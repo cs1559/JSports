@@ -174,7 +174,6 @@ $topLink  = '<div class="standings-section-footer">'
 
     					<?php
 
-					//echo "start table - " . $item['divisionname'] . '<br/>';
 					$prevdiv = $item['divisionid'];
 				}
                 ?>
@@ -226,7 +225,6 @@ $topLink  = '<div class="standings-section-footer">'
 						<?php echo $item['ties'];?>
 					</td>
 					<td class="standings-table-stats-cell">
-						<?php //echo $item['wins'] + $item['losses'] + $item['ties'];?>
 						<?php echo $item['gamesplayed'];?>
 					</td>
 					<td class="standings-table-stats-cell">
@@ -254,7 +252,6 @@ $topLink  = '<div class="standings-section-footer">'
 					</td>
 					<td class="standings-table-stats-cell">
 						<?php
-							//echo number_format($obj->getWinningPercentage(),4);
 						   echo number_format($item['winpct'],4);
 						   ?>
 

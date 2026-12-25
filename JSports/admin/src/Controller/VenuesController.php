@@ -16,12 +16,6 @@ class VenuesController extends AdminController
 {
     protected $default_view = 'Venues';
     
-//     public function display($cachable = false, $urlparams = array())
-//     {
-        
-//         return parent::display($cachable, $urlparams);
-//     }
-
     public function publish() {
         $model = $this->getModel('Venue');
         

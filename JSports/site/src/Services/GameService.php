@@ -99,7 +99,6 @@ class GameService
             LogService::error("Exception deleting game (" . $id . ") - " . $e->getMessage());
             return false;
         }
-//         return $rc;
     }
 
     
@@ -119,7 +118,6 @@ class GameService
         
         $db = Factory::getContainer()->get(DatabaseInterface::class);
         $table = new GamesTable($db);
-//         $row = $table->load($id);
         if (!$table->load($id)) {
             LogService::error("GameService::reset - Game {$id} not found");
             return false;
@@ -152,7 +150,6 @@ class GameService
 
         $app->triggerEvent('onAfterGameReset', ['data' => $table]);
         
-        //LogService::info("Game " . $id . " [" . $table->name . "] - game reset ");
         return true;
     }
     
@@ -173,7 +170,6 @@ class GameService
         
         $db = Factory::getContainer()->get(DatabaseInterface::class);
         $table = new GamesTable($db);
-//         $row = $table->load($id);
         if (!$table->load($id)) {
             LogService::error("GameService::postScore - Game " . $id . " not found");
             return false;
@@ -217,9 +213,7 @@ class GameService
      */
     public static function getWinLoss($teamid, $item) : string {
         $result = "-";
-//         $_teamid = $teamid;
                 
-//         if ($item->gamestatus == 'C') {
         if ($item->gamestatus === 'C') {
             if ($teamid == $item->hometeamid) {
                 if ($item->hometeamscore > $item->awayteamscore) {

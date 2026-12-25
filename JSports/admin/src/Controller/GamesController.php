@@ -27,18 +27,9 @@ class GamesController extends AdminController
      */
     public function export(): void
     {
-        // CSRF check
-        //         if (!Session::checkToken('request')) {
-        //             throw new \RuntimeException('Invalid token', 403);
-        //         }
         
         $app   = Factory::getApplication();
         $user  = $app->getIdentity();
-        
-        // Optional ACL gate (define 'core.export' in access.xml if you want)
-        // if (!$user->authorise('core.export', 'com_example')) {
-        //     throw new \RuntimeException('Not authorized', 403);
-        // }
         
         // Use the LIST model with current filters/search/sort.
         // NOTE: Use your list model name here (usually 'Items').

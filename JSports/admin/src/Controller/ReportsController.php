@@ -100,11 +100,6 @@ class ReportsController extends BaseController
     public function export() {
         $app = Factory::getApplication();
 
-        // CSRF check (POST)
-        //$this->checkToken('post');
-        
-//         $model = $this->getModel('Reports', 'Administrator', ['ignore_request' => false]);
-        
         $viewmode   = $app->input->getCmd('viewmode', 'summary');
         $programid  = $app->input->getCmd('programid', 0);
         $format     = $app->input->getCmd('rformat', 'html');
@@ -120,7 +115,6 @@ class ReportsController extends BaseController
         
         $report = ReportFactory::create($viewmode);
         $report->setContext($context);
-//         echo $report->render($format);
         
         $outputfn = preg_replace('/\s+/', '', $report->getName());
         $rows = $report->getData(); // or $db->loadObjectList()

@@ -65,7 +65,6 @@ class BulletinController extends BaseController
         
         $app    = $this->app;
         $input = $app->getInput();
-//         $user   = $this->app->getIdentity();
         $user = UserService::getUser();
 
         // Posted form data
@@ -84,12 +83,6 @@ class BulletinController extends BaseController
         $model  = $this->getModel();
         $result = $model->save($requestData);
 
-        // File upload array (jform[afile])
-//         $files = $input->files->get('jform', [], 'array');
-        
-        // Determine if "new" based on incoming id (before save)
-//         $incomingId = (int) ($requestData['id'] ?? $input->getInt('id'));
-        
         if (!$result) {
             $app->enqueueMessage($model->getError(), 'error');
             $msg = "An error occurred saving the bulletin.";
@@ -100,7 +93,6 @@ class BulletinController extends BaseController
             $app->enqueueMessage($msg, "error");
             $app->enqueueMessage($model->getError(), 'error');
             $this->setRedirect(Route::_('index.php?option=com_jsports&view=bulletin&layout=edit&id=' . $bulletinid . '&teamid=' . $teamid, false));
-//             $this->setRedirect(Route::_(self::REDIRECTBULLETINS_URL . $teamid,false));
             return false;
         } else {
             $msg = "Bulletin has been saved.";
@@ -220,7 +212,6 @@ class BulletinController extends BaseController
         $this->checkToken($this->input->getMethod() == 'GET' ? 'get' : 'post');
 
         $app   = $this->app;
-//         $user = $app->getIdentity();
         $user = UserService::getUser();
         
         /* If this funciton is called and the user is a guest, redirect them to the postings view */

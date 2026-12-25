@@ -52,34 +52,11 @@ class HtmlView extends BaseHtmlView
         /** @var \FP4P\Component\JSports\Site\Model\StandingsModel $model */
         $model = $this->getModel();
        
-        //        $input = Factory::getApplication()->input;
-        //         $programid = (int) $input->get('programid');
-        
         $this->standings = $model->getProgramStandings();
         $this->program = $model->getProgram();
         $this->divisions = $model->getDivisions();
  
-//         if (!$this->program->publishstandings) {
-//             //$this->setLayout("nonpublished");
-//         }
-        
         return parent::display($tpl);
-//             $this->program          = $model->getProgram();
             
-//             if (!$this->program) {
-//                 $this->setLayout('unavailable');
-//                 return parent::display($tpl);
-//             }
-            
-//             $this->standings        = $model->getProgramStandings();
-//             $this->divisions        = $model->getDivisions();
-            
-//             if (!$this->program->publishstandings) {
-//                  //$this->setLayout("nonpublished");
-//             }
-            
-//             return parent::display($tpl);
-            
-        
     }
 }

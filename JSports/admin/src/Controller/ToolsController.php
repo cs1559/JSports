@@ -17,7 +17,6 @@ use FP4P\Component\JSports\Site\Services\LogService;
 use FP4P\Component\JSports\Site\Adapters\NSProAdapter;
 use FP4P\Component\JSports\Site\Objects\Standings\StandingsEngine;
 use FP4P\Component\JSports\Site\Services\ProgramsService;
-// /use FP4P\Component\JSports\Site\Services\LogService;
 
 
 class ToolsController extends BaseController
@@ -28,7 +27,6 @@ class ToolsController extends BaseController
     public function display($cachable = false, $urlparams = array())
     {
         
-//         $input = Factory::getApplication()->input;       
         return parent::display($cachable, $urlparams);
          
     }
@@ -44,14 +42,11 @@ class ToolsController extends BaseController
         foreach ($contacts as $contact) {
             
             if (!$adapter->alreadyOnList($contact['email'])) {
-                //echo 'Email: ' . $contact['email'] . ' Found: ' . $adapter->alreadyOnList($contact['email']) . '<br/>';
-                //$adapter->addSubscriber($contact['firstname'] . ' ' . $contact['lastname'],$contact['email']);
                 $adapter->addSubscriber($contact['name'] ,$contact['email']);
                 $ctr = $ctr + 1;
             }
 
         }
-//         exit;
         
         $msg = "Newsletter list updated - " . $ctr . " emails imported";
         $app->enqueueMessage($msg , 'message');
@@ -86,7 +81,6 @@ class ToolsController extends BaseController
         $output->datetime = date('l jS \of F Y h:i:s A');
         $output->content = "";
         
-//         $input = Factory::getApplication()->input;
         $site = 'https://swibl.org';
         $content = '';
         
@@ -107,14 +101,8 @@ class ToolsController extends BaseController
         }
         print "Update Standings:  END <br/>\n";
         $msize = ob_get_length();
-//         header("Content-Length: $msize");
-//         header('Connection: close');
-        //$content = ob_get_contents();
         $content = ob_get_clean();
         
-        //print $content;
-        //$app->close();
-               
         $msg = 'Standings were manually refreshed';
         Factory::getApplication()->enqueueMessage($msg, 'message');
         LogService::info("MANUAL REFRESH STANDINGS: <br/>\n" . $content);

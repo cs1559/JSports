@@ -116,24 +116,6 @@ class RostersModel extends ListModel
 	    $input = Factory::getApplication()->input;
 	    $input = $input->post->get('jform', array(), 'array');
 	    
-// 	    if (array_key_exists('programid', $input)) {
-// 	        $_programid = $input['programid'];
-// 	    } else {
-// 	        $_programid = 0;
-// 	    }
-	    
-// 	    if (array_key_exists('divisionid', $input)) {
-// 	        $_divisionid = $input['divisionid'];
-// 	    } else {
-// 	        $_divisionid = null;
-// 	    }
-	    
-// 	    if (array_key_exists('teamid', $input)) {
-// 	        $_teamid = $input['teamid'];
-// 	    } else {
-// 	        $_teamid = null;
-// 	    }
-	
 	    $_programid = (string) $this->getState('filter.programid');
 	    $_divisionid = (string) $this->getState('filter.divisionid');
 	    $_teamid = (string) $this->getState('filter.teamid');
@@ -142,7 +124,6 @@ class RostersModel extends ListModel
 	    $db    = $this->getDatabase();
 	    $query = $db->getQuery(true);
 	    
-	    // Select the required fields from the table.
 	    $query->select(
 	        $this->getState(
 	            'list.select',
@@ -170,11 +151,8 @@ class RostersModel extends ListModel
 	    }
 	    
 	    $programid = $_programid;
-// 	    if (is_numeric($programid))
-// 	    {
 	        $query->where($db->quoteName('a.programid') . ' = :programid');
 	        $query->bind(':programid', $programid, ParameterType::INTEGER);
-// 	    }
 	    
 	    $teamid = $_teamid;
 	    if (is_numeric($teamid))
@@ -184,15 +162,6 @@ class RostersModel extends ListModel
 	    }
 	    
 	    
-//         // Filter by CLASSIFICATION
-//         $classification = (string) $this->getState('filter.classification');
-//         if (is_numeric($classification))
-//         {
-//             $query->where($db->quoteName('a.classification') . ' = :classification');
-//             $query->bind(':classification', $classification, ParameterType::STRING);
-//         }
-            
-	    
 	    // Add the list ordering clause.
 	    $orderCol  = $this->state->get('list.ordering', 'a.id');
 	    $orderDirn = $this->state->get('list.direction', 'ASC');
@@ -200,9 +169,6 @@ class RostersModel extends ListModel
 	    $ordering = [$db->quoteName('a.lastname') . ' ' . $db->escape($orderDirn), ];
 	    	    
 	    $query->order($ordering);
-	    
-// 	    echo $query->__toString();
-// 	    exit;
 	    
 	    return $query;
 	}

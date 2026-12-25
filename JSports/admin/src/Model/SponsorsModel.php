@@ -14,7 +14,6 @@ defined('_JEXEC') or die;
 use Joomla\CMS\MVC\Model\ListModel;
 use Joomla\Database\ParameterType;
 use Joomla\CMS\Factory;
-//use FP4P\Component\JSports\Administrator\Services\RegistrationService;
 use FP4P\Component\JSports\Site\Services\RegistrationService;
 use Joomla\CMS\Filter\OutputFilter; 
 
@@ -116,7 +115,6 @@ class SponsorsModel extends ListModel
 	    $db    = $this->getDatabase();
 	    $query = $db->getQuery(true);
 	    
-	    // Select the required fields from the table.
 	    $query->select(
 	        $this->getState(
 	            'list.select',
@@ -138,29 +136,10 @@ class SponsorsModel extends ListModel
 	        $query->whereIn($db->quoteName('a.published'), array(0, 1));
 	    }
 	    
-	    // Filter by TYPE.
-// 	    $category = $this->getState('filter.category');
-// 	    if (!empty($category)) {	        
-// 	        $query->where($db->quoteName('a.category') . ' = :category');
-// 	        $query->bind(':category', $category, ParameterType::STRING);
-// 	    }
-	    
-// 	    // Filter by search in TEAMNAME.
-// 	    $search = $this->getState('filter.search');
-	    
-// 	    if (!empty($search))
-// 	    {
-// 	        $search = '%' . trim($search) . '%';
-// 	        $query->where($db->quoteName('a.title') . ' LIKE :search')
-// 	        ->bind(':search', $search, ParameterType::STRING);
-// 	    }
-	    
-	    	    
 	    // Add the list ordering clause.
 	    $orderCol  = $this->state->get('list.ordering', 'a.id');
 	    $orderDirn = $this->state->get('list.direction', 'ASC');
 	    
-// 	    $ordering = [$db->quoteName('a.createdate') . ' ' . $db->escape($orderDirn), ];
 	    $ordering = [$db->quoteName($orderCol) . ' ' . $db->escape($orderDirn), ];
 	    	    
 	    $query->order($ordering);

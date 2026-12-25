@@ -39,7 +39,6 @@ class HtmlView extends BaseHtmlView
         $this->form               = $this->getModel()->getForm($this->data,true);
         
         // Check authorizations
-        //        $this->canDo = ContentHelper::getActions('com_content', 'article', $this->item->id);
         $this->canDo = ContentHelper::getActions('com_jsports','core.register');
         
         if (!$user->authorise('core.register', 'com_jsports')) {
@@ -55,12 +54,6 @@ class HtmlView extends BaseHtmlView
             return false;
         }
         
-        
-        // Check for errors.
-        //         if (count($errors = $this->get('Errors')))
-            //         {
-            //             throw new GenericDataException(implode("\n", $errors), 500);
-            //         }
         
         return parent::display($tpl);
     }

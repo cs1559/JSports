@@ -28,16 +28,10 @@ $wa->getRegistry()->addExtensionRegistryFile('com_jsports');
 $wa->useScript('com_jsports.game.script');
 $wa->useStyle('com_jsports.jsports.style');
 
-// $canCheckin = $user->authorise('core.manage', 'com_checkin') || $item->checked_out == $user->get('id') || is_null($item->checked_out);
-//$canChange  = $user->authorise('core.edit.state', 'com_modules.module.' . $item->id) && $canCheckin;
-
 ?>
 <form action="<?php echo Route::_('index.php?option=com_jsports&view=games'); ?>" method="post" name="adminForm" id="adminForm">
 
 
-	<?php 
-	
-//echo LayoutHelper::render('joomla.searchtools.default', array('view' => $this)); ?>
 	<div hidden id="spinner"></div>
 	<div class="selection-criteria row" style="display: flex; flex-direction: row; ">
 	
@@ -128,7 +122,6 @@ $wa->useStyle('com_jsports.jsports.style');
 					</td>
 
 <?php 
-//     $canChange  = $user->authorise('core.edit.state', 'com_modules.module.' . $item->id) && $canCheckin; 
     $canChange  = $user->authorise('core.edit.state', 'com_jsports.programs.' . $item->id);
 
 ?>

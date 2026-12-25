@@ -85,7 +85,6 @@ class HtmlView extends BaseHtmlView
     protected function addToolBar()
     {
         
-        //         $toolbar = Toolbar::getInstance();
         $toolbar = $this->getDocument()->getToolbar();
 
         ToolbarHelper::title(Text::_('Sports Managment - Badges'));
@@ -111,8 +110,6 @@ class HtmlView extends BaseHtmlView
             $childBar->publish('badges.publish')->listCheck(true);
             
             $childBar->unpublish('badges.unpublish')->listCheck(true);
-            
-//             $childBar->archive('badges.archive')->listCheck(true);
             
             if ($this->state->get('filter.published') != -2)
             {

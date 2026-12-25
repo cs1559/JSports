@@ -25,7 +25,7 @@ $wa->useStyle('com_jsports.standings.style');
 
 		<h1><span id="standings-league-description">League Standings - <?php echo $this->program->name; ?></span></h1>
 		<br/>
-		<span class="system_message"><?php // echo $season_note; ?></span>
+		<span class="system_message"></span>
 
 		<strong>Standings for this program are unavailable.  Please try again later.</strong>
 		

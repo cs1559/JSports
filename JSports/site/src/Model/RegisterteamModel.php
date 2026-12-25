@@ -72,7 +72,6 @@ class RegisterteamModel extends FormModel
             array($this->data)	// prefill data if no data found in session
             );
         
-//         return $data;
     }
     
 }

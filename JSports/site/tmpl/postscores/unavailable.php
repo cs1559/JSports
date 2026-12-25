@@ -30,7 +30,6 @@ use FP4P\Component\JSports\Site\Helpers\JSHelper;
 $clientId  = (int) $this->state->get('client_id', 0);
 
 // Set Page Title and load specific stylesheet
-// $document = Factory::getDocument();
 $document = Factory::getApplication()->getDocument();
 
 // Load Web Asset Manager

@@ -91,7 +91,6 @@ class HtmlView extends BaseHtmlView
                 'teamid' => $_teamid,
                 'gameid' => $_gameid,
         );
-        // $this->form->bind($defaults);  
         
         $this->addToolbar();
         
@@ -103,7 +102,6 @@ class HtmlView extends BaseHtmlView
     protected function addToolBar()
     {
         
-        //         $toolbar = Toolbar::getInstance();
         $toolbar = $this->getDocument()->getToolbar();
 
         ToolbarHelper::title(Text::_('Sports Managment - Games/Schedules'));
@@ -126,16 +124,7 @@ class HtmlView extends BaseHtmlView
             
             $childBar = $dropdown->getChildToolbar();
             
-//             $childBar->publish('games.publish')->listCheck(true);
-            
-//             $childBar->unpublish('games.unpublish')->listCheck(true);
-            
-//             $childBar->archive('games.archive')->listCheck(true);
-            
-//             if ($this->state->get('filter.published') != -2)
-//             {
                 $childBar->trash('games.trash')->listCheck(true);
-//             }
         }
         
         if ($canDo->get('core.delete'))

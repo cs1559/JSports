@@ -39,7 +39,6 @@ class TotalTeams
             $db->quoteName('p.programid') . ' = ' . $db->quote($this->programid)
         );
         $query->where($conditions);
-//         $query->order("id desc");
         $db->setQuery($query);
 
         $rows = $db->loadAssocList();

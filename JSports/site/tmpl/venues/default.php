@@ -33,8 +33,7 @@ $user = UserService::getUser();
 
 
 <h1>League Venues</h1>
-<form action="#<?php //echo Route::_('index.php?option=com_jsports&view=venues'); ?>" method="post" name="adminForm" id="adminForm">
-	<?php // echo LayoutHelper::render('joomla.searchtools.default', array('view' => $this)); ?>
+<form action="#" method="post" name="adminForm" id="adminForm">
 	
 	 	<div class="row">
 			<div class="col-sm-3">

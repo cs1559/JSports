@@ -84,7 +84,6 @@ class HtmlView extends BaseHtmlView
             'divisionid' => $_divisionid,
             'teamid' => $_teamid,
         );
-  //      $this->form->bind($defaults);
                
         $this->addToolbar();
         
@@ -95,7 +94,6 @@ class HtmlView extends BaseHtmlView
     protected function addToolBar()
     {
         
-        //         $toolbar = Toolbar::getInstance();
         $toolbar = $this->getDocument()->getToolbar();
 
         ToolbarHelper::title(Text::_('Sports Managment - Rosters'));

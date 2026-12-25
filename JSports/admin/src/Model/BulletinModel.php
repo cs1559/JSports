@@ -124,22 +124,7 @@ class BulletinModel extends AdminModel
     /**
      * Permissions: only delete if trashed (-2) and user is authorized.
      */
-//     protected function canDelete($record)
-//     {
-//         $user = Factory::getApplication()->getIdentity();
         
-//         if (empty($record->id) || (int) $record->published !== -2) {
-//             return false;
-//         }
-
-//         return $user->authorise(
-//             'core.delete',
-//             'com_jsports.bulletin.' . (int) $record->id
-//         );
-//     }
-
-  
-
     /**
      * Joomla 4/5 namespaced table resolution.
      *
@@ -207,15 +192,6 @@ class BulletinModel extends AdminModel
             ->whereIn($db->quoteName('id'), $pks);
             
             $query->bind(':approved', $approvedValue, ParameterType::INTEGER);
-            
-            // Optional: only set approval metadata when publishing
-//             if ((int) $value === 1) {
-//                 $query->set($db->quoteName('approved_by') . ' = :approvedBy')
-//                 ->set($db->quoteName('approved_date') . ' = :approvedDate');
-                
-//                 $query->bind(':approvedBy', (int) $user->id, ParameterType::INTEGER);
-//                 $query->bind(':approvedDate', $now, ParameterType::STRING);
-//             }
             
             $db->setQuery($query);
             $db->execute();

@@ -54,7 +54,6 @@ class CampaignController extends BaseController
     public function click() {
 
         $app   = Factory::getApplication();
-//         $input = $app->input;
         $input = $app->getInput();
         $db    = Factory::getContainer()->get(DatabaseInterface::class);
         
@@ -101,8 +100,6 @@ class CampaignController extends BaseController
         // 5) Redirect
         $app->redirect($url);
         
-        
-        //$this->setRedirect(Route::_('index.php?option=com_jsports&view=postscores&teamid=' . $redirectteamid, false));
         
     }
     

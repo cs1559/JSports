@@ -15,7 +15,6 @@ use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
-// /use FP4P\Component\JSports\Site\Services\LogService;
 
 
 class SponsorshipController extends FormController
@@ -67,18 +66,6 @@ class SponsorshipController extends FormController
         return true;
     }
     
-//     public function delete($key = null) {
-        
-//         $app    = \Joomla\CMS\Factory::getApplication();
-//         $sponsorid = $app->input->getInt('id');
-//         $return = $app->input->getBase64('return');
-        
-//         if (!empty($return)) {
-//             $this->setRedirect(\Joomla\CMS\Router\Route::_(base64_decode($return), false));
-//         }
-        
-//         return true;
-//     }
     /**
      * Method to DELETE one or more records from the database
      *

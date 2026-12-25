@@ -56,7 +56,6 @@ class SponsorController extends BaseController
     public function click() {
 
         $app   = Factory::getApplication();
-//         $input = $app->input;
         $input = $app->getInput();
         $db    = Factory::getContainer()->get(DatabaseInterface::class);
         

@@ -14,7 +14,6 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Uri\Uri;
 
-// $document = Factory::getDocument();
 $document = Factory::getApplication()->getDocument();
 
 $document->addStyleSheet(Uri::base() . 'components\com_jsports\assets\css\registration.css');

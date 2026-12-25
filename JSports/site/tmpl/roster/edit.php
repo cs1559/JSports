@@ -32,7 +32,7 @@ if ($this->item->classification == "S") {
 
 
 
-<h1><?php //echo $this->team->name; ?> Add/Edit Roster Member </h1>
+<h1> Add/Edit Roster Member </h1>
 <form action="<?php echo Route::_('index.php?option=com_jsports&view=roster&layout=edit&id=' . (int) $this->item->id); ?>"
 	method="post" name="teamForm" id="team-form" class="form-validate">
 	

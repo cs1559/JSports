@@ -35,7 +35,6 @@ class SponsorController extends FormController
  
         if (SponsorService::deleteLogo($sponsorid)) {
             Factory::getApplication()->enqueueMessage("Sponsor Logo has been deleted", 'message');
-            //             LogService::info("Attachment folder for Bulletin ID " . $bulletinid . " has been deleted");
             $this->setRedirect('index.php?option=com_jsports&view=sponsor&layout=edit&id=' . $sponsorid);
         } else {
             Factory::getApplication()->enqueueMessage("Attempt to delete Sponsor Logo has failed", 'message');

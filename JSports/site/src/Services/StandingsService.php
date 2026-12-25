@@ -23,65 +23,7 @@ class StandingsService
      * @param int $divid
      * @return array<int, array<string, mixed>>
      */
-//     public static function getProgramStandings(int $programid, bool $past = false, int $divid = 0) : array 
-//     {
                
-//         if ($programid === 0) {
-//             return [];
-//         }
-        
-//         $program = ProgramsService::getItem($programid);
-        
-//         if ($past) {
-//             $table = '#__jsports_past_standings';
-//         } else {
-//             $table = '#__jsports_standings';
-//         }
-//         $db = Factory::getContainer()->get(DatabaseInterface::class);
-//         $query = $db->getQuery(true);
-
-//         // $query->select('a.*, (wins/(losses+wins)) as winpct, d.name as divisionname, d.ordering');
-//         $query->select('a.*,d.name as divisionname, d.ordering');
-//         $query->from($db->quoteName($table) . ' AS a, ' . $db->quoteName('#__jsports_divisions') . ' AS d');
-//         $conditions = array(
-//             $db->quoteName('a.divisionid') . ' = ' . $db->quoteName('d.id'),
-//             $db->quoteName('a.programid') . ' = :programid' //. $db->quote($programid)
-//         );
-
-//         if ($divid > 0) {
-//             $conditions[] = $db->quoteName('a.divisionid') . ' = :divisionid'; //. $db->quote($divid);
-//         }
-//         $query->where($conditions);
-        
-//         switch ($program->standingspolicy) {
-//             case 'POINTS':
-//                 $query->order('d.ordering, d.name, points desc, runsallowed asc, 
-//                         runsscored desc, gamesplayed desc, teamid');
-//                 break;
-//             case 'WINPCT':
-//                 $query->order('d.ordering, d.name, winpct desc, runsallowed asc, 
-//                         runsscored desc, gamesplayed desc, teamid');
-//                 break;
-//             case 'PTSH2H':
-//                 $query->order('d.ordering, d.name, position, points desc, runsallowed asc,
-//                         runsscored desc, gamesplayed desc, teamid');
-//                 break;
-//             default:
-//                 $query->order('d.ordering, d.name, points desc, runsallowed asc, 
-//                         runsscored desc, gamesplayed desc, teamid');
-//                 break;
-//         }
-
-//         $query->bind(':programid',$programid, ParameterType::INTEGER);
-//         if ($divid > 0) {
-//             $query->bind(':divisionid',$divid, ParameterType::INTEGER);
-//         }
-//         // $query->where($conditions);
-//         $db->setQuery($query);
-
-//         return $db->loadAssocList();
-//     }
-
     public static function getProgramStandings(int $programid, bool $past = false, int $divid = 0) : array
     {
         
@@ -99,16 +41,15 @@ class StandingsService
         $db = Factory::getContainer()->get(DatabaseInterface::class);
         $query = $db->getQuery(true);
         
-        // $query->select('a.*, (wins/(losses+wins)) as winpct, d.name as divisionname, d.ordering');
         $query->select('a.*,d.name as divisionname, d.ordering');
         $query->from($db->quoteName($table) . ' AS a, ' . $db->quoteName('#__jsports_divisions') . ' AS d');
         $conditions = array(
             $db->quoteName('a.divisionid') . ' = ' . $db->quoteName('d.id'),
-            $db->quoteName('a.programid') . ' = :programid' //. $db->quote($programid)
+            $db->quoteName('a.programid') . ' = :programid'
         );
         
         if ($divid > 0) {
-            $conditions[] = $db->quoteName('a.divisionid') . ' = :divisionid'; //. $db->quote($divid);
+            $conditions[] = $db->quoteName('a.divisionid') . ' = :divisionid';
         }
         $query->where($conditions);
         
@@ -135,7 +76,6 @@ class StandingsService
         if ($divid > 0) {
             $query->bind(':divisionid',$divid, ParameterType::INTEGER);
         }
-        // $query->where($conditions);
         $db->setQuery($query);
         
         $standings = $db->loadAssocList();

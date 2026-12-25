@@ -45,23 +45,6 @@ class RegistrationModel extends FormModel
         $context = 'com_jsports.registration.data';
         
         
-//         $programId = $input->getInt('programid', $app->getUserState($context . '.programid', 0));
-//         $app->setUserState($context . '.programid', $programId);
-        
-//         $lastProgramId = $input->getInt('lastprogramid', $app->getUserState($context . '.lastprogramid', 0));
-//         $app->setUserState($context . '.lastprogramid', $lastProgramId);
-        
-//         $returningTeam = $input->getInt('returningteam', $app->getUserState($context . '.returningteam', 0));
-//         $app->setUserState($context . '.returningteam', $returningTeam);
-        
-//         $teamId = $input->getInt('teamid', $app->getUserState($context . '.teamid', 0));
-//         $app->setUserState($context . '.teamid', $teamId);
-        
-//         $this->setState('program.id', $programId);
-//         $this->setState('program.lastid', $lastProgramId);
-//         $this->setState('team.returning', $returningTeam);
-//         $this->setState('team.id', $teamId);
-        
         parent::populateState();
     }
     
@@ -72,16 +55,7 @@ class RegistrationModel extends FormModel
      * @return RegistrationsTable
      */ 
     public function getData() : RegistrationsTable {
-//         $input = Factory::getApplication()->input;
-//         $id     = $input->getInt("id");
         
-//         $svc = new RegistrationService();
-//         $item = $svc->getItem($id);
-    
-//         // @todo  This needs to be removed and make it a configurable option at the component level.
-//         $this->agreementurl = "https://cdn1.sportngin.com/attachments/document/446a-3026828/swibl_coaching_agreement.pdf";
-        
-//         return $item;
     }
 
     /**
@@ -110,8 +84,6 @@ class RegistrationModel extends FormModel
      */
     public function getForm($data = array(), $loadData = true)
     {
-        
-//         $form = $this->loadForm('com_jsports.registration', 'registration', ['control' => 'jform', 'load_data' => true]);
         
         $form = $this->loadForm(
             'com_jsports_form.registration.data',   // just a unique name to identify the form
@@ -142,16 +114,6 @@ class RegistrationModel extends FormModel
         
         $app  = Factory::getApplication();
         $data = $app->getUserState('com_jsports.registration.data', []);
-        
-        // $team = TeamService::getItem($data['teamid']);
-        // $data['teamname'] = $team->name;
-        // $data['name'] = $team->contactname;
-        // $data['email'] = $team->contactemail;
-        // $data['phone'] = $team->contactphone;
-        // $data['city'] = $team->city;
-        // $data['state'] = $team->state;
-        // $data['teamid'] = $team->id;
-        // $data['existingteam'] = $data['returningteam'];
         
         $teamid = (int) ($data['teamid'] ?? 0);
         $team   = ($teamid > 0) ? TeamService::getItem($teamid) : null;
@@ -185,18 +147,6 @@ class RegistrationModel extends FormModel
         
         return $data;
         
-//         // Check the session for previously entered form data.
-//         $data = Factory::getApplication()->getUserState(
-//             'com_jsports_form.registration.data',	// a unique name to identify the data in the session
-//                 array($this->data)	// prefill data if no data found in session
-//             );
-        
-//         if (empty($data)) {
-//             $data = $this->getItem();
-//         }
-        
-//         $this->preprocessData('jsports.registration', $data);
-        
         return $data;
     }
     
@@ -226,9 +176,6 @@ class RegistrationModel extends FormModel
         //@TODO Need to add code to catch any error that may exist.
         if ($table->save($data)) {
             
-//             $app->triggerEvent('onAfterRegistration', ['data' => $table]);
-            
-            //return true;
             return $table->id;
             
         } else {

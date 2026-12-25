@@ -146,9 +146,6 @@ class PostscoreModel extends FormModel
         
         if (empty($data)) {
             $data = $this->getItem();
-//             echo "PostScoreModel::loadFormData";
-//             var_dump($data);
-//             return null;
         }
 
         $this->preprocessData('com_jsports.postscore', $data);

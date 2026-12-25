@@ -33,7 +33,6 @@ $clientId  = (int) $this->state->get('client_id', 0);
 $user = UserService::getUser();
 
 // Set Page Title and load specific stylesheet
-// $document = Factory::getDocument();
 $document = Factory::getApplication()->getDocument();
 
 

@@ -58,7 +58,6 @@ class DashboardModel extends BaseModel
     
         $context = $this->getContext();
         $programs = ProgramsService::getNonCompletedPrograms();
-        //$games = GameService::getRecentGames($context['programid'],10);
         $this->programs = $programs;
     }
     

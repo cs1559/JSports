@@ -9,7 +9,6 @@ namespace FP4P\Component\JSports\Administrator\Fields;
 
 defined('_JEXEC') or die;
     
-// use Joomla\CMS\Form\FormFieldList;
 use Joomla\CMS\Form\Field\ListField;
 use Joomla\CMS\HTML\HTMLHelper;
 use FP4P\Component\JSports\Site\Services\TeamService;
@@ -39,15 +38,9 @@ class Teamlist2Field extends ListField
         $options = array();
         
         if ($this->divisionid == 0) {
-//             $options[] = HtmlHelper::_('select.option','','MISSING DIVISIONID PARAMETER');
             $options[] = HtmlHelper::_('select.option',"","-- Select Team --");
             return $options;
         }
-        
-//         if ($this->programid == 0) {
-//             $options[] = HtmlHelper::_('select.option','','MISSING PROGRAM PARAMETER');
-//             return $options;
-//         }
         
         $teams = TeamService::getTeamList2($this->programid, $this->divisionid);
                 

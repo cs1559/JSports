@@ -17,16 +17,6 @@ class RendererFactory
             default    => throw new \RuntimeException('Unknown ad type')
         };
         
-//         $renderer = new ImpressionWrapperDecorator($renderer);
-        
-//         if (!empty($ad->link)) {
-//             $renderer = new LinkDecorator($renderer);
-//         }
-        
-//         if (!empty($ad->trackClicks)) {
-//             $renderer = new TrackingDecorator($renderer);
-//         }
-        
         return $renderer;
     }
 }

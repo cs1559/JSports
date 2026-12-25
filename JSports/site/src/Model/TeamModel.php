@@ -213,8 +213,6 @@ class TeamModel extends FormModel
     public function getForm($data = array(), $loadData = true)
     {
         
-//         $form = $this->loadForm('com_jsports.team', 'team', ['control' => 'jform', 'load_data' => true]);
-        
         $form = $this->loadForm(
             'com_jsports_form.team.data', // just a unique name to identify the form
             'team',				     // the filename of the XML form definition
@@ -315,18 +313,6 @@ class TeamModel extends FormModel
     public function getTeamStatsByProgram($teamid) {
         $db    = $this->getDatabase();
         $query = $db->getQuery(true);
-        
-        // Create a new query object.
-        // Select all records from the user profile table where key begins with "custom.".
-        // Order it by the ordering field.
-//         $query->select($db->quoteName(array('a.programid', 'a.teamid', 'a.programname', 'a.divisionname', 'a.teamname', 'a.runsscored',
-//             'runsallowed', 'wins','losses','ties','points')));
-        
-//         $query->from($db->quoteName('#__jsports_recordhistory') . ' AS a ');
-        
-//         $query->where($db->quoteName('a.teamid') . ' = ' . $db->quote($teamid));
-//         $query->order('a.programname DESC');
-
         
         //@TODO   This may potentially may show duplicate records after the current season closes.  re-evaluate this.
         

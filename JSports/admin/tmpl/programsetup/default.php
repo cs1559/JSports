@@ -64,7 +64,7 @@ $user = UserService::getUser();
 					</th>
 					
 					<th scope="col" class="w-5 d-none d-md-table-cell">
-						<?php //echo HTMLHelper::_('searchtools.sort', 'R', 'a.id', $listDirn, $listOrder); 
+						<?php
 	                       echo Text::_('ID');
 	                   ?>
 					</th>

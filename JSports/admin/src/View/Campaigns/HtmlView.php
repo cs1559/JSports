@@ -87,7 +87,6 @@ class HtmlView extends BaseHtmlView
     protected function addToolBar()
     {
         
-        //         $toolbar = Toolbar::getInstance();
         $toolbar = $this->getDocument()->getToolbar();
 
         ToolbarHelper::title(Text::_('COM_JSPORTS_VIEW_CAMPAIGNS_TITLE'));
@@ -116,10 +115,6 @@ class HtmlView extends BaseHtmlView
             
             $childBar->archive('campaigns.archive')->listCheck(true);
             
-//             if ($this->state->get('filter.published') != -2)
-//             {
-//                 $childBar->trash('campaigns.trash')->listCheck(true);
-//             }
         }
         
         if ($this->state->get('filter.published') == -2 && $canDo->get('core.delete'))
@@ -129,8 +124,6 @@ class HtmlView extends BaseHtmlView
             ->message('JGLOBAL_CONFIRM_DELETE')
             ->listCheck(true);
         }
-        
-//         ToolbarHelper::custom('registrations.export', 'download', 'download', 'Export CSV', false);
         
         $toolbar->standardButton('dashboard')
         ->icon('fa fa-home')

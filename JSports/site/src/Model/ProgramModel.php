@@ -59,8 +59,6 @@ class ProgramModel extends FormModel
     public function getForm($data = array(), $loadData = true)
     {
         
-//         $form = $this->loadForm('com_jsports.registration', 'registration', ['control' => 'jform', 'load_data' => true]);
-        
         $form = $this->loadForm(
             'com_jsports_form.registration.data', // just a unique name to identify the form
             'registration',				     // the filename of the XML form definition
@@ -86,7 +84,6 @@ class ProgramModel extends FormModel
         // Check the session for previously entered form data.
         $data = Factory::getApplication()->getUserState(
             'com_jsports_form.registration.data',	// a unique name to identify the data in the session
-//             array("name" => "Coach Name")
                 array($this->data)	// prefill data if no data found in session
             );
         

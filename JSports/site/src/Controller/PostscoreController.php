@@ -87,7 +87,6 @@ class PostscoreController extends FormController
         // Get the user data.
         $requestData = $app->getInput()->post->get('jform', [], 'array');
 
-        //$gameid = $requestData['id'];
         $teamid = $requestData['teamid'];
         $redirectteamid = $requestData['redirectteamid'];
         
@@ -137,7 +136,6 @@ class PostscoreController extends FormController
         // Attempt to save the data.
         $return = $model->save($data);
        
-        //echo "PostscoreController::save -  after save";
         // Check for errors.
         if ($return === false) {
             // Save the data in the session.
@@ -149,13 +147,10 @@ class PostscoreController extends FormController
             
             return false;
         }
-        //$japp->triggerEvent('onAfterPostScore', ['data' => $data]);
         
         
         
         
-//         // Flush the data from the session.
-//         $app->setUserState('com_jsports.edit.postscore.data', null);
         $this->setMessage(Text::_('COM_JSPORTS_SCOREPOSTED_SUCCESS'));
         $this->setRedirect(Route::_($redirectUrl, false));
 
@@ -180,7 +175,6 @@ class PostscoreController extends FormController
         $app    = $this->app;
         // Get the team id.
         $requestData = $app->getInput()->post->get('jform', [], 'array'); 
-        //$teamid = $requestData['teamid'];
         $redirectteamid = $requestData['redirectteamid'];
         
         // Flush the data from the session.

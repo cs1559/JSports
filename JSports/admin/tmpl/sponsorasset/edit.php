@@ -35,7 +35,6 @@ $app = \Joomla\CMS\Factory::getApplication();
 			<?php echo $this->form->renderField('title'); ?>
 		</div>
 		<div class="col-md-4">
-			<?php //echo $this->form->renderField('published')?>
 		</div>
 	</div>
 	

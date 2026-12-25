@@ -23,25 +23,7 @@ class NoRosterReport extends AbstractReport
     
     public function getData() : array {
         
-        /*
-         * select t.id, t.name as 'team_name', t.contactname, d.agegroup, d.name as 'division_name'
-from jos2823_jsports_teams t, jos2823_jsports_map m, jos2823_jsports_divisions d
-where t.id= m.teamid
-and m.divisionid = d.id
-and m.programid = 35
-    and m.published = 1
-and t.id not in (
-select teamid
-from jos2823_jsports_rosters
-where programid = 35
-and classification = 'P'
-group by teamid
-    )
-order by a.agegroup, d.name, t.name
-         */        
         $db = Factory::getContainer()->get(DatabaseInterface::class);
-        
-//         $programId = 37;
         
         // --- subquery: teams that DO have a 'P' classification roster in this program
         $subQuery = $db->getQuery(true)

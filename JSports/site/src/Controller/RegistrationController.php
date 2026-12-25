@@ -55,7 +55,6 @@ class RegistrationController extends BaseController
     {
         
         $app            = $this->app;
-//         $user           = $this->app->getIdentity();
         $user = UserService::getUser();
 
         $registrationId = (int) $this->input->get('id');
@@ -80,7 +79,6 @@ class RegistrationController extends BaseController
         
         $options = json_decode($program->registrationoptions);
         
-        // $layout = $program->registrationtemplate;
         $layout = $options->registrationtemplate;
         
         /**
@@ -101,7 +99,6 @@ class RegistrationController extends BaseController
         $app->setUserState('com_jsports.edit.registration.agreementurl', $options->agreementurl);
         
         // Redirect to the default screen.
-        //$this->setRedirect(Route::_('index.php?option=com_jsports&view=registerteam&programid=' . $programid . '&Itemid=' . $itemid, false));
         $this->setRedirect(Route::_('index.php?option=com_jsports&view=registration&layout=' . $layout . '&Itemid=' . $itemid, false));
         
         return true;
@@ -131,7 +128,6 @@ class RegistrationController extends BaseController
         $app    = $this->app;
         
         $model  = $this->getModel('Registration', 'Site');
-//         $user   = $this->app->getIdentity();
         $user = UserService::getUser();
         $userId = (int) $user->get('id');
         
@@ -229,7 +225,6 @@ class RegistrationController extends BaseController
         }
         
         if (!$redirect) {
-            //$redirect = 'index.php?option=com_jsports&view=dashboard';
             $redirect = 'index.php?option=com_jsports&view=registrationcomplete' . '&id=' . $lastid;
         }
                 

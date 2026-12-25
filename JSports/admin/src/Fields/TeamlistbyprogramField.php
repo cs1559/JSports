@@ -36,13 +36,11 @@ class TeamlistbyprogramField extends ListField
         
         $options = array();
         
-//         $teamkey = (string) $this->element['teamid'];
         if ($this->teamid == 0) {
             $options[] = HtmlHelper::_('select.option','','MISSING TEAM PARAMETER');
             return $options;
         }
         
-//         $programkey = (string) $this->element['programid'];
         if ($this->programid == 0) {
             $options[] = HtmlHelper::_('select.option','','MISSING PROGRAM PARAMETER');
             return $options;
@@ -52,26 +50,11 @@ class TeamlistbyprogramField extends ListField
         
         $teams = TeamService::getTeamList($this->teamid, $this->programid);
         
-        /*
-         * 
-         *   [0]=>
-  object(stdClass)#1102 (3) {
-    ["value"]=>
-    string(0) ""
-    ["text"]=>
-    string(17) "-- Select Team --"
-    ["disable"]=>
-    bool(false)
-  }
-  
-         */
-        
         $options[] = HtmlHelper::_('select.option',"0","-- Select Team --");
         
         /* Load the dropdown with teams from their assigned division */
         foreach ($teams as $item) {
             $text = $item['teamname'] . ' (' . $item['contactname'] . ')';
-            //$options[] = HtmlHelper::_('select.option',$item['teamid'],$item['teamname']);
             $options[] = HtmlHelper::_('select.option',$item['teamid'],$text);
         }
         
@@ -79,7 +62,6 @@ class TeamlistbyprogramField extends ListField
         $division = DivisionService::getItem($divisionid);
         
         if ($division->crossdivisional) {
-           // $options[] = Html::_('select.optgroup',"","Outside Divisions");
         	$obj = new \stdClass();
         	$obj->value ="<OPTGROUP>";
         	$obj->text="Outside Divisions";
@@ -88,9 +70,6 @@ class TeamlistbyprogramField extends ListField
        		
        		// get divisions within age group.
        		$divisions = DivisionService::getDivisionList($this->programid, $division->agegroup, $divisionid);
-       		
-//        		print_r($divisions);
-//        		exit;
        		
        		// Loop through divisions
        		foreach ($divisions as $div) {
@@ -101,11 +80,9 @@ class TeamlistbyprogramField extends ListField
        		    $options[] = $obj;
        		    
               		    
-//                 $teams = Teamservice::getTeamsByAgeGroup($this->programid, $division->agegroup, $division->id);
        		    $teams = Teamservice::getTeamlist2($this->programid, $div['id']);
                 foreach ($teams as $item) {
                     $text = $item['teamname'] . ' (' . $item['contactname'] . ')';
-                    //$options[] = HtmlHelper::_('select.option',$item['teamid'],$item['teamname']);
                     $options[] = HtmlHelper::_('select.option',$item['teamid'],$text);
                 }
                 

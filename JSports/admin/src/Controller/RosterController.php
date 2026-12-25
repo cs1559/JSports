@@ -41,29 +41,6 @@ class RosterController extends FormController
         
         parent::add();
         
-//         // Token check if this is triggered via POST button
-//         // if (!Session::checkToken('request')) {
-//         //     throw new \RuntimeException('Invalid token', 403);
-//         // }
-        
-//         $app  = Factory::getApplication();
-//         $model = $this->getModel('Roster','Administrator');
-        
-//         $app  = Factory::getApplication();
-//         $data = $this->input->post->get('filter', [], 'array');
-        
-//         $programid = (int) ($data['programid'] ?? 0);
-//         $teamid    = (int) ($data['teamid'] ?? 0);
-        
-//         $model->programid = $data['programid'];
-//         $model->teamid = $data['teamid'];
-        
-//         // Store for the edit form request
-//         $app->setUserState('com_jsports.roster.add.programid', $programid);
-//         $app->setUserState('com_jsports.roster.add.teamid', $teamid);
-                
-//         parent::add();
-        
     }
     
 }

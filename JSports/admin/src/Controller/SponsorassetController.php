@@ -13,7 +13,6 @@ defined('_JEXEC') or die;
 use Joomla\CMS\MVC\Controller\FormController;
 use Joomla\CMS\Factory;
 use FP4P\Component\JSports\Site\Services\SponsorService;
-// /use FP4P\Component\JSports\Site\Services\LogService;
 
 
 class SponsorassetController extends FormController
@@ -31,9 +30,6 @@ class SponsorassetController extends FormController
         
         // Get specific field
         $sponsorid = $data['sponsorid'] ?? null;
-        
-        // Or safely:
-//         $myValue = $input->get('jform', [], 'array')['fieldname'] ?? null;
         
         parent::save($key, $urlVar);
 

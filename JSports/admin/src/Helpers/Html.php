@@ -29,9 +29,6 @@ class Html
         $db = Factory::getContainer()->get(DatabaseInterface::class);
         $query = $db->getQuery(true);
         
-        // Select all records from the user profile table where key begins with "custom.".
-        // Order it by the ordering field.
-        
         $conditions = array(
             $db->quoteName('programid') . ' = ' . $db->quote($programid),
             $db->quoteName('published') . ' = 1 ',
@@ -98,9 +95,6 @@ class Html
         $menuOptions["Upload Logo"] = Route::_('index.php?option=com_jsports&view=logoupload&teamid=' . $id);
         
         $enablebulletins = $params->get('enablebulletins');
-//         if ($enablebulletins) {
-//             $menuOptions["Manage Bulletins"] = Route::_('index.php?option=com_jsports&view=bulletins&teamid=' . $id);
-//         }
         
         
         $options = "<option value=\"\">" . "-- Select Action--" . "</option>";
@@ -214,8 +208,6 @@ class Html
                 and m.teamid = " . $db->quote($teamid) . " and m.programid = " . $db->quote($programid) . "
                 )";
             $query->setQuery($sql);
-            //        $query->bind(':teamid', $teamid, ParameterType::INTEGER);
-            //      $query->bind(':programid', $programid, ParameterType::INTEGER);
             $db->setQuery($query);
             
             // Load the results as a list of stdClass objects (see later for more options on retrieving data).
@@ -247,7 +239,6 @@ class Html
             array_push($conditions, 'status = \'A\'');
         }
         
-        // Select all records from the user profile table where key begins with "custom.".
         // Order it by the ordering field.
         $query->select($db->quoteName(array('id', 'name', 'status')));
         $query->from($db->quoteName('#__jsports_programs'));

@@ -25,21 +25,6 @@ class Gamescores extends AbstractReport
     
     public function getData() : array {
         
-        /*
-select g.id, g.name, g.gamedate, g.gametime, d.name as 'divisionname', g.hometeamname, g.hometeamscore,g.awayteamname, g.awayteamscore, m1.divisionid as homedivision, m2.divisionid as awaydivision,     CASE
-        WHEN m1.divisionid <> m2.divisionid THEN 'YES'
-        ELSE 'NO'
-    END AS crossdivisiongame
-from xkrji_jsports_games as g, xkrji_jsports_divisions as d, xkrji_jsports_map as m1, xkrji_jsports_map as m2
-where g.programid = 35
-and g.gamestatus = 'C'
-and g.divisionid = d.id
-and g.hometeamid = m1.teamid
-and m1.programid = 35
-and g.awayteamid = m2.teamid
-and m2.programid = 35
-
-         */        
         $db = Factory::getContainer()->get(DatabaseInterface::class);
         
         $query = $db->getQuery(true);

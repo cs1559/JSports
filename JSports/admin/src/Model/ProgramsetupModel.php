@@ -135,7 +135,6 @@ class ProgramsetupModel extends ListModel
 	
 	protected function getListQuery()
 	{
-// 	    $programid = $this->getState('filter.programid');
 	    
 	    $app = Factory::getApplication();
 	    $programid = $app->input->get('programid', 0, 'int');
@@ -144,7 +143,6 @@ class ProgramsetupModel extends ListModel
 	    $db    = $this->getDatabase();
 	    $query = $db->getQuery(true);
 	    
-	    // Select the required fields from the table.
 	    $query->select(
 	        $this->getState(
 	            'list.select',
@@ -183,7 +181,6 @@ class ProgramsetupModel extends ListModel
 	    // Filter by PROGRAM.
  	    $programid = $this->getState('filter.programid');
  	    
- 	    //echo "PROGRAM ID = " . $programid;
 	    if (!empty($programid)) {	        
 	        $query->where($db->quoteName('a.programid') . ' = :programid');
 	        $query->bind(':programid', $programid, ParameterType::INTEGER);
@@ -216,8 +213,6 @@ class ProgramsetupModel extends ListModel
 	    $ordering = [$db->quoteName('r.grouping') . ' ' . $db->escape($orderDirn), ];
 	    	    
 	    $query->order($db->escape($orderCol . ' ' . $orderDirn));
-	    
-	    //$query->order($ordering);
 	    
 	    return $query;
 	}
@@ -285,15 +280,6 @@ class ProgramsetupModel extends ListModel
 	        exit;
 	        
 	        
-// 	        /* this is a very simple method to change the state of each item selected */
-// 	        $db = $this->getDatabase();
-	        
-// 	        $query = $db->getQuery(true);
-	        
-// 	        $query->delete($db->quoteName('#__jsports_map'))
-// 	        ->whereIn($db->quoteName('id'), $pks);
-// 	        $db->setQuery($query);
-// 	        $db->execute();
 	    }
 
 	    

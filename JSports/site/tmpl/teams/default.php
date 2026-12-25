@@ -39,7 +39,7 @@ $wa->useStyle('com_jsports.teamlist.style');
 ?>
 
 
-<form action="#<?php //echo Route::_('index.php?option=com_jsports&view=teams'); ?>" method="post" name="adminForm" id="adminForm">
+<form action="#" method="post" name="adminForm" id="adminForm">
 	
 	<div class="row">
 		<div class="col-sm-3">
@@ -94,12 +94,10 @@ $wa->useStyle('com_jsports.teamlist.style');
 						<?php echo Text::_('COM_JSPORTS_CONTACTNAME'); ?>
 					</th>
 					<th scope="col" class="w-20">
-						<?php //echo HTMLHelper::_('searchtools.sort', 'COM_JSPORTS_DIVISION', 'c.divisionname', $listDirn, $listOrder); ?>
 						<?php echo Text::_('COM_JSPORTS_DIVISION'); ?>
 					</th>
 									
 					<th scope="col" class="w-20 ">
-						<?php //echo HTMLHelper::_('searchtools.sort', 'COM_JSPORTS_CITY', 'a.city', $listDirn, $listOrder); ?>
 						<?php echo Text::_('COM_JSPORTS_CITY'); ?>
 					</th>
 					

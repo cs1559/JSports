@@ -26,7 +26,6 @@ use Joomla\CMS\Session\Session;
 $clientId  = (int) $this->state->get('client_id', 0);
 
 // Set Page Title and load specific stylesheet
-// $document = Factory::getDocument();
 $document = Factory::getApplication()->getDocument();
 
 // Load Web Asset Manager
@@ -129,8 +128,6 @@ if (!$this->canAddPlayers) {
 				?>
 				<tr class="row<?php echo $i % 2; ?>">
 <?php 
-//     $canChange  = $user->authorise('core.edit.state', 'com_modules.module.' . $item->id) && $canCheckin; 
-//                    $canChange  = $user->authorise('core.edit.state', 'com_jsports.rosters.' . $item->id);
 
 ?>
 
@@ -183,7 +180,6 @@ if (!$this->canAddPlayers) {
 		<div>NOTE:  An '*' by the last name denotes a SUBSTITUTE player</div>
 
 		<?php // load the pagination. ?>
-		<?php //echo $this->pagination->getListFooter(); ?>
 		</div>
 	<?php endif; ?>
 	<input type="hidden" name="task" value="">

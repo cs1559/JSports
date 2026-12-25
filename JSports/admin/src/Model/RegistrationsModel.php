@@ -19,7 +19,6 @@ defined('_JEXEC') or die;
 use Joomla\CMS\MVC\Model\ListModel;
 use Joomla\Database\ParameterType;
 use Joomla\CMS\Factory;
-//use FP4P\Component\JSports\Administrator\Services\RegistrationService;
 use FP4P\Component\JSports\Site\Services\RegistrationService;
 use Joomla\CMS\Filter\OutputFilter; 
 
@@ -118,7 +117,6 @@ class RegistrationsModel extends ListModel
 		// Compile the store id.
 		$id .= ':' . $this->getState('filter.search');
 		$id .= ':' . $this->getState('filter.published');
-// 		$id .= ':' . $this->getState('filter.programid');
 		$id .= ':' . $this->getState('filter.id');
 		$id .= ':' . $this->getState('filter.grouping');
 		$id .= ':' . $this->getState('filter.existingteam');
@@ -140,7 +138,6 @@ class RegistrationsModel extends ListModel
 	    $db    = $this->getDatabase();
 	    $query = $db->getQuery(true);
 	    
-	    // Select the required fields from the table.
 	    $query->select(
 	        $this->getState(
 	            'list.select',
@@ -164,7 +161,6 @@ class RegistrationsModel extends ListModel
 	    }
 	    
 	    // Filter by PROGRAM.
-// 	    $programid = $this->getState('filter.programid');
 	    $programid = $this->getState('filter.id');
 	    if (!empty($programid)) {	        
 	        $query->where($db->quoteName('a.programid') . ' = :programid');
@@ -207,7 +203,6 @@ class RegistrationsModel extends ListModel
 	    
 	    	    
 	    // Add the list ordering clause.
-// 	    $orderCol  = $this->state->get('list.ordering', 'a.id');
 	    $orderDirn = $this->state->get('list.direction', 'ASC');
 	    
 	    $ordering = [$db->quoteName('a.teamname') . ' ' . $db->escape($orderDirn), ];
@@ -236,34 +231,4 @@ class RegistrationsModel extends ListModel
 	
 	
 
-// 	    /**
-// 	     * Method to DELETE one or more records from the database
-// 	     *
-// 	     * @param   array    &$pks   A list of the primary keys to change.
-// 	     * @param   integer  $value  The value of the published state.
-// 	     *
-// 	     * @return  boolean  True on success.
-// 	     *
-// 	     * @since   4.0.0
-// 	     */
-// 	    public function delete(&$pks, $value = 1) {
-	        
-	        
-	        
-// 	        /* this is a very simple method to change the state of each item selected */
-// 	        $db = $this->getDatabase();
-	        
-// 	        $query = $db->getQuery(true);
-	        
-// 	        $query->delete($db->quoteName('#__jsports_registrations'))
-// 	        ->whereIn($db->quoteName('id'), $pks);
-	        
-// 	        $db->setQuery($query);
-	        
-// 	        $db->execute();
-	        
-	        
-	        
-// 	    }
-	    
 }
