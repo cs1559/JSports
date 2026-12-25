@@ -20,6 +20,7 @@ use FP4P\Component\JSports\Site\Objects\Application as Myapp;
 
 
 use FP4P\Component\JSports\Site\Services\ProgramsService;
+use FP4P\Component\JSports\Site\Services\RegistrationService;
 use Joomla\CMS\Component\ComponentHelper;
 
 // phpcs:disable PSR1.Files.SideEffects
@@ -51,6 +52,7 @@ class RegisterController extends BaseController
         // Flush the data from the session.
 //         $this->app->setUserState('com_jsports.edit.registrations', null);
         $this->app->setUserState('com_jsports.registration.data', null);
+        RegistrationService::setVerifiedTeam(0);
         
         // Redirect to register view.
         $this->setMessage(Text::_('COM_JSPORTS_OPERATION_CANCELLED'),'success');
@@ -72,6 +74,28 @@ class RegisterController extends BaseController
             $this->setRedirect('index.php?option=com_jsports&view=register');
             return false;
         }
+        
+        // The login check in the browser can be skipped, so it must be enforced here.
+        RegistrationService::setVerifiedTeam(0);
+        
+        if ((int) ($data['returningteam'] ?? 0) === 1) {
+            $error = RegistrationService::authorizeReturningTeam($data);
+            
+            if ($error !== '') {
+                $app->setUserState('com_jsports.registration.data', null);
+                $app->enqueueMessage($error, 'error');
+                $this->setRedirect('index.php?option=com_jsports&view=register');
+                return false;
+            }
+            
+            RegistrationService::setVerifiedTeam((int) $data['teamid']);
+        } else {
+            $data['returningteam'] = '0';
+            $data['teamid']        = 0;
+        }
+        
+        // Never keep the login in the session.
+        unset($data['username'], $data['password']);
         
         // Keep the whole submitted array around for the next step
         $app->setUserState('com_jsports.registration.data', $data);

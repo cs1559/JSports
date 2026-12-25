@@ -22,7 +22,6 @@ use Joomla\CMS\Component\ComponentHelper;
 use FP4P\Component\JSports\Site\Services\SecurityService;
 use FP4P\Component\JSports\Site\Services\RegistrationService;
 use Joomla\CMS\Session\Session;
-use Joomla\CMS\Authentication\Authentication;
 
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
@@ -140,6 +139,16 @@ class RegistrationController extends BaseController
         $requestData = $app->getInput()->post->get('jform', [], 'array');
         
         
+        // A returning team must be the one verified by the login at step 1.
+        $teamid = (int) ($requestData['teamid'] ?? 0);
+        
+        if (!RegistrationService::isTeamVerified($teamid)) {
+            $app->setUserState('com_jsports.registration.data', null);
+            $this->setMessage(Text::_('COM_JSPORTS_REGISTRATION_LOGIN_REQUIRED'), 'error');
+            $this->setRedirect(Route::_('index.php?option=com_jsports&view=register', false));
+            return false;
+        }
+        
         // Validate the posted data.
         $form = $model->getForm();
         
@@ -172,6 +181,13 @@ class RegistrationController extends BaseController
             
             return false;
         }
+        
+        // Never trust these from the form.  The site only creates new, unprocessed registrations.
+        $data['id']            = 0;
+        $data['published']     = 0;
+        $data['teamid']        = $teamid;
+        $data['returningteam'] = $teamid > 0 ? 1 : 0;
+        $data['existingteam']  = $data['returningteam'];
         
         // Attempt to save the data.
         $return = $model->save($data);
@@ -214,6 +230,7 @@ class RegistrationController extends BaseController
         
         // Flush the data from the session.
         $app->setUserState('com_jsports.registration.data', null);
+        RegistrationService::setVerifiedTeam(0);
         $app->setUserState('com_jsports.edit.registration.data', null);
     }
     
@@ -234,6 +251,8 @@ class RegistrationController extends BaseController
         
         // Flush the data from the session.
         $app->setUserState('com_jsports.edit.registrations', null);
+        $app->setUserState('com_jsports.registration.data', null);
+        RegistrationService::setVerifiedTeam(0);
         $app->setUserState('com_jsports.edit.registration.data', null);
         $app->setUserState('com_jsports.edit.registration.programid', null);
         
@@ -262,44 +281,15 @@ class RegistrationController extends BaseController
         // Fields are nested under jform[] because they're rendered via JForm
         $jform = $input->post->get('jform', [], 'array');
         
-        $returningTeam = isset($jform['returningteam']) ? (int) $jform['returningteam'] : 0;
-        $username = isset($jform['username']) ? trim((string) $jform['username']) : '';
-        $password = isset($jform['password']) ? (string) $jform['password'] : ''; // raw, don't filter
-        $teamId   = isset($jform['teamid']) ? (int) $jform['teamid'] : 0;
-        $lastprogramid   = isset($jform['lastprogramplayed']) ? (int) $jform['lastprogramplayed'] : 0;
-
-        if ($returningTeam == 0) {
+        if ((int) ($jform['returningteam'] ?? 0) === 0) {
             $this->sendJson(true, 'Ok');
         }
         
-        if ($returningTeam == 1 && ($username === '' || $password === '' || $teamId <= 0)) {
-            $this->sendJson(false, 'Missing required fields.');
-        }
+        // RegisterController::save() repeats this check, because this call can be skipped.
+        $error = RegistrationService::authorizeReturningTeam($jform);
         
-        // Step 1: authenticate credentials
-        $authenticate = Authentication::getInstance();
-        $credentials  = ['username' => $username, 'password' => $password];
-        $options      = ['action' => 'core.login.site'];
-        $response     = $authenticate->authenticate($credentials, $options);
-        
-        if ($response->status !== Authentication::STATUS_SUCCESS) {
-            $this->sendJson(false, 'Invalid username or password.');
-        }
-        
-        // Step 2: resolve the user id
-        $userId = \Joomla\CMS\User\UserHelper::getUserId($username);
-        
-        if (!$userId) {
-            $this->sendJson(false, 'User not found.');
-        }
-        
-//         // Step 3: check this user is allowed to register this team
-//         /** @var JsportsModelRegistration $model */
-//         $model = $this->getModel('Registration');
-        
-//         if (!$model->userCanRegisterTeam($userId, $teamId)) {
-        if (!RegistrationService::canRegisterTeam($userId, $teamId, $lastprogramid)) {
-            $this->sendJson(false, 'You are not authorized to register this team.');
+        if ($error !== '') {
+            $this->sendJson(false, $error);
         }
         
         $this->sendJson(true, 'OK');

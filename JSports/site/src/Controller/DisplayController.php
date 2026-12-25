@@ -14,6 +14,7 @@ use Joomla\CMS\Router\Route;
 // use Joomla\CMS\Component\ComponentHelper;
 // use Joomla\CMS\Uri\Uri;
 use FP4P\Component\JSports\Site\Services\ProgramsService;
+use FP4P\Component\JSports\Site\Services\RegistrationService;
 use FP4P\Component\JSports\Site\Services\SecurityService;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
@@ -78,7 +79,8 @@ class DisplayController extends BaseController
 
     /**
      * Checks that step 1 of registration (the 'register' view) left a program in
-     * the session, and that the program is still open for registration.
+     * the session, that the program is still open for registration, and that a
+     * returning team was verified by logging in.
      *
      * @return  boolean
      *
@@ -89,7 +91,7 @@ class DisplayController extends BaseController
         $data      = Factory::getApplication()->getUserState('com_jsports.registration.data');
         $programid = is_array($data) ? (int) ($data['programid'] ?? 0) : 0;
 
-        if ($programid < 1) {
+        if ($programid < 1 || !RegistrationService::isTeamVerified((int) ($data['teamid'] ?? 0))) {
             return false;
         }
 

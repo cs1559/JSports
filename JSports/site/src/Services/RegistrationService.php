@@ -13,11 +13,19 @@ use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\Authentication\Authentication;
+use Joomla\CMS\User\UserHelper;
 
 
 
 class RegistrationService
 {
+    /**
+     * Session key holding the id of the returning team the visitor has proven
+     * (by logging in at step 1) they are authorized to register.  0 = none.
+     */
+    private const VERIFIED_TEAM = 'com_jsports.registration.verifiedteamid';
+
    
     public static function getRegistrationTable() {
         $db = Factory::getContainer()->get(DatabaseInterface::class);
@@ -156,6 +164,63 @@ class RegistrationService
             return true;
         }
         return false;        
+    }
+    
+    /**
+     * Verifies the login entered at step 1 AND that the user is authorized to
+     * register the selected team.
+     *
+     * @param   array  $data  The submitted step 1 'jform' values.
+     *
+     * @return  string  An error message, or an empty string if authorized.
+     */
+    public static function authorizeReturningTeam(array $data) : string {
+        
+        $username      = trim((string) ($data['username'] ?? ''));
+        $password      = (string) ($data['password'] ?? ''); // raw, don't filter
+        $teamid        = (int) ($data['teamid'] ?? 0);
+        $lastprogramid = (int) ($data['lastprogramplayed'] ?? 0);
+        
+        if ($username === '' || $password === '' || $teamid <= 0) {
+            return 'Missing required fields.';
+        }
+        
+        $response = Authentication::getInstance()->authenticate(
+            ['username' => $username, 'password' => $password],
+            ['action' => 'core.login.site']
+        );
+        
+        if ($response->status !== Authentication::STATUS_SUCCESS) {
+            return 'Invalid username or password.';
+        }
+        
+        $userid = (int) UserHelper::getUserId($username);
+        
+        // authenticate() only checks the password, so blocked accounts must be rejected here.
+        if (!$userid || UserService::getUserById($userid)->block) {
+            return 'Invalid username or password.';
+        }
+        
+        if (!self::canRegisterTeam($userid, $teamid, $lastprogramid)) {
+            return 'You are not authorized to register this team.';
+        }
+        
+        return '';
+    }
+    
+    /**
+     * Remembers which returning team was verified.  Pass 0 to forget it.
+     */
+    public static function setVerifiedTeam(int $teamid) : void {
+        Factory::getApplication()->setUserState(self::VERIFIED_TEAM, $teamid);
+    }
+    
+    /**
+     * New teams (id 0) need no login.  Any other team must be the one verified at step 1.
+     */
+    public static function isTeamVerified(int $teamid) : bool {
+        return $teamid === 0
+            || $teamid === (int) Factory::getApplication()->getUserState(self::VERIFIED_TEAM, 0);
     }
     
 //     public static function canRegisterTeam($username, $password, $teamid) {
