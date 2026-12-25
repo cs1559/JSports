@@ -182,6 +182,15 @@ class RegistrationController extends BaseController
             return false;
         }
         
+        // Someone else may have registered the team since step 1.
+        if (RegistrationService::isTeamRegistered((int) $data['programid'], $teamid)) {
+            $app->setUserState('com_jsports.registration.data', null);
+            RegistrationService::setVerifiedTeam(0);
+            $this->setMessage(Text::_('COM_JSPORTS_REGISTRATION_ALREADY_REGISTERED'), 'error');
+            $this->setRedirect(Route::_('index.php?option=com_jsports&view=register', false));
+            return false;
+        }
+        
         // Never trust these from the form.  The site only creates new, unprocessed registrations.
         $data['id']            = 0;
         $data['published']     = 0;

@@ -12,6 +12,7 @@ use FP4P\Component\JSports\Administrator\Table\RegistrationsTable;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Authentication\Authentication;
 use Joomla\CMS\User\UserHelper;
@@ -168,7 +169,7 @@ class RegistrationService
     
     /**
      * Verifies the login entered at step 1 AND that the user is authorized to
-     * register the selected team.
+     * register the selected team, and that the team is not already registered.
      *
      * @param   array  $data  The submitted step 1 'jform' values.
      *
@@ -205,7 +206,47 @@ class RegistrationService
             return 'You are not authorized to register this team.';
         }
         
+        // Checked last, so only authorized users learn whether a team has registered.
+        if (self::isTeamRegistered((int) ($data['programid'] ?? 0), $teamid)) {
+            return Text::_('COM_JSPORTS_REGISTRATION_ALREADY_REGISTERED');
+        }
+        
         return '';
+    }
+    
+    /**
+     * Checks whether a team is already registered for a program.  That is the case
+     * when it has a registration that isn't in the trash (approved or not), or when it
+     * is already assigned to the program.
+     */
+    public static function isTeamRegistered(int $programid, int $teamid) : bool {
+        
+        // New teams don't have an id until their registration is approved.
+        if ($programid <= 0 || $teamid <= 0) {
+            return false;
+        }
+        
+        $db = Factory::getContainer()->get(DatabaseInterface::class);
+        
+        foreach (['#__jsports_registrations', '#__jsports_map'] as $table) {
+            $query = $db->getQuery(true)
+                ->select('COUNT(*)')
+                ->from($db->quoteName($table))
+                ->where($db->quoteName('programid') . ' = :programid')
+                ->where($db->quoteName('teamid') . ' = :teamid')
+                ->bind(':programid', $programid, ParameterType::INTEGER)
+                ->bind(':teamid', $teamid, ParameterType::INTEGER);
+            
+            if ($table === '#__jsports_registrations') {
+                $query->where($db->quoteName('published') . ' <> -2');
+            }
+            
+            if ((int) $db->setQuery($query)->loadResult() > 0) {
+                return true;
+            }
+        }
+        
+        return false;
     }
     
     /**
