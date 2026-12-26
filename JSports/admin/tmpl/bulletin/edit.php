@@ -12,6 +12,7 @@ use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Layout\LayoutHelper;
 use Joomla\CMS\Router\Route;
+use Joomla\CMS\Session\Session;
 
 HTMLHelper::_('behavior.formvalidator');
 HTMLHelper::_('behavior.keepalive');
@@ -92,7 +93,7 @@ $wa->useStyle('com_jsports.jsports.style');
                             <div class="controls">
                             <?php if ($this->item->hasAttachment) { ?>
                                 <a href="<?php echo $this->item->attachmentUrl;?>" target="_blank"><?php echo $this->escape($this->item->attachment); ?></a>
-                            	<a href="<?php echo Route::_('index.php?option=com_jsports&task=bulletin.deleteAttachment&id=' . (int) $this->item->id); ?>">[Remove Attachment]</a>
+                            	<a href="<?php echo Route::_('index.php?option=com_jsports&task=bulletin.deleteAttachment&id=' . (int) $this->item->id . '&' . Session::getFormToken() . '=1'); ?>">[Remove Attachment]</a>
                             	<?php } else {
                             	   echo "No attachments";
                             	}?>					

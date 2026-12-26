@@ -32,6 +32,9 @@ class BulletinController extends FormController
      */
     public function save($key = null, $urlVar = null)
     {
+            // Check for request forgeries.
+            $this->checkToken();
+            
             $app   = Factory::getApplication();
             $input = $app->getInput();
             
@@ -84,6 +87,9 @@ class BulletinController extends FormController
     *
     */
     public function deleteAttachment() {
+        
+        // Check for request forgeries.  This task is called from a link, so the token is in the URL.
+        $this->checkToken('get');
         
         $jinput = Factory::getApplication()->input;
         $files  = $jinput->files->get('jform', [], 'array');
