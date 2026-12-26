@@ -2,7 +2,7 @@
 <extension type="component" version="5.0" method="upgrade">
 	<name>COM_JSPORTS</name>
 	<!-- The following elements are optional and free of formatting constraints -->
-	<creationDate>2026-12-22 11:55:43</creationDate>
+	<creationDate>2026-12-26 06:46:18</creationDate>
 	<author>Chris Strieter</author>
 	<authorEmail>chris@swibl.org</authorEmail>
 	<authorUrl>http://www.swibl.org</authorUrl>
