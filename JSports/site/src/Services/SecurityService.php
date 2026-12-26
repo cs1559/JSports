@@ -490,8 +490,8 @@ class SecurityService
     
     /**
      * Stops an edit screen from being displayed when the user isn't authorized.  Guests are sent
-     * to the login page (and back again once they log in).  Everyone else is sent to their
-     * dashboard with a message.
+     * to the login page (and back again once they log in).  Everyone else is sent to
+     * the current program's summary page with a message.
      *
      * @param bool $allowed
      */
@@ -508,7 +508,8 @@ class SecurityService
             $url = 'index.php?option=com_users&view=login&return=' . urlencode(base64_encode(Uri::getInstance()->toString()));
         } else {
             $app->enqueueMessage(Text::_('COM_JSPORTS_NOT_AUTHORIZED_PAGE'), 'error');
-            $url = 'index.php?option=com_jsports&view=dashboard';
+            // With no programid, the program summary shows the current (most recent) program.
+            $url = 'index.php?option=com_jsports&view=programsummary';
         }
         
         // redirect() ends the request, so nothing after this call runs.
