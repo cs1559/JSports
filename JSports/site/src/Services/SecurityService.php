@@ -19,7 +19,8 @@ use Joomla\CMS\User\User;
 use FP4P\Component\JSports\Administrator\Table\GamesTable;
 use Joomla\CMS\Authentication\Authentication;
 use Joomla\CMS\Language\Text;
-use Joomla\CMS\Access\Exception\NotAllowed;
+use Joomla\CMS\Router\Route;
+use Joomla\CMS\Uri\Uri;
 
 class SecurityService
 {
@@ -488,15 +489,30 @@ class SecurityService
     }
     
     /**
-     * Stops an edit screen from being displayed (403) when the user isn't authorized.
+     * Stops an edit screen from being displayed when the user isn't authorized.  Guests are sent
+     * to the login page (and back again once they log in).  Everyone else is sent to their
+     * dashboard with a message.
      *
      * @param bool $allowed
-     * @throws NotAllowed
      */
     public static function requireAccess(bool $allowed) : void {
-        if (!$allowed) {
-            throw new NotAllowed(Text::_('COM_JSPORTS_NOT_AUTHORIZED'), 403);
+        
+        if ($allowed) {
+            return;
         }
+        
+        $app = Factory::getApplication();
+        
+        if (SecurityService::getUser()->guest) {
+            $app->enqueueMessage(Text::_('COM_JSPORTS_LOGIN_REQUIRED'), 'warning');
+            $url = 'index.php?option=com_users&view=login&return=' . urlencode(base64_encode(Uri::getInstance()->toString()));
+        } else {
+            $app->enqueueMessage(Text::_('COM_JSPORTS_NOT_AUTHORIZED_PAGE'), 'error');
+            $url = 'index.php?option=com_jsports&view=dashboard';
+        }
+        
+        // redirect() ends the request, so nothing after this call runs.
+        $app->redirect(Route::_($url, false));
     }    
     
     public static function authenticate(string $username, string $password): array
