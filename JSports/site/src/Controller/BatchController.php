@@ -21,7 +21,6 @@ use Joomla\CMS\Uri\Uri;
 use Joomla\CMS\Factory;
 use FP4P\Component\JSports\Site\Objects\Standings\StandingsEngine;
 use FP4P\Component\JSports\Site\Services\ProgramsService;
-use FP4P\Component\JSports\Site\Services\MailService;
 use FP4P\Component\JSports\Site\Services\LogService;
 
 
@@ -108,33 +107,4 @@ class BatchController extends BaseController
     }
     
     
-    /**
-     * Debug helper that sends a hardcoded test email to a fixed recipient list
-     * and echoes whether it succeeded.
-     *
-     * NOTE: recipients and content are hardcoded — this is intended for manual
-     * developer testing only and should not be exposed on a production route
-     * without further access control.
-     *
-     * @return  void
-     *
-     * @since   1.5
-     */
-    public function testEmail() : void {
-        $recipients = array();
-        $recipients[]='cs1559@sbcglobal.net';
-        $recipients[]='cjstrieter@gmail.com';
-        $subject = 'This is a test';
-        $body = '<strong>Hello World</strong><br/>This is a test email to multiple recipients';
-        $svc = new MailService();
-        $rc = $svc->sendMail($recipients, $subject, $body);
-        if ($rc) {
-            echo "email sent";
-        } else {
-            echo "email failed";
-        }
-        
-        
-        
-    }
 }

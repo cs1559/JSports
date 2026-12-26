@@ -91,7 +91,7 @@ $wa->useStyle('com_jsports.jsports.style');
 							</div>
                             <div class="controls">
                             <?php if ($this->item->hasAttachment) { ?>
-                                <a href="<?php echo $this->item->attachmentUrl;?>" target="_blank"><?php echo $this->item->attachment; ?></a>
+                                <a href="<?php echo $this->item->attachmentUrl;?>" target="_blank"><?php echo $this->escape($this->item->attachment); ?></a>
                             	<a href="<?php echo Route::_('index.php?option=com_jsports&task=bulletin.deleteAttachment&id=' . (int) $this->item->id); ?>">[Remove Attachment]</a>
                             	<?php } else {
                             	   echo "No attachments";

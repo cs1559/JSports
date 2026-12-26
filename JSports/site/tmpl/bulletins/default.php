@@ -113,7 +113,7 @@ $token = Session::getFormToken();
 					</td>
 
 					<td class="">
-						<?php echo $item->title; ?>
+						<?php echo $this->escape($item->title); ?>
 					</td>
 					
 					<td class="">

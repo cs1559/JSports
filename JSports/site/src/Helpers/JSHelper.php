@@ -179,7 +179,7 @@ final class JSHelper
         $params = ComponentHelper::getParams('com_jsports');
         $attachmentdir = $params->get('attachmentdir');
         
-        return Uri::root() . $attachmentdir . '/Bulletin-' . $key .'/' . $filename;
+        return Uri::root() . $attachmentdir . '/Bulletin-' . $key .'/' . rawurlencode($filename);
 
     }
     

@@ -54,18 +54,6 @@ class SecurityService
         $ownerid = isset($context['ownerid']) ? (int) $context['ownerid'] : null;
         $programid = isset($context['programid']) ? (int) $context['programid'] : (int) TeamService::getMostRecentProgramId($teamid);
         
-        // Check to see if FRONT END ADMINISTRATIN is enabled.  Prevent all
-        // users from editing items on the front end if disabled. League
-        // Administrators can still log into the backend and make necessary changes.
-        $params = ComponentHelper::getParams('com_jsports');
-        $frontendenabled = $params->get('frontend_admin');
-   
-        
-        // If front-end adminstration is turned off, return FASLE;
-        if (!$frontendenabled) {
-            return false;
-        }
-        
         // Get current user
         $user = SecurityService::getUser();
         
@@ -76,6 +64,12 @@ class SecurityService
         // If the user is a "super user" or "administrator" immediately grant them access
         if (SecurityService::isAdmin()) {
             return true;
+        }
+        
+        // If front-end administration is turned off, only league administrators (above) can
+        // edit on the front end.  Coaches (owners and staff admins) can't.
+        if (!SecurityService::frontEndAdminEnabled()) {
+            return false;
         }
         
         if (is_null($ownerid)) {
@@ -199,6 +193,11 @@ class SecurityService
             return true;
         }
         
+        // Coaches can't edit anything when front-end administration is turned off.
+        if (!SecurityService::frontEndAdminEnabled()) {
+            return false;
+        }
+        
         $teamAdmin = UserService::isTeamAdmin($teamid, $item->programid, $user->id);
         if (!$teamAdmin) {
             return false;
@@ -218,8 +217,8 @@ class SecurityService
     
     /**
      * This function will return a boolean if the frontend administration is
-     * Enabled or Disable.  If disabled, an authorized user will not be
-     * presented a menu of functions for managing a team profile.
+     * Enabled or Disable.  If disabled, coaches (team owners and staff admins) can't
+     * edit anything on the front end.  League administrators still can.
      *
      * @return boolean
      */
@@ -383,6 +382,11 @@ class SecurityService
             return true;
         }
         
+        // Coaches can't edit anything when front-end administration is turned off.
+        if (!SecurityService::frontEndAdminEnabled()) {
+            return false;
+        }
+        
         // If program/season is closed, no game scores can be posted.
         $pgm = ProgramsService::getItem($programid);
         if (empty($pgm->id) || $pgm->status == 'C') {
@@ -516,35 +520,6 @@ class SecurityService
         $app->redirect(Route::_($url, false));
     }    
     
-    public static function authenticate(string $username, string $password): array
-    {
-        $app = Factory::getApplication();
-        $authenticate = Authentication::getInstance();
-        
-        $credentials = [
-            'username' => $username,
-            'password' => $password,
-        ];
-        
-        $options = [
-            'action' => 'core.login.site',
-        ];
-        
-        $response = $authenticate->authenticate($credentials, $options);
-        
-        if ($response->status === Authentication::STATUS_SUCCESS) {
-            return [
-                'success' => true,
-                'message' => Text::_('JLIB_LOGIN_AUTHENTICATE'),
-                'user_id' => (int) $response->username, // note: see caveat below
-            ];
-        }
-        
-        return [
-            'success' => false,
-            'message' => $response->error_message ?: Text::_('JGLOBAL_AUTH_FAIL'),
-        ];
-    }
     
     
 }

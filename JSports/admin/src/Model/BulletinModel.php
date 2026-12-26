@@ -43,6 +43,9 @@ class BulletinModel extends AdminModel
         
         // Set username to whomever is editing/updating the bulletin
         $data['updatedby'] = $user->username;
+        
+        // The attachment name is only ever set by the upload below, never by the form.
+        unset($data['attachment']);
 
         $isNew = empty($data['id']) || (int) $data['id'] === 0;
         
@@ -76,13 +79,22 @@ class BulletinModel extends AdminModel
         $afile = $files['afile'] ?? null;
 
         if (!empty($afile['name']) && !empty($afile['tmp_name']) && $bulletinId > 0) {
+            $safeName = BulletinService::getSafeAttachmentName($afile);
+            
+            if ($safeName === null) {
+                $errmsg = "The attachment was not saved. Only images (JPG, PNG, GIF, WEBP) and PDF files are allowed.";
+                LogService::error("Bulletin {$bulletinId}: " . $errmsg);
+                $app->enqueueMessage($errmsg, 'error');
+                $this->uploadError = true;
+                return $result;
+            }
+            
             $filepath = JSHelper::getBulletinFilePath($bulletinId);
 
             if (!Folder::exists($filepath)) {
                 Folder::create($filepath);
             }
 
-            $safeName = File::makeSafe($afile['name']);
             $src      = $afile['tmp_name'];
             $dest     = $filepath . $safeName;
 
@@ -109,6 +121,8 @@ class BulletinModel extends AdminModel
         $item = parent::getItem($pk);
 
         if ($item) {
+            $item->content = BulletinService::cleanContent($item->content ?? '');
+            
             if (!empty($item->attachment)) {
                 $item->hasAttachment = true;
                 $item->attachmentUrl = JSHelper::getBulletinAttachmentURL($item->id, $item->attachment);

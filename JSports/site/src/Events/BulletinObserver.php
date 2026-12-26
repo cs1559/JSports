@@ -10,6 +10,7 @@ namespace FP4P\Component\JSports\Site\Events;
 use FP4P\Component\JSports\Site\Objects\BaseObserver;
 use FP4P\Component\JSports\Site\Services\TeamService;
 use FP4P\Component\JSports\Site\Services\MailService;
+use FP4P\Component\JSports\Site\Services\BulletinService;
 use Joomla\CMS\Component\ComponentHelper;
 
 class BulletinObserver extends BaseObserver
@@ -19,8 +20,7 @@ class BulletinObserver extends BaseObserver
         
         $params =       ComponentHelper::getParams('com_jsports');
         $data           = (object) $args['data'];
-        $adminemails    = $params->get('adminemail');
-        $multiadmins    = strpos(',', $adminemails);
+        $adminemails    = (string) $params->get('adminemail');
         $orgemail       = $params->get('orgemail');
         
         $sendemails     = $params->get('bulletinapprovalemail');
@@ -35,10 +35,10 @@ class BulletinObserver extends BaseObserver
 <strong>NOTE:  All bulletins that have been updated will no longer be visibile on the website UNTIL it has been approved.</strong>
 </p>
 <p>
-<strong>Title: </strong> " . $data->title . "<br/>
-<strong>Content: </strong><br/>" . $data->content . "
+<strong>Title: </strong> " . htmlspecialchars(BulletinService::cleanText($data->title)) . "<br/>
+<strong>Content: </strong><br/>" . BulletinService::cleanContent($data->content) . "
 <br/>
-<strong>Updated by:</strong>: " . $data->updatedby . "<br/>
+<strong>Updated by:</strong>: " . htmlspecialchars((string) $data->updatedby) . "<br/>
 </p>
 <p>
 SWIBL<br/>
@@ -47,11 +47,10 @@ Email: " . $orgemail . "<br/>
         
         $subject = "SWIBL - Bulletin Approval Required";
  
-        $adminrecipients = array();
-        if ($multiadmins) {
-            $adminrecipients = explode(',', $adminemails);
-        } else {
-            $adminrecipients = $adminemails;
+        // One address, or several separated by commas.
+        $adminrecipients = array_values(array_filter(array_map('trim', explode(',', $adminemails))));
+        if (!$adminrecipients) {
+            return true;
         }
         
         $svc = new MailService();

@@ -207,9 +207,10 @@ class BulletinController extends BaseController
         
         try {
             $item = (new BulletinService())->getItem($id);
+            $title = htmlspecialchars((string) $item->title);
             BulletinService::delete($id);
             
-            $app->enqueueMessage("Bulletin '{$item->title}' was successfully deleted", 'message');
+            $app->enqueueMessage("Bulletin '{$title}' was successfully deleted", 'message');
             $this->setRedirect(Route::_(self::REDIRECTBULLETINS_URL. (int) $item->teamid, false));
             return true;
             
@@ -341,13 +342,14 @@ class BulletinController extends BaseController
         
         try {
             $item = (new BulletinService())->getItem($id);
+            $title = htmlspecialchars((string) $item->title);
             
             if (BulletinService::bump($id)) {
-                $app->enqueueMessage("Bulletin '{$item->title}' was successfully bumped/updated", 'message');
+                $app->enqueueMessage("Bulletin '{$title}' was successfully bumped/updated", 'message');
                 $this->setRedirect(Route::_(self::REDIRECTBULLETINS_URL. (int) $item->teamid, false));
             return true;
             } else {
-                $app->enqueueMessage("Bump of  '{$item->title}' was NOT successful", 'message');
+                $app->enqueueMessage("Bump of  '{$title}' was NOT successful", 'message');
                 $this->setRedirect(Route::_(self::REDIRECTBULLETINS_URL. (int) $item->teamid, false));
             }
             

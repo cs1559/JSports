@@ -20,6 +20,7 @@ use Joomla\CMS\Layout\LayoutHelper;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Factory;
 use FP4P\Component\JSports\Site\Helpers\JSHelper;
+use FP4P\Component\JSports\Site\Services\BulletinService;
 use FP4P\Component\JSports\Site\Ads\AdsManager;
 
 $listOrder = $this->escape($this->state->get('list.ordering'));
@@ -90,7 +91,7 @@ $wa->useStyle('com_jsports.postings.style');
 			$bdate = (new DateTime($item->updatedate))->format('Y-m-d');
 			?>
 			<th scope="row"><?php echo $bdate; ?></th>
-			<td><?php echo strtoupper($item->title); ?>
+			<td><?php echo $this->escape(strtoupper($item->title)); ?>
 <a class="link-primary" style="color: red !important;"
    href="#details-<?php echo (int) $item->id; ?>"
    data-bs-toggle="collapse"
@@ -114,8 +115,8 @@ $wa->useStyle('com_jsports.postings.style');
         <tr class="collapse" id="details-<?php echo $item->id;?>">
             <td colspan="5">
               <div class="p-3 bg-light border rounded">
-                <h3><?php echo $item->title; ?></h3>
-           		<?php echo $item->content; ?>
+                <h3><?php echo $this->escape($item->title); ?></h3>
+           		<?php echo BulletinService::cleanContent($item->content); ?>
                 
               </div>
             </td>

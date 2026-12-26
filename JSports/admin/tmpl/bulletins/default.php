@@ -101,7 +101,7 @@ $user = UserService::getUser();
 						<?php echo JSHelper::translateYesNo($item->approved); ?>
 					</td>					
 					<td class="">
-						<?php echo substr($item->content,0,50); ?>
+						<?php echo $this->escape(mb_substr(html_entity_decode(strip_tags((string) $item->content)), 0, 50)); ?>
 					</td>
 					
 					<td class="">

@@ -15,6 +15,8 @@ use Joomla\Database\ParameterType;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Uri\Uri;
+use Joomla\CMS\Filter\InputFilter;
+use Joomla\Filesystem\File;
 use Joomla\Filesystem\Folder;
 use FP4P\Component\JSports\Site\Services\LogService;
 
@@ -27,6 +29,83 @@ use FP4P\Component\JSports\Site\Services\LogService;
  */
 class BulletinService
 {
+    /** Attachment types that can be uploaded, with the content type each file must really have. */
+    private const ATTACHMENT_TYPES = [
+        'jpg'  => 'image/jpeg',
+        'jpeg' => 'image/jpeg',
+        'png'  => 'image/png',
+        'gif'  => 'image/gif',
+        'webp' => 'image/webp',
+        'pdf'  => 'application/pdf',
+    ];
+
+    /**
+     * Cleans bulletin HTML.  Normal formatting, links and images are kept.  Scripts, event
+     * handlers (onclick, onerror, ...), embedded pages and form fields are removed.
+     *
+     * Used when a bulletin is saved and again when it is displayed, so bulletins that were
+     * saved before this check existed are also safe to show.
+     *
+     * @param string|null $html
+     * @return string
+     */
+    public static function cleanContent(?string $html) : string {
+        
+        // Blocked in addition to Joomla's own list (script, iframe, object, embed, style, ...).
+        $blocked = ['form', 'input', 'button', 'textarea', 'select', 'option', 'svg', 'math', 'template', 'noscript'];
+        
+        return trim((string) InputFilter::getInstance($blocked, [], 1, 1)->clean((string) $html, 'html'));
+    }
+    
+    /**
+     * Cleans a plain text value (title, location).  All HTML is removed.
+     *
+     * @param string|null $text
+     * @return string
+     */
+    public static function cleanText(?string $text) : string {
+        
+        // Only real tags are removed, so a title such as "Ages < 12" is kept as typed.
+        do {
+            $before = (string) $text;
+            $text   = preg_replace('~<[/!?a-z][^>]*>?~i', '', $before);
+        } while ($text !== null && $text !== $before);
+        
+        return trim((string) $text);
+    }
+    
+    /**
+     * Checks that an uploaded attachment is an image or a PDF, by its extension AND its content.
+     *
+     * @param array $file   One entry of the uploaded files array
+     * @return string|null  The file name to save it under, or NULL if the file isn't allowed
+     */
+    public static function getSafeAttachmentName(array $file) : ?string {
+        
+        $name = File::makeSafe((string) ($file['name'] ?? ''));
+        $ext  = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+        $src  = (string) ($file['tmp_name'] ?? '');
+        
+        if (!isset(self::ATTACHMENT_TYPES[$ext]) || !is_file($src)) {
+            return null;
+        }
+        
+        if ($ext === 'pdf') {
+            $type = file_get_contents($src, false, null, 0, 5) === '%PDF-' ? 'application/pdf' : '';
+        } else {
+            $info = @getimagesize($src);
+            $type = $info['mime'] ?? '';
+        }
+        
+        if ($type !== self::ATTACHMENT_TYPES[$ext]) {
+            return null;
+        }
+        
+        // Only one extension, so "flyer.php.pdf" becomes "flyer_php.pdf".
+        $base = str_replace('.', '_', pathinfo($name, PATHINFO_FILENAME));
+        
+        return ($base === '' ? 'attachment' : $base) . '.' . $ext;
+    }
 
     /**
      * This function returns a BulletinsTable instance bound to the current database connection.
