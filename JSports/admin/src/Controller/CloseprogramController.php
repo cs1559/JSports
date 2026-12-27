@@ -46,7 +46,7 @@ class CloseprogramController extends AdminController
         $this->checkToken() or jexit(Text::_('JINVALID_TOKEN'));
         
         $app = Factory::getApplication();
-        $programid     = $this->input->getInt("programid");
+        $programid     = $this->app->getInput()->getInt("programid");
             
         if ($programid <= 0) {
             $app->enqueueMessage('Invalid program id.', 'warning');

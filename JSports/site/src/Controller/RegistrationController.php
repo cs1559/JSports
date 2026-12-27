@@ -57,12 +57,12 @@ class RegistrationController extends BaseController
         $app            = $this->app;
         $user = UserService::getUser();
 
-        $registrationId = (int) $this->input->get('id');
+        $registrationId = (int) $this->app->getInput()->get('id');
         
         $params = ComponentHelper::getParams('com_jsports');
         $itemid = $params->get('itemid');
         
-        $formdata = new Input($this->input->get('jform','','array'));
+        $formdata = new Input($this->app->getInput()->get('jform','','array'));
           
         // Locate the program ID from the form from the calling page.
         $programid = $formdata->get('programid');
@@ -90,8 +90,8 @@ class RegistrationController extends BaseController
         
         //@TODO  Need to add check for the existence of the file.
         
-        $vName = $this->input->get('view', 'registration');
-        $this->input->set('view', $vName);
+        $vName = $this->app->getInput()->get('view', 'registration');
+        $this->app->getInput()->set('view', $vName);
         
         // Set the registration id to edit in the session.
         $app->setUserState('com_jsports.edit.registration.id', $registrationId);

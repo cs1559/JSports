@@ -66,7 +66,7 @@ class GameController extends FormController
      */
     public function delete() {
 
-        $this->checkToken($this->input->getMethod() == 'GET' ? 'get' : 'post');
+        $this->checkToken($this->app->getInput()->getMethod() == 'GET' ? 'get' : 'post');
         
         $logger = Myapp::getLogger();
         $app    = Factory::getApplication();
@@ -154,7 +154,7 @@ class GameController extends FormController
      */
     public function reset() {
         
-        $this->checkToken($this->input->getMethod() == 'GET' ? 'get' : 'post');
+        $this->checkToken($this->app->getInput()->getMethod() == 'GET' ? 'get' : 'post');
         
         $logger = Myapp::getLogger();
         $app = Factory::getApplication();
@@ -235,7 +235,7 @@ class GameController extends FormController
     {
                 
         // Check for request forgeries.
-        $this->checkToken($this->input->getMethod() == 'GET' ? 'get' : 'post');
+        $this->checkToken($this->app->getInput()->getMethod() == 'GET' ? 'get' : 'post');
         
         $app    = $this->app;
         $model  = $this->getModel('Game', 'Site');
@@ -377,9 +377,9 @@ class GameController extends FormController
     public function cancel($key = null) : void 
     {
         
-        $this->checkToken($this->input->getMethod() == 'GET' ? 'get' : 'post');
+        $this->checkToken($this->app->getInput()->getMethod() == 'GET' ? 'get' : 'post');
         
-        $input = $this->input;
+        $input = $this->app->getInput();
         $requestData = $input->get('jform', [], 'array'); // pulls from request (post/get)
         $teamid = (int) ($requestData['teamid'] ?? $input->getInt('teamid'));
         

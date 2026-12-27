@@ -44,7 +44,7 @@ class ProgramsetupController extends AdminController
             $input = $app->getInput();
             
             // Always use Joomla input filters
-            $data = $this->input->post->get('filter', array(), 'array');
+            $data = $this->app->getInput()->post->get('filter', array(), 'array');
 
             $programid   = $data['programid'];
             $assignments = $input->post->get('div-assignment', [], 'array'); // name must match your form field

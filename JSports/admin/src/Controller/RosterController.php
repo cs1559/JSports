@@ -27,7 +27,7 @@ class RosterController extends FormController
         $app = Factory::getApplication();
         $model = $this->getModel('Roster','Administrator');
         
-        $data = $this->input->post->get('filter', array(), 'array');
+        $data = $this->app->getInput()->post->get('filter', array(), 'array');
         
         $model->programid = $data['programid'];
         $model->teamid = $data['teamid'];

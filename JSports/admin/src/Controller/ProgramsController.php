@@ -115,7 +115,7 @@ class ProgramsController extends AdminController
     
     private function getSingleSelectedId(): int
     {
-        $ids = $this->input->post->get('cid', [], 'array');
+        $ids = $this->app->getInput()->post->get('cid', [], 'array');
         $ids = array_values(array_filter(array_map('intval', $ids)));
         
         if (count($ids) === 0) {

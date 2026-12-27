@@ -78,7 +78,7 @@ class RosterController extends FormController
      */
     public function delete() {
         
-        $this->checkToken($this->input->getMethod() == 'GET' ? 'get' : 'post');
+        $this->checkToken($this->app->getInput()->getMethod() == 'GET' ? 'get' : 'post');
         
         $app = Factory::getApplication();
         
@@ -150,7 +150,7 @@ class RosterController extends FormController
     {
                 
         // Check for request forgeries.
-        $this->checkToken($this->input->getMethod() == 'GET' ? 'get' : 'post');
+        $this->checkToken($this->app->getInput()->getMethod() == 'GET' ? 'get' : 'post');
 
         
         $app    = $this->app;
@@ -279,7 +279,7 @@ class RosterController extends FormController
     public function cancel($key = null)
     {
         // Check for request forgeries.
-        $this->checkToken($this->input->getMethod() == 'GET' ? 'get' : 'post');
+        $this->checkToken($this->app->getInput()->getMethod() == 'GET' ? 'get' : 'post');
         
         $app    = $this->app;
         // Get the user data.

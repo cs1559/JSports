@@ -60,7 +60,7 @@ class BulletinController extends BaseController
     public function save() : bool 
     {
         // Check for request forgeries.
-        $this->checkToken($this->input->getMethod() == 'GET' ? 'get' : 'post');
+        $this->checkToken($this->app->getInput()->getMethod() == 'GET' ? 'get' : 'post');
         
         $jsapp = Myapp::getInstance();
         
@@ -157,7 +157,7 @@ class BulletinController extends BaseController
      */
     public function delete() : bool {
         
-        $this->checkToken($this->input->getMethod() == 'GET' ? 'get' : 'post');
+        $this->checkToken($this->app->getInput()->getMethod() == 'GET' ? 'get' : 'post');
         
         $app   = $this->app;
         $input = $app->getInput();
@@ -238,7 +238,7 @@ class BulletinController extends BaseController
     public function deleteAttachment($key = null, $urlVar = null) {
 
         // Check for request forgeries.
-        $this->checkToken($this->input->getMethod() == 'GET' ? 'get' : 'post');
+        $this->checkToken($this->app->getInput()->getMethod() == 'GET' ? 'get' : 'post');
 
         $app   = $this->app;
         $user = UserService::getUser();
@@ -281,7 +281,7 @@ class BulletinController extends BaseController
     public function cancel() : void 
     {
         // Check for request forgeries.
-        $this->checkToken($this->input->getMethod() == 'GET' ? 'get' : 'post');
+        $this->checkToken($this->app->getInput()->getMethod() == 'GET' ? 'get' : 'post');
         $app    = $this->app;
         // Get the team id.
         $requestData = $app->getInput()->post->get('jform', [], 'array');
@@ -312,7 +312,7 @@ class BulletinController extends BaseController
      */
     public function bump() {
         
-        $this->checkToken($this->input->getMethod() == 'GET' ? 'get' : 'post');
+        $this->checkToken($this->app->getInput()->getMethod() == 'GET' ? 'get' : 'post');
         
         $app   = $this->app;
         $input = $app->getInput();

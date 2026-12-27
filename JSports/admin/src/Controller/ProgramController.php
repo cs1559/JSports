@@ -35,7 +35,7 @@ class ProgramController extends FormController
         $result = parent::save($key, $urlVar);
         
         if ($result) {
-            $data = $this->input->post->get('jform', array(), 'array');
+            $data = $this->app->getInput()->post->get('jform', array(), 'array');
             LogService::writeArray($data, 'PROGRAM');
         }
         
@@ -50,8 +50,8 @@ class ProgramController extends FormController
         
         $this->checkToken();
         
-        $data = $this->input->post->get('jform', [], 'array');
-        $programid = (int) ($this->input->getInt('id') ?: ($data['id'] ?? 0));
+        $data = $this->app->getInput()->post->get('jform', [], 'array');
+        $programid = (int) ($this->app->getInput()->getInt('id') ?: ($data['id'] ?? 0));
         
         $this->setRedirect(
             Route::_('index.php?option=com_jsports&view=programsetup&programid=' . $programid, false)
