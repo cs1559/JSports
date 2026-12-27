@@ -82,4 +82,9 @@
 
 	</administration>
 
+	<!-- Where installed sites look for new versions.  Keep this address working once it is released -->
+	<updateservers>
+		<server type="extension" priority="1" name="JSports Updates">https://raw.githubusercontent.com/cs1559/JSports/main/JSports/updates/com_jsports.xml</server>
+	</updateservers>
+
 </extension>
