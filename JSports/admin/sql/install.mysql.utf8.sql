@@ -267,7 +267,7 @@ CREATE TABLE IF NOT EXISTS `#__jsports_registrations` (
 	 `skilllevel` varchar(1) DEFAULT NULL,
 	 `requestedclass` varchar(8) DEFAULT NULL,
 	 `tosack` int(11) NOT NULL DEFAULT 0,
-	 `ipaddr` varchar(20) DEFAULT NULL,
+	 `ipaddr` varchar(45) DEFAULT NULL,
  PRIMARY KEY (`id`),
 	 KEY `divmap_season_idx` (`programid`,`divisionid`),
 	 KEY `divmap_season_idx2` (`programid`,`paid`),
