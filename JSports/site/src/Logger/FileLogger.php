@@ -76,7 +76,7 @@ class FileLogger extends Logger
         }
         
         ob_start ();
-        print_r($obj);
+        var_dump($obj);
         $content = ob_get_contents ();
         ob_end_clean ();
                

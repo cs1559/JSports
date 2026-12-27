@@ -6,7 +6,8 @@
  * @license     GNU/GPLv2 or later, see http://www.gnu.org/licenses/gpl-2.0.html
  *
  * JSports - updatestandings.php
- * This script is designed to be used in a cron job to refresh the standings page.
+ * This script is designed to be used in a cron job to refresh the standings page and 
+ * runs OUTSIDE of Joomla.
  *
  * NOTE:  This script is based on the code originally written by Christopher Mavros
  * ( Mavrosxristoforos.com ) and used in his NSPro Joomla extension.
@@ -21,7 +22,7 @@ function isCli(): bool
 function usage(): string
 {
     return "Usage:\n"
-        . "  php updatestandings.php --salt=YOUR_SALT [--site=https://swibl.org]\n";
+        . "  php updatestandings.php site=https://yourleague.org salt=YOUR_SALT\n";
 }
 
 parse_str(implode('&', array_slice($argv, 1)), $_GET);
@@ -31,7 +32,7 @@ $resultstring='';
 
 $site = rtrim($_GET['site'] ?? '', '/');
 
-$site = 'https://swibl.org';
+// $site = 'https://swibl.org';
 $bkey = md5('JSports Key For: ' . $site . $salt); 
 
 $url = $site.'/index.php?option=com_jsports&task=batch.updatestandings&validationid=' . $bkey;
@@ -45,8 +46,8 @@ $url = $site.'/index.php?option=com_jsports&task=batch.updatestandings&validatio
         curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_TIMEOUT, 15);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+//         curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
+//         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
     	curl_setopt($ch, CURLOPT_VERBOSE, false);
         $curl_response = curl_exec($ch);
         curl_close($ch);
