@@ -23,30 +23,4 @@
 
 	</fieldset>
 
-	<fieldset name="options" label="COM_JSPORTS_OPTIONS">
-
-		<field name="registrationenabled" type="radio"
-			label="COM_JSPORTS_REGISTRATIONOPEN" class="btn-group btn-group-yesno" default="0"
-			validate="options">
-			<option value="1">Yes</option>
-			<option value="0">No</option>
-		</field>
-			
-		<field name="rostersenabled" type="radio"
-			label="COM_JSPORTS_ROSTERSENABLED" class="btn-group btn-group-yesno" default="0"
-			validate="options">
-			<option value="1">Yes</option>
-			<option value="0">No</option>
-		</field>
-		
-		<field name="rosterslocked" type="radio"
-			label="COM_JSPORTS_ROSTERSLOCKED" class="btn-group btn-group-yesno" default="0"
-			validate="options">
-			<option value="1">Yes</option>
-			<option value="0">No</option>
-		</field>
-		
-		
-	</fieldset>
-
 </form>
