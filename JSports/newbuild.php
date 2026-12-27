@@ -13,9 +13,6 @@ $stagedXml = $staging . '/jsports.xml';
 
 $repoUrl = 'https://github.com/cs1559/JSports';
 
-// Folders that are never shipped (relative to the project root)
-$exclude = ['admin/cron'];
-
 function fail(string $message): void
 {
     fwrite(STDERR, "BUILD FAILED: {$message}\n");
@@ -27,21 +24,21 @@ function rrmdir(string $dir): void
     if (!is_dir($dir)) {
         return;
     }
-    
+
     foreach (scandir($dir) as $item) {
         if ($item === '.' || $item === '..') {
             continue;
         }
-        
+
         $path = $dir . DIRECTORY_SEPARATOR . $item;
-        
+
         if (is_dir($path)) {
             rrmdir($path);
         } else {
             unlink($path);
         }
     }
-    
+
     rmdir($dir);
 }
 
@@ -50,19 +47,22 @@ function copyDir(string $src, string $dst): void
     if (!is_dir($src)) {
         fail("Folder not found: {$src}");
     }
-    
+
     if (!is_dir($dst)) {
         mkdir($dst, 0777, true);
     }
-    
+
     foreach (scandir($src) as $file) {
-        if ($file === '.' || $file === '..') {
+//         if ($file === '.' || $file === '..') {
+//             continue;
+//         }
+// Skips . and .. plus hidden files such as .gitignore
+        if ($file[0] === '.') {
             continue;
         }
-        
         $srcFile = $src . DIRECTORY_SEPARATOR . $file;
         $dstFile = $dst . DIRECTORY_SEPARATOR . $file;
-        
+
         if (is_dir($srcFile)) {
             copyDir($srcFile, $dstFile);
         } elseif (!copy($srcFile, $dstFile)) {
@@ -130,10 +130,7 @@ copyRequiredFile($projectRoot . '/LICENSE.txt', $staging . '/LICENSE.txt');
 copyDir($projectRoot . '/admin', $staging . '/admin');
 copyDir($projectRoot . '/site', $staging . '/site');
 copyDir($projectRoot . '/media', $staging . '/media');
-
-foreach ($exclude as $folder) {
-    rrmdir($staging . '/' . $folder);
-}
+copyDir($projectRoot . '/examples', $staging . '/examples');
 
 $zipFile = $dist . '/' . $zipName;
 
@@ -149,7 +146,7 @@ if ($result !== true) {
 $files = new RecursiveIteratorIterator(
     new RecursiveDirectoryIterator($staging, FilesystemIterator::SKIP_DOTS),
     RecursiveIteratorIterator::LEAVES_ONLY
-    );
+);
 
 $stagingRealPath = realpath($staging);
 
@@ -157,14 +154,14 @@ foreach ($files as $file) {
     if ($file->isDir()) {
         continue;
     }
-    
+
     $filePath = $file->getRealPath();
-    
+
     $relativePath = substr($filePath, strlen($stagingRealPath) + 1);
-    
+
     // Critical for Joomla/Linux server installs
     $relativePath = str_replace('\\', '/', $relativePath);
-    
+
     $zip->addFile($filePath, $relativePath);
 }
 
