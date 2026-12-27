@@ -12,6 +12,7 @@ defined('_JEXEC') or die;
 
 use Joomla\CMS\MVC\Controller\FormController;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Uri\Uri;
 use FP4P\Component\JSports\Site\Services\SponsorService;
 
 
@@ -59,7 +60,7 @@ class SponsorassetController extends FormController
         // Let Joomla handle check-in, etc.
         parent::cancel($key);
         
-        if (!empty($return)) {
+        if (!empty($return) && Uri::isInternal(base64_decode($return))) {
             $this->setRedirect(\Joomla\CMS\Router\Route::_(base64_decode($return), false));
         }
         
@@ -84,7 +85,7 @@ class SponsorassetController extends FormController
 
                 $rc = SponsorService::deleteAsset($assetid);
                 
-                if (!empty($return)) {
+                if (!empty($return) && Uri::isInternal(base64_decode($return))) {
                     $this->setRedirect(\Joomla\CMS\Router\Route::_(base64_decode($return), false));
                 }
                 

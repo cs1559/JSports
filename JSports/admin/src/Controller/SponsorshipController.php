@@ -13,6 +13,7 @@ use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\MVC\Controller\FormController;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Uri\Uri;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 
@@ -29,7 +30,7 @@ class SponsorshipController extends FormController
         $return = $app->getInput()->getBase64('return');
                 
         parent::save($key, $urlVar);
-        if (!empty($return)) {
+        if (!empty($return) && Uri::isInternal(base64_decode($return))) {
             $this->setRedirect(\Joomla\CMS\Router\Route::_(base64_decode($return), false));
         }
         
@@ -59,7 +60,7 @@ class SponsorshipController extends FormController
         // Let Joomla handle check-in, etc.
         parent::cancel($key);
         
-        if (!empty($return)) {
+        if (!empty($return) && Uri::isInternal(base64_decode($return))) {
             $this->setRedirect(\Joomla\CMS\Router\Route::_(base64_decode($return), false));
         }
         
@@ -93,7 +94,7 @@ class SponsorshipController extends FormController
                 $db->setQuery($query);
                 $db->execute();
                 
-                if (!empty($return)) {
+                if (!empty($return) && Uri::isInternal(base64_decode($return))) {
                     $this->setRedirect(\Joomla\CMS\Router\Route::_(base64_decode($return), false));
                 }
                 
