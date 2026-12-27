@@ -7,6 +7,8 @@
  */
 namespace FP4P\Component\JSports\Site\Objects\Validators;
 
+defined('_JEXEC') or die;
+
 class ValidatorResponse
 {
     

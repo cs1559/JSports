@@ -6,6 +6,8 @@
  * @license     GNU/GPLv2 or later, see http://www.gnu.org/licenses/gpl-2.0.html
  */
 
+defined('_JEXEC') or die;
+
 // Load Web Asset Manager
 $wa = $this->document->getWebAssetManager();
 $wa->getRegistry()->addExtensionRegistryFile('com_jsports');

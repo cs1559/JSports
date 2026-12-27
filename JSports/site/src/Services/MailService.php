@@ -8,6 +8,8 @@
 
 namespace FP4P\Component\JSports\Site\Services;
 
+defined('_JEXEC') or die;
+
 use Joomla\CMS\Factory;
 use Joomla\CMS\Mail\Exception\MailDisabledException;
 use Joomla\CMS\Component\ComponentHelper;

@@ -7,6 +7,8 @@
  */
 namespace FP4P\Component\JSports\Site\Services;
 
+defined('_JEXEC') or die;
+
 /**
  * GameService - This is a service class that exposes certain functions that
  * various components within the applicaiton related to GAMES.

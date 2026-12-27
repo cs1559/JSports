@@ -8,6 +8,8 @@
 
 namespace FP4P\Component\JSports\Site\Objects;
 
+defined('_JEXEC') or die;
+
 use FP4P\Component\JSports\Site\Objects\ObserverIF;
 
 class BaseObserver implements ObserverIF

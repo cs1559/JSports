@@ -7,6 +7,8 @@
  */
 namespace FP4P\Component\JSports\Site\Objects;
 
+defined('_JEXEC') or die;
+
 interface ObserverIF
 {
         

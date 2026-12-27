@@ -9,6 +9,8 @@
 
 namespace FP4P\Component\JSports\Administrator\Helpers;
 
+defined('_JEXEC') or die;
+
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Filesystem\Folder;

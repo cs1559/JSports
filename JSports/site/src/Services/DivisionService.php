@@ -8,6 +8,8 @@
 
 namespace FP4P\Component\JSports\Site\Services;
 
+defined('_JEXEC') or die;
+
 /**
  * DivisionService - This is a service class that exposes certain functions that
  * various components within the applicaiton that can call statically.

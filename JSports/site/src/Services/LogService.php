@@ -8,6 +8,8 @@
 
 namespace FP4P\Component\JSports\Site\Services;
 
+defined('_JEXEC') or die;
+
 /**
  * The LogService class is a "helper" class that encapsulates the logging functions. The
  * intention is to simplify both site/admin classes to write a log record if desired.

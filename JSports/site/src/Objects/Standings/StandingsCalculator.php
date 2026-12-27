@@ -11,6 +11,8 @@ declare(strict_types=1);
 
 namespace FP4P\Component\JSports\Site\Objects\Standings;
 
+defined('_JEXEC') or die;
+
 /**
  * Youth Baseball League Standings Calculator
  *

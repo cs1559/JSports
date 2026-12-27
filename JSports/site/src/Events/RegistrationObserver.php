@@ -7,6 +7,8 @@
  */
 namespace FP4P\Component\JSports\Site\Events;
 
+defined('_JEXEC') or die;
+
 use FP4P\Component\JSports\Site\Helpers\JSHelper;
 use FP4P\Component\JSports\Site\Objects\Application;
 use FP4P\Component\JSports\Site\Objects\BaseObserver;

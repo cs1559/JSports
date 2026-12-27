@@ -7,6 +7,8 @@
  */
 namespace FP4P\Component\JSports\Site\Ads;
 
+defined('_JEXEC') or die;
+
 use FP4P\Component\JSports\Site\Helpers\SponsorHelper;
 use Joomla\CMS\Layout\LayoutHelper;
 

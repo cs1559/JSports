@@ -8,6 +8,8 @@
 
 namespace FP4P\Component\JSports\Site\Events;
 
+defined('_JEXEC') or die;
+
 use FP4P\Component\JSports\Site\Objects\Observable;
 use FP4P\Component\JSports\Site\Events\GameObserver;
 use FP4P\Component\JSports\Site\Events\TeamObserver;

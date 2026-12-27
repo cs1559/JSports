@@ -7,6 +7,8 @@
  */
 namespace FP4P\Component\JSports\Site\Logger;
 
+defined('_JEXEC') or die;
+
 use FP4P\Component\JSports\Site\Services\UserService;
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseInterface;

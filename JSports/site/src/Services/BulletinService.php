@@ -8,6 +8,8 @@
 
 namespace FP4P\Component\JSports\Site\Services;
 
+defined('_JEXEC') or die;
+
 
 use FP4P\Component\JSports\Administrator\Table\BulletinsTable;
 use Joomla\Database\DatabaseInterface;

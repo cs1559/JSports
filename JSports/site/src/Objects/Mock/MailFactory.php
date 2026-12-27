@@ -7,6 +7,8 @@
  */
 namespace FP4P\Component\JSports\Site\Objects\Mock;
 
+defined('_JEXEC') or die;
+
 use Joomla\CMS\Mail\MailerFactoryInterface;
 use Joomla\CMS\Mail\MailerInterface;
 use Joomla\Registry\Registry;

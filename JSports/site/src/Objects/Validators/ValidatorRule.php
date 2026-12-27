@@ -7,6 +7,8 @@
  */
 namespace site\src\Objects\Validators;
 
+defined('_JEXEC') or die;
+
 class ValidatorRule
 {
 }

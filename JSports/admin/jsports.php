@@ -7,4 +7,6 @@
  * @license     GNU/GPLv2 or later, see http://www.gnu.org/licenses/gpl-2.0.html
  */
 
+defined('_JEXEC') or die;
+
 ?>

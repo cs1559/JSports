@@ -9,6 +9,8 @@
 
 namespace FP4P\Component\JSports\Site\Services;
 
+defined('_JEXEC') or die;
+
 use FP4P\Component\JSports\Administrator\Table\ProgramsTable;
 use Joomla\Database\DatabaseInterface;
 use Joomla\CMS\Factory;

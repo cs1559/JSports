@@ -9,6 +9,8 @@
 
 namespace FP4P\Component\JSports\Administrator\Helpers;
 
+defined('_JEXEC') or die;
+
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Component\ComponentHelper;

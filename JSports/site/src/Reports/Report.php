@@ -7,6 +7,8 @@
  */
 namespace FP4P\Component\JSports\Site\Reports;
 
+defined('_JEXEC') or die;
+
 interface Report
 {
     public function getData();

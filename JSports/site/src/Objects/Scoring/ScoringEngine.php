@@ -7,6 +7,8 @@
  */
 namespace FP4P\Component\JSports\Site\Objects\Scoring;
 
+defined('_JEXEC') or die;
+
 use FP4P\Component\JSports\Administrator\Table\GamesTable;
 
 class ScoringEngine 

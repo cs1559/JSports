@@ -7,6 +7,8 @@
  */
 namespace FP4P\Component\JSports\Site\Campaigns;
 
+defined('_JEXEC') or die;
+
 class CampaignFactory
 {
     public static function createCampaign(object $data) {

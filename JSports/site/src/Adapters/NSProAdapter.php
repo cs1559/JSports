@@ -7,6 +7,8 @@
  */
 namespace FP4P\Component\JSports\Site\Adapters;
 
+defined('_JEXEC') or die;
+
 require_once(JPATH_ADMINISTRATOR.'/components/com_nspro/lib.php');
 
 use Joomla\CMS\Factory;

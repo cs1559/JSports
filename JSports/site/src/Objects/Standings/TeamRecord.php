@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace FP4P\Component\JSports\Site\Objects\Standings;
 
+defined('_JEXEC') or die;
+
 /**
  * Aggregated season record for a single team, keyed by team ID.
  */

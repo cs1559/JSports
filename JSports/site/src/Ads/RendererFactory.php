@@ -7,6 +7,8 @@
  */
 namespace FP4P\Component\JSports\Site\Ads;
 
+defined('_JEXEC') or die;
+
 class RendererFactory
 {
     public static function create(Ad $ad): RendererInterface

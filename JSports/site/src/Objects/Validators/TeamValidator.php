@@ -6,6 +6,8 @@
  * @license     GNU/GPLv2 or later, see http://www.gnu.org/licenses/gpl-2.0.html
  */
 namespace FP4P\Component\JSports\Site\Objects\Validators;
+
+defined('_JEXEC') or die;
 use FP4P\Component\JSports\Site\Services\TeamService;
 use FP4P\Component\JSports\Site\Objects\Validators\EmailValidator;
 use FP4P\Component\JSports\Site\Objects\Validators\ValidatorResponse;

@@ -8,6 +8,8 @@
 
 namespace FP4P\Component\JSports\Site\Services;
 
+defined('_JEXEC') or die;
+
 
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;

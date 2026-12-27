@@ -7,6 +7,8 @@
  */
 namespace FP4P\Component\JSports\Site\Logger;
 
+defined('_JEXEC') or die;
+
 abstract class Logger 
 {
     

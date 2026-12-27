@@ -8,6 +8,8 @@
 
 namespace FP4P\Component\JSports\Site\Reports;
 
+defined('_JEXEC') or die;
+
 use FP4P\Component\JSports\Site\Helpers\DateHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Layout\LayoutHelper;

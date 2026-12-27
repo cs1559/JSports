@@ -10,6 +10,8 @@ declare(strict_types=1);
 
 namespace FP4P\Component\JSports\Site\Objects\Standings;
 
+defined('_JEXEC') or die;
+
 /**
  * A single completed game between two teams, identified by team ID
  * (not name), since display names are not guaranteed to be unique.

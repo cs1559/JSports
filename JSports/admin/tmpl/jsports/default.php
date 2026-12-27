@@ -7,6 +7,8 @@
  * @todo        Need to see if this is needed.
  */
 
+defined('_JEXEC') or die;
+
 ?>
 <input type="hidden" name="task" value=""/>
 <input type="hidden" name="boxchecked" value="0"/>

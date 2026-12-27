@@ -7,6 +7,8 @@
  */
 namespace FP4P\Component\JSports\Site\Objects;
 
+defined('_JEXEC') or die;
+
 use FP4P\Component\JSports\Site\Events\EventDispatcher;
 use FP4P\Component\JSports\Site\Logger\DatabaseLogger;
 use Joomla\CMS\Component\ComponentHelper;

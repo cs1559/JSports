@@ -7,6 +7,8 @@
  */
 namespace FP4P\Component\JSports\Site\Objects\Validators;
 
+defined('_JEXEC') or die;
+
 use Joomla\CMS\Factory;
 
 class Validator
