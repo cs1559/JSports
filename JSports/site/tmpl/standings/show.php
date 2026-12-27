@@ -86,7 +86,8 @@ $topLink  = '<div class="standings-section-footer">'
 						Text::_('COM_JSPORTS_STANDINGS_RANKNOTE_H2H_RS'),
 						Text::_('COM_JSPORTS_STANDINGS_RANKNOTE_RA'),
 					];
-					$rankOutro    = Text::_('COM_JSPORTS_STANDINGS_RANKNOTE_H2H_RESTART');
+// 					$rankOutro    = Text::_('COM_JSPORTS_STANDINGS_RANKNOTE_H2H_RESTART');
+                    $rankOutro = "";
 					break;
 				case 'WINPCT':
 					$rankIntro    = Text::_('COM_JSPORTS_STANDINGS_RANKNOTE_WINPCT');
