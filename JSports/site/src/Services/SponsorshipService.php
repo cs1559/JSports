@@ -39,27 +39,27 @@ class SponsorshipService
     }
     
     
-    public static function incrementImpressions($sid) : void {
+    public static function incrementImpressions($ssid) : void {
         
         $db    = Factory::getContainer()->get(DatabaseInterface::class);
         $query = $db->getQuery(true)
         ->update($db->quoteName('#__jsports_sponsorships'))
         ->set($db->quoteName('impressions') . ' = ' . $db->quoteName('impressions') . ' + 1')
         ->where($db->quoteName('id') . ' = :sid')
-        ->bind(':sid', $sid, ParameterType::INTEGER);
+        ->bind(':sid', $ssid, ParameterType::INTEGER);
         
         $db->setQuery($query)->execute();
     }
     
   
-    public static function click($sid) : void {
+    public static function click($ssid) : void {
         
         $db    = Factory::getContainer()->get(DatabaseInterface::class);
         $query = $db->getQuery(true)
         ->update($db->quoteName('#__jsports_sponsorships'))
         ->set($db->quoteName('clicks') . ' = ' . $db->quoteName('clicks') . ' + 1')
         ->where($db->quoteName('id') . ' = :sid')
-        ->bind(':sid', $sid, ParameterType::INTEGER);
+        ->bind(':sid', $ssid, ParameterType::INTEGER);
         
         $db->setQuery($query)->execute();
     }
