@@ -126,7 +126,8 @@ class AjaxController extends BaseController
     {
         $app = Factory::getApplication();
         
-        $sponsorid = $app->input->getInt('sponsorid', 0);
+//         $sponsorid = $app->input->getInt('sponsorid', 0);
+        $sponsorid = $app->getInput()->getInt('sponsorid', 0);
         
         $sponsorships = SponsorService::getSponsorships($sponsorid);       
         
@@ -149,8 +150,7 @@ class AjaxController extends BaseController
         
         $app = Factory::getApplication();
         
-        $programid = $app->input->getInt('programid', 0);
-        
+        $programid = $app->getInput()->getInt('programid', 0);
         $teams = TeamService::getTeamsByProgram($programid, true);
         
         $options = "<option value=\"\">-- Select Team --</option>";

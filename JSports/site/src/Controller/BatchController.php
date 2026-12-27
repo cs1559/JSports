@@ -63,7 +63,8 @@ class BatchController extends BaseController
         $output->content = "";
         
         $input = Factory::getApplication()->input;
-        $site = 'https://swibl.org';
+        //$site = 'https://swibl.org';
+        $site = rtrim(Uri::root(), '/');
         $content = '';
         
         $cron_key = md5('JSports Key For: ' . $site . $salt);
