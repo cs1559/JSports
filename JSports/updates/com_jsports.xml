@@ -22,7 +22,7 @@
 		</tags>
 		<maintainer>Chris Strieter</maintainer>
 		<maintainerurl>https://www.swibl.org</maintainerurl>
-		<targetplatform name="joomla" version="[456]\..*"/>
+		<targetplatform name="joomla" version="[56]\..*"/>
 		<php_minimum>8.1</php_minimum>
 	</update>
 </updates>
