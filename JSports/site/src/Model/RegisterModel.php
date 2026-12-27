@@ -82,15 +82,15 @@ class RegisterModel extends FormModel
             $errors = [];
             
             if (empty($data['username'])) {
-                $errors[] = Text::_('Username is required for returning teams.');
+                $errors[] = Text::_('COM_JSPORTS_RETURNINGTEAM_USERNAME_REQUIRED');
             }
             
             if (empty($data['password'])) {
-                $errors[] = Text::_('Password is required for returning teams.');
+                $errors[] = Text::_('COM_JSPORTS_RETURNINGTEAM_PASSWORD_REQUIRED');
             }
             
             if (empty($data['teamid'])) {
-                $errors[] = Text::_('Team is required for returning teams.');
+                $errors[] = Text::_('COM_JSPORTS_RETURNINGTEAM_TEAM_REQUIRED');
             }
             
             if (!empty($errors)) {

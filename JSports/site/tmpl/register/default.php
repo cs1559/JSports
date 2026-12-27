@@ -114,7 +114,7 @@ that team.
     <div class="controls">
         <button type="submit" class="btn btn-primary validate" name="task" value="registration.edit">
             <span class="icon-check" aria-hidden="true"></span>
-            <?php echo Text::_('Continue'); ?>
+            <?php echo Text::_('COM_JSPORTS_CONTINUE'); ?>
         </button>
         <button type="submit" class="btn btn-danger" name="task" value="register.cancel" formnovalidate>
             <span class="icon-times" aria-hidden="true"></span>

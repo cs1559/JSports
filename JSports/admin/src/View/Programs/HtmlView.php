@@ -87,7 +87,7 @@ class HtmlView extends BaseHtmlView
         
         $toolbar = $this->getDocument()->getToolbar();
 
-        ToolbarHelper::title(Text::_('Sports Managment - Programs'));
+        ToolbarHelper::title(Text::_('COM_JSPORTS_PROGRAMS_PAGE_TITLE'));
                
         $canDo = ContentHelper::getActions('com_jsports');       
         

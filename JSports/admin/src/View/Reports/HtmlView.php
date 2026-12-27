@@ -49,7 +49,7 @@ class HtmlView extends BaseHtmlView
         
         $toolbar = $this->getDocument()->getToolbar();
         
-        ToolbarHelper::title(Text::_('Sports Managment - Reports'));
+        ToolbarHelper::title(Text::_('COM_JSPORTS_REPORTS_PAGE_TITLE'));
         
         $toolbar->standardButton('dashboard')
         ->icon('fa fa-home')

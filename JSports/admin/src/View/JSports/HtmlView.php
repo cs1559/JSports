@@ -38,8 +38,7 @@ class HtmlView extends BaseHtmlView
     
     protected function addToolBar()
     {
-        ToolbarHelper::title(Text::_('JSports'));
-        ToolbarHelper::title(Text::_('Add'));
+        ToolbarHelper::title(Text::_('COM_JSPORTS'));
         
     }
 }

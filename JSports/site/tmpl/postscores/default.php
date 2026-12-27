@@ -46,7 +46,7 @@ $document->setTitle(Text::_('COM_JSPORTS_POSTSCORES_PAGE_TITLE'));
 	<?php if ($this->program->status == 'C') { ?>
 		<div class="alert alert-info">
 			<span class="fa fa-info-circle" aria-hidden="true"></span><span class="sr-only"><?php echo Text::_('INFO'); ?></span>
-			<?php echo Text::_('Scores can no longer be posted - Program is closed'); ?>
+			<?php echo Text::_('COM_JSPORTS_POSTSCORES_PROGRAM_CLOSED'); ?>
 		</div>
 
 	<?php } ?>

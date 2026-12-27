@@ -65,7 +65,7 @@ $user = UserService::getUser();
 					
 					<th scope="col" class="w-5 d-none d-md-table-cell">
 						<?php
-	                       echo Text::_('ID');
+	                       echo Text::_('JGRID_HEADING_ID');
 	                   ?>
 					</th>
 				</tr>

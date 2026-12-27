@@ -84,7 +84,7 @@
  			<option value="a.divisionname ASC">COM_JSPORTS_DIVISIONNAME_ASC</option>  
 	  		<option value="a.divisionname DESC">COM_JSPORTS_DIVISIONNAME_DSC</option>
 		 	<option value="a.city ASC">COM_JSPORTS_CITY_ASC</option>  
-	  		<option value="a.city DESC">COM_JSPORTS__DSC</option> 
+	  		<option value="a.city DESC">COM_JSPORTS_CITY_DESC</option> 
 	  		 
 		</field>
 
