@@ -21,7 +21,7 @@ HTMLHelper::_('bootstrap.tooltip', '.hasTooltip');
 HTMLHelper::_('behavior.formvalidator');
 HTMLHelper::_('behavior.keepalive');
 
-$input = Factory::getApplication()->input;
+$input = Factory::getApplication()->getInput();
 
 $regid = $input->get('id',0);
 

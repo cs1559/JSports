@@ -46,7 +46,7 @@ class ProgramsetupModel extends ListModel
 			);
 		}
 		$app = Factory::getApplication();
-		$programid = $app->input->get('programid', 0, 'int');
+		$programid = $app->getInput()->get('programid', 0, 'int');
 		$this->programid = $programid;
 		parent::__construct($config);
 	}
@@ -68,7 +68,7 @@ class ProgramsetupModel extends ListModel
 	    
 	    $app = Factory::getApplication();
 	    
-	    $programid = $app->input->get('programid', 0, 'int');
+	    $programid = $app->getInput()->get('programid', 0, 'int');
 	    if (empty($programid)) {
 	       $programid = $app->getUserState('com_jsports.programid');
 	    }
@@ -137,7 +137,7 @@ class ProgramsetupModel extends ListModel
 	{
 	    
 	    $app = Factory::getApplication();
-	    $programid = $app->input->get('programid', 0, 'int');
+	    $programid = $app->getInput()->get('programid', 0, 'int');
 	    
 	    // Create a new query object.
 	    $db    = $this->getDatabase();

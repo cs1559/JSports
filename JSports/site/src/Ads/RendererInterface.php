@@ -11,6 +11,6 @@ defined('_JEXEC') or die;
 
 interface RendererInterface
 {
-    public function render(Ad $ad, string $position = null);
+    public function render(Ad $ad, ?string $position = null);
 }
 

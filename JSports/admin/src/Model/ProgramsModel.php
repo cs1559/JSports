@@ -63,7 +63,7 @@ class ProgramsModel extends ListModel
 	    
 	    $app = Factory::getApplication();
 	    
-	    $programid = $app->input->get('programid', 0, 'int');
+	    $programid = $app->getInput()->get('programid', 0, 'int');
 	    if (empty($id)) {
 	       $programid = $app->getUserState('com_jsports.programid');
 	    }

@@ -57,8 +57,8 @@ class BadgesModel extends ListModel
 	    
 	    $app = Factory::getApplication();
 	    
-	    $programid = $app->input->get('programid', 0, 'int');
-	    $teamid = $app->input->get('teamid', 0, 'int');
+	    $programid = $app->getInput()->get('programid', 0, 'int');
+	    $teamid = $app->getInput()->get('teamid', 0, 'int');
 	    
 		$search = $this->getUserStateFromRequest($this->context . '.filter.search', 'filter_search');
 		$this->setState('filter.search', $search);

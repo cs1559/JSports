@@ -22,7 +22,7 @@ class MailService
     
     protected $mailer;
     
-    public function __construct(MailerInterface $mailer = null) {
+    public function __construct(?MailerInterface $mailer = null) {
         
         if (is_null($mailer)) {
             $this->mailer = Factory::getContainer()
@@ -58,8 +58,8 @@ class MailService
         string $subject,
         $body,
         $mode = false,
-        string|array $cc = null,
-        string|array $bcc = null,
+        string|array|null $cc = null,
+        string|array|null $bcc = null,
         $attachment = null,
         $replyTo = null,
         $replyToName = null

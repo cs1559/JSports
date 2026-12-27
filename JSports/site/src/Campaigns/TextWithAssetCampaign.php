@@ -37,7 +37,7 @@ class TextWithAssetCampaign extends Campaign
     /**
      * @return string
      */
-    private function getAssetUrl()
+    public function getAssetUrl()
     {
         
         $asset = CampaignService::getAsset($this->sponsorid, $this->assetid);

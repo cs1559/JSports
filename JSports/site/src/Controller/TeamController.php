@@ -83,7 +83,7 @@ class TeamController extends BaseController
         // Check for request forgeries.
         $this->checkToken();
         
-        $input = Factory::getApplication()->input;
+        $input = Factory::getApplication()->getInput();
         
         $app    = $this->app;
         

@@ -60,7 +60,7 @@ class TeamsModel extends ListModel
 	    
 	    $app = Factory::getApplication();
 	    
-	    $ownerid = $app->input->get('ownerid', 0, 'int');
+	    $ownerid = $app->getInput()->get('ownerid', 0, 'int');
 	    if (empty($id)) {
 	       $ownerid = $app->getUserState('com_jsports.ownerid');
 	    }

@@ -83,7 +83,7 @@ class RosterController extends FormController
         $app = Factory::getApplication();
         
         $redirecturl = "";
-        $input = Factory::getApplication()->input;
+        $input = Factory::getApplication()->getInput();
         $id     = $input->getInt("id");
         
         /* Code to prevent further action if user is NOT logged in */

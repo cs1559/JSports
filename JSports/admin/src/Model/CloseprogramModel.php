@@ -23,7 +23,7 @@ class CloseprogramModel extends BaseModel
    
     public function getItem(){
         
-        $input = Factory::getApplication()->input;
+        $input = Factory::getApplication()->getInput();
         $id     = $input->getInt("id");
         
         $svc = new ProgramsService();

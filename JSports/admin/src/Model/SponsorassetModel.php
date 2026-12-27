@@ -52,7 +52,7 @@ class SponsorassetModel extends AdminModel
         $isNew = empty($id);
 
         if ($isNew) {
-            $sponsorid = (int) $app->input->getInt('sponsorid', (int) $app->getUserState('com_jsports.edit.sponsorasset.sponsorid', 0));
+            $sponsorid = (int) $app->getInput()->getInt('sponsorid', (int) $app->getUserState('com_jsports.edit.sponsorasset.sponsorid', 0));
 
             if (is_array($data)) {
                 $data['sponsorid'] = $data['sponsorid'] ?? $sponsorid;
@@ -106,7 +106,7 @@ class SponsorassetModel extends AdminModel
         if (! empty($afile['name']) && ! empty($afile['tmp_name']) && $sponsorid > 0) {
             $filepath = SponsorHelper::getAssetFolder($sponsorid);
 
-            if (! Folder::exists($filepath)) {
+            if (! is_dir($filepath)) {
                 Folder::create($filepath);
             }
 

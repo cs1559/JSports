@@ -116,7 +116,7 @@ class BulletinModel extends FormModel
             
             $filepath = JSHelper::getBulletinFilePath($bulletinId);
             
-            if (!Folder::exists($filepath)) {
+            if (!is_dir($filepath)) {
                 Folder::create($filepath);
             }
             
@@ -167,12 +167,12 @@ class BulletinModel extends FormModel
     $pk = $pk ?: (int) $this->getState('item.id');           // or bulletin.id if you prefer
 
     if (!$pk) {
-        $pk = Factory::getApplication()->input->getInt('id');
+        $pk = Factory::getApplication()->getInput()->getInt('id');
     }
 
 
     $teamid = (int) $this->getState('bulletin.teamid')
-        ?: Factory::getApplication()->input->getInt('teamid');
+        ?: Factory::getApplication()->getInput()->getInt('teamid');
 
 
     $svc  = new BulletinService();

@@ -72,7 +72,7 @@ class HtmlView extends BaseHtmlView
         $this->filterForm    = $model->getFilterForm();
         $this->activeFilters = $model->getActiveFilters();
        
-        $input = Factory::getApplication()->input;
+        $input = Factory::getApplication()->getInput();
         $this->programid = $input->get('programid');
 
         $defaults = array(

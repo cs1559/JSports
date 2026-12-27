@@ -62,7 +62,7 @@ class BatchController extends BaseController
         $output->datetime = date('l jS \of F Y h:i:s A');
         $output->content = "";
         
-        $input = Factory::getApplication()->input;
+        $input = Factory::getApplication()->getInput();
         //$site = 'https://swibl.org';
         $site = rtrim(Uri::root(), '/');
         $content = '';

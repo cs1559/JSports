@@ -127,7 +127,7 @@ class TeamModel extends FormModel
      * @return \FP4P\Component\JSports\Administrator\Table\TeamsTable
      */
     public function getData(){
-        $input = Factory::getApplication()->input;
+        $input = Factory::getApplication()->getInput();
         $data   = $input->post->get('jform', [], 'array');
         $teamid = (int) ($data['teamid'] ?? 0);
         
@@ -201,7 +201,7 @@ class TeamModel extends FormModel
      */
     public function getItem() : ?TeamsTable {
 
-        $input = Factory::getApplication()->input;
+        $input = Factory::getApplication()->getInput();
         $id     = $input->getInt("id");
         
         $svc = new TeamService();

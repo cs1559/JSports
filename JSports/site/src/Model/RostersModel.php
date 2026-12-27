@@ -63,7 +63,7 @@ class RostersModel extends ListModel
 	protected function getListQuery()
 	{
 	    
-	    $input = Factory::getApplication()->input;
+	    $input = Factory::getApplication()->getInput();
 	    $id ??= (int) $this->getState('rosters.teamid', 0);
 	    
 	    $svc = new TeamService();

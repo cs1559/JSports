@@ -49,7 +49,7 @@ class DisplayController extends BaseController
         $app = Factory::getApplication();
         
         // What view is being requested?
-        $view = $app->input->getCmd('view', $this->default_view);
+        $view = $app->getInput()->getCmd('view', $this->default_view);
 
         if ($view === 'bulletins') {
             if (! SecurityService::canManageBulletins()) {

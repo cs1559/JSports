@@ -131,7 +131,7 @@ class SponsorModel extends AdminModel
         if (!empty($afile['name']) && !empty($afile['tmp_name']) && $sponsorid > 0) {
             $filepath = SponsorHelper::getLogoFolder($sponsorid);
             
-            if (!Folder::exists($filepath)) {
+            if (!is_dir($filepath)) {
                 Folder::create($filepath);
             }
             

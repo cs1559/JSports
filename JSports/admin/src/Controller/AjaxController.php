@@ -52,7 +52,7 @@ class AjaxController extends BaseController
      */
     public function buildDivisionList() : void {
 
-        $input = Factory::getApplication()->input;
+        $input = Factory::getApplication()->getInput();
         $programid = $input->getInt('programid');
         
         $divisions = DivisionService::getDivisionList($programid);
@@ -76,7 +76,7 @@ class AjaxController extends BaseController
      */
     public function buildTeamList() : void {
         
-        $input = Factory::getApplication()->input;
+        $input = Factory::getApplication()->getInput();
         $programid  = $input->getInt('programid');
         $divisionid = $input->getInt('divisionid');
         
@@ -104,7 +104,7 @@ class AjaxController extends BaseController
      */
     public function buildGroupList() : void {
         
-        $input = Factory::getApplication()->input;
+        $input = Factory::getApplication()->getInput();
         $programid = $input->getInt('programid');
         
         $groups = ProgramsService::getProgramGroups($programid);
@@ -126,7 +126,7 @@ class AjaxController extends BaseController
     {
         $app = Factory::getApplication();
         
-        $sponsorid = $app->input->getInt('sponsorid', 0);
+        $sponsorid = $app->getInput()->getInt('sponsorid', 0);
         
         $sponsorships = SponsorService::getSponsorships($sponsorid);       
         
@@ -148,7 +148,7 @@ class AjaxController extends BaseController
     {
         $app = Factory::getApplication();
         
-        $sponsorid = $app->input->getInt('sponsorid', 0);
+        $sponsorid = $app->getInput()->getInt('sponsorid', 0);
         
         $assets = SponsorService::getAssets($sponsorid);
         
@@ -172,7 +172,7 @@ class AjaxController extends BaseController
         echo "hello world";
         exit;
         
-        $programid = $app->input->getInt('programid', 0);
+        $programid = $app->getInput()->getInt('programid', 0);
         
         $teams = TeamService::getTeamsByProgram($programid);
         
@@ -193,7 +193,7 @@ class AjaxController extends BaseController
         
         $app = Factory::getApplication();
         
-        $programid = $app->input->getInt('programid', 0);
+        $programid = $app->getInput()->getInt('programid', 0);
         
         $teams = TeamService::getTeamsByProgram($programid, true);
         

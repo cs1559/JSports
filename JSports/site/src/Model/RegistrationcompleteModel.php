@@ -45,7 +45,7 @@ class RegistrationcompleteModel extends FormModel
    
     public function getItem(?int $id = null) : ?RegistrationsTable {
         
-        $id = Factory::getApplication()->input->getInt('id', 0);
+        $id = Factory::getApplication()->getInput()->getInt('id', 0);
         
         $svc = new RegistrationService();
         $item = $svc->getItem($id);

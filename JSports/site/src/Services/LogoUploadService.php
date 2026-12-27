@@ -40,7 +40,7 @@ class LogoUploadService
         }
 
         // Ensure destination directory
-        if (!Folder::exists($destDir)) {
+        if (!is_dir($destDir)) {
             if (!Folder::create($destDir)) {
                 return ['success' => false, 'error' => 'Unable to create destination directory.'];
             }

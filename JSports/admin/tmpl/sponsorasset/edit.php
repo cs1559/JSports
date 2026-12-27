@@ -73,7 +73,7 @@ $app = \Joomla\CMS\Factory::getApplication();
 
 		<?php echo HTMLHelper::_('uitab.endTabSet'); ?>
 	</div>
-	<input type="hidden" name="return" value="<?php echo $app->input->getBase64('return'); ?>">+
+	<input type="hidden" name="return" value="<?php echo $app->getInput()->getBase64('return'); ?>">+
 	<input type="hidden" name="task" value="">
 	<?php echo HTMLHelper::_('form.token'); ?>
 </form>

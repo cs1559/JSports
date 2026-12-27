@@ -64,8 +64,8 @@ class CampaignsModel extends ListModel
 	    
 	    $app = Factory::getApplication();
 	    
-	    $programid = $app->input->get('programid', 0, 'int');
-	    $programid = $app->input->get('id', 0, 'int');
+	    $programid = $app->getInput()->get('programid', 0, 'int');
+	    $programid = $app->getInput()->get('id', 0, 'int');
 	    if (empty($programid)) {
 	       $programid = $app->getUserState('com_jsports.programid');
 	    }

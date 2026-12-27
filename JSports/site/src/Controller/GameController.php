@@ -70,7 +70,7 @@ class GameController extends FormController
         
         $logger = Myapp::getLogger();
         $app    = Factory::getApplication();
-        $input  = $app->input;
+        $input  = $app->getInput();
         $id     = $input->getInt('id');
         //@TODO  Context ID needs to be changed to Team ID for Game/Schedule management
         $contextid = $input->getInt('contextid');

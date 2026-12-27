@@ -60,7 +60,7 @@ class LeaguesModel extends ListModel
 	    
 	    $app = Factory::getApplication();
 	    
-	    $programid = $app->input->get('leagueid', 0, 'int');
+	    $programid = $app->getInput()->get('leagueid', 0, 'int');
 	    if (empty($id)) {
 	       $leagueid = $app->getUserState('com_jsports.leagueid');
 	    }

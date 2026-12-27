@@ -95,7 +95,7 @@ class PostscoreModel extends FormModel
      */
     public function getItem($id = null) :  ?GamesTable {
 
-        $input = Factory::getApplication()->input;
+        $input = Factory::getApplication()->getInput();
         $id     = $input->getInt("id");
      
         $svc = new GameService();

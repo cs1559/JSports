@@ -48,7 +48,7 @@ class RosterModel extends FormModel
         $item = (new RosterService())->getItem($id);
         
         if ($id === 0 && $item) {
-            $input = Factory::getApplication()->input;
+            $input = Factory::getApplication()->getInput();
             $item->teamid    = $input->getInt('teamid', 0);
             $item->programid = $input->getInt('programid', 0);
         }

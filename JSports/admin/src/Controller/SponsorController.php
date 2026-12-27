@@ -27,7 +27,7 @@ class SponsorController extends FormController
 
     public function deleteLogo() {
         
-        $jinput = Factory::getApplication()->input;
+        $jinput = Factory::getApplication()->getInput();
         $files  = $jinput->files->get('jform', [], 'array');
         $sponsorid = $jinput->getInt('id');
         

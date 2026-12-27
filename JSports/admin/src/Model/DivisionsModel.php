@@ -57,11 +57,11 @@ class DivisionsModel extends ListModel
 	    
 	    $app = Factory::getApplication();
 	    
-	    $id = $app->input->get('id', 0, 'int');
+	    $id = $app->getInput()->get('id', 0, 'int');
 	    if (empty($id)) {
 	       $programid = $app->getUserState('com_jsports.divisionid');
 	    }
-	    $programid = $app->input->get('programid', 0, 'int');
+	    $programid = $app->getInput()->get('programid', 0, 'int');
 	    $this->setState('programid', $programid);
 	    $app->setUserState('com_jsports.programid', $programid);
 	    

@@ -91,7 +91,7 @@ class BulletinController extends FormController
         // Check for request forgeries.  This task is called from a link, so the token is in the URL.
         $this->checkToken('get');
         
-        $jinput = Factory::getApplication()->input;
+        $jinput = Factory::getApplication()->getInput();
         $files  = $jinput->files->get('jform', [], 'array');
         $bulletinid = $jinput->getInt('id');
         

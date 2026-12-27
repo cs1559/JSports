@@ -91,7 +91,7 @@ class BulletinModel extends AdminModel
             
             $filepath = JSHelper::getBulletinFilePath($bulletinId);
 
-            if (!Folder::exists($filepath)) {
+            if (!is_dir($filepath)) {
                 Folder::create($filepath);
             }
 

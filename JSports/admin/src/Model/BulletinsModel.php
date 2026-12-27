@@ -64,7 +64,7 @@ class BulletinsModel extends ListModel
 	    
 	    $app = Factory::getApplication();
 	    
-	    $category = $app->input->get('category');
+	    $category = $app->getInput()->get('category');
 	    if (empty($category)) {
 	        $category = (string) $app->getUserState('com_jsports.category');
 	    }

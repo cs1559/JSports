@@ -104,7 +104,7 @@ class SponsorService
         if (count($sponsors) > 1) {
             $sponsor = $sponsors[array_rand($sponsors,1)];
         } else {
-            $sponsor = $sponsor[0];
+            $sponsor = $sponsors[0];
         }
         
         return $sponsor;
@@ -284,7 +284,7 @@ class SponsorService
         $filepath = SponsorHelper::getLogoFolder($key);
 
         // Delete the entire logo folder
-        if (Folder::exists($filepath)) {
+        if (is_dir($filepath)) {
             if (Folder::delete($filepath)) {
                 if (SponsorService::updateLogoFilename($key, '')) {
                     return true;
@@ -314,7 +314,7 @@ class SponsorService
             throw new \Exception("Asset record ({$assetid}) cound not be located");
         }
 
-        if (file_exists(SponsorHelper::getAssetFolder($table->sponsorid) . $asset->filename)) {
+        if (file_exists(SponsorHelper::getAssetFolder($asset->sponsorid) . $asset->filename)) {
             if (self::deleteAssetFile($asset)) {
                 // Underlying file has been deleted.
                 if ($asset->delete($assetid)) {
@@ -368,7 +368,7 @@ class SponsorService
      * @param string $plancode
      * @return bool
      */
-    public static function canAddSponsorship(int $sponsorid, string $plancode, int $programid = null) : bool
+    public static function canAddSponsorship(int $sponsorid, string $plancode, ?int $programid = null) : bool
     {
         $db = Factory::getContainer()->get(DatabaseInterface::class);
         $table = new SponsorshipPlanTable($db);

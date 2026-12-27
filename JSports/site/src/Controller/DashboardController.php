@@ -50,6 +50,6 @@ class DashboardController extends BaseController
 	    $itemid = $params->get('itemid');
 	    $uri->setVar('Itemid', $itemid);
 	    
-	    return parent::display($cachable, $urlprams);
+	    return parent::display($cachable, $urlparams);
 	}
 }

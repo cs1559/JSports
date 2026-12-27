@@ -61,7 +61,7 @@ class SponsorshipModel extends AdminModel
 
 
         if ($isNew) {
-            $sponsorId = (int) $app->input->getInt('sponsorid', (int) $app->getUserState('com_jsports.edit.sponsorship.sponsorid', 0));
+            $sponsorId = (int) $app->getInput()->getInt('sponsorid', (int) $app->getUserState('com_jsports.edit.sponsorship.sponsorid', 0));
 
             if (is_array($data)) {
                 $data['sponsorid'] = $sponsorId;
@@ -84,9 +84,9 @@ class SponsorshipModel extends AdminModel
     public function populateState() {
         $app = Factory::getApplication();
         
-        $sponsorid = $app->input->get('sponsorid', 0, 'int');
+        $sponsorid = $app->getInput()->get('sponsorid', 0, 'int');
 
-    	$id = $app->input->getInt('id');
+    	$id = $app->getInput()->getInt('id');
     	$this->setState($this->getName() . '.id', $id);
         $app->setUserState('com_jsports.edit.sponsorship.sponsorid', $sponsorid);
     }

@@ -80,7 +80,7 @@ class SchedulesModel extends ListModel
 	protected function getListQuery()
 	{
 
-	    $input = Factory::getApplication()->input;
+	    $input = Factory::getApplication()->getInput();
 	    
 	    // Get Team Id
 	    $teamid ??= (int) $this->getState('schedules.teamid', 0);

@@ -25,8 +25,8 @@ class SponsorshipController extends FormController
     public function save($key=null, $urlVar = null) {
         
         $app    = \Joomla\CMS\Factory::getApplication();
-        $sponsorid = $app->input->getInt('sponsorid', 0);
-        $return = $app->input->getBase64('return');
+        $sponsorid = $app->getInput()->getInt('sponsorid', 0);
+        $return = $app->getInput()->getBase64('return');
                 
         parent::save($key, $urlVar);
         if (!empty($return)) {
@@ -40,8 +40,8 @@ class SponsorshipController extends FormController
         
         $app = Factory::getApplication();
         
-        $sponsorid = $app->input->getInt('sponsorid', 0);
-        $return = $app->input->getString('return', 0);
+        $sponsorid = $app->getInput()->getInt('sponsorid', 0);
+        $return = $app->getInput()->getString('return', 0);
         
         // Put it in user state so the new "add" form can default it
         $app->setUserState('com_jsports.edit.sponsorship.sponsorid', $sponsorid);
@@ -54,7 +54,7 @@ class SponsorshipController extends FormController
     
     public function cancel($key = null) {
         $app    = \Joomla\CMS\Factory::getApplication();
-        $return = $app->input->getBase64('return');
+        $return = $app->getInput()->getBase64('return');
         
         // Let Joomla handle check-in, etc.
         parent::cancel($key);
@@ -79,8 +79,8 @@ class SponsorshipController extends FormController
     public function delete() {
 
                 $app    = \Joomla\CMS\Factory::getApplication();
-                $sponsorid = $app->input->getInt('id');
-                $return = $app->input->getBase64('return');
+                $sponsorid = $app->getInput()->getInt('id');
+                $return = $app->getInput()->getBase64('return');
 
                 $db = Factory::getContainer()->get(DatabaseInterface::class);
                 

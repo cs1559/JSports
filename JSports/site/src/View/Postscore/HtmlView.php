@@ -37,7 +37,7 @@ class HtmlView extends BaseHtmlView
     
     public function display($tpl = null)
     {
-        $input = Factory::getApplication()->input;
+        $input = Factory::getApplication()->getInput();
         $itemid = $input->get('id',0);
         
         /** @var \FP4P\Component\JSports\Site\Model\PostscoreModel $model */

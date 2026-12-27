@@ -61,7 +61,7 @@ class RostersModel extends ListModel
 	    
 	    $app = Factory::getApplication();
 	    
-	    $input = Factory::getApplication()->input;
+	    $input = Factory::getApplication()->getInput();
 	    $input = $input->post->get('jform', array(), 'array');
 	    
 	    $programid = $this->getUserStateFromRequest($this->context . '.filter.programid', 'filter_programid', '');
@@ -113,7 +113,7 @@ class RostersModel extends ListModel
 	
 	protected function getListQuery()
 	{
-	    $input = Factory::getApplication()->input;
+	    $input = Factory::getApplication()->getInput();
 	    $input = $input->post->get('jform', array(), 'array');
 	    
 	    $_programid = (string) $this->getState('filter.programid');

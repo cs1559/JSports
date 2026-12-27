@@ -261,7 +261,7 @@ class BulletinService
         
         $filepath = BulletinService::getBulletinFilePath($key);
         
-        if (Folder::exists($filepath)) {
+        if (is_dir($filepath)) {
             if (Folder::delete($filepath)) {
                 if (BulletinService::clearAttachmentFilename($key)) {
                     LogService::info("Attachment folder deleted and database record updated for bulletin id " . $key);

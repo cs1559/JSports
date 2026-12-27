@@ -250,7 +250,7 @@ class BulletinController extends BaseController
             return false;
         }
         
-        $jinput = Factory::getApplication()->input;
+        $jinput = Factory::getApplication()->getInput();
         $bulletinid = $jinput->getInt('id');
         
         $bulletin = $bulletinid > 0 ? BulletinService::getItem($bulletinid) : null;

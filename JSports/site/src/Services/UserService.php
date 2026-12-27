@@ -29,7 +29,7 @@ class UserService
     
     protected $user;
     
-    public function __construct(User $user = null) {
+    public function __construct(?User $user = null) {
         
         if (is_null($user)) {
             $this->user = Factory::getApplication()->getIdentity();
@@ -245,7 +245,7 @@ order by lastprogramid desc";
      *
      * @return boolean
      */
-    public static function isGuest(User $user = null) : bool {
+    public static function isGuest(?User $user = null) : bool {
         if (is_null($user)) {
             $user = Factory::getApplication()->getIdentity();
             // Added this to support unit testing.  If no user is found, then assume they are a guest regardless because

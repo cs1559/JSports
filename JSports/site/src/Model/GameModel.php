@@ -104,7 +104,7 @@ class GameModel extends FormModel
     
     public function getItem($pk = null){
         
-        $input = Factory::getApplication()->input;
+        $input = Factory::getApplication()->getInput();
         $data   = $input->post->get('jform', [], 'array');
         
         $id = $pk ?? (int) ($data['id'] ?? $input->getInt('id'));

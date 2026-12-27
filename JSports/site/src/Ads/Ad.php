@@ -50,7 +50,7 @@ abstract class Ad
      * @param string $controller
      * @return string
      */
-    public function getClickUrl(string $controller = null) : string {
+    public function getClickUrl(?string $controller = null) : string {
                   
         if (empty($controller)) {
             $controller = strtolower((new \ReflectionClass($this))->getShortName());

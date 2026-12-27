@@ -42,10 +42,10 @@ class LogouploadModel extends FormModel
     
     public function getItem(){
         
-        $input = Factory::getApplication()->input;
+        $input = Factory::getApplication()->getInput();
 
         $this->teamid = (int) $this->getState('logoupload.id')
-            ?: Factory::getApplication()->input->getInt('teamid');
+            ?: Factory::getApplication()->getInput()->getInt('teamid');
         
         $svc = new TeamService();
         $item = $svc->getItem($this->teamid);

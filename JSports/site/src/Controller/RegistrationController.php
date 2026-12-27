@@ -277,7 +277,7 @@ class RegistrationController extends BaseController
     public function checkteamauth()
     {
         $app   = Factory::getApplication();
-        $input = $app->input;
+        $input = $app->getInput();
         
         // CSRF check - required for any state-changing/ajax POST
         if (!Session::checkToken('post')) {

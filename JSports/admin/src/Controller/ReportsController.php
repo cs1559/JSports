@@ -31,16 +31,16 @@ class ReportsController extends BaseController
         
         $model = $this->getModel('Reports', 'Administrator', ['ignore_request' => false]);      
         
-        $viewmode   = $app->input->getCmd('viewmode', 'summary');
-        $programid  = $app->input->getCmd('programid', 0);
-        $format     = $app->input->getCmd('rformat', 'html');
+        $viewmode   = $app->getInput()->getCmd('viewmode', 'summary');
+        $programid  = $app->getInput()->getCmd('programid', 0);
+        $format     = $app->getInput()->getCmd('rformat', 'html');
         
         $context = [];
         $context['reportname'] = $viewmode;
         $context['format'] = $format;
         $context['filters']['programid'] = $programid;
-        $context['filters']['priorprogramid'] = $app->input->getInt('priorprogramid', 0);
-        $context['filters']['agegroup'] = $app->input->getInt('agegroup', 0);
+        $context['filters']['priorprogramid'] = $app->getInput()->getInt('priorprogramid', 0);
+        $context['filters']['agegroup'] = $app->getInput()->getInt('agegroup', 0);
                
         $report = ReportFactory::create($viewmode);
         $report->setContext($context);
@@ -59,7 +59,7 @@ class ReportsController extends BaseController
 
         $this->checkToken('get');
 
-        $programid = $app->input->getInt('programid', 0);
+        $programid = $app->getInput()->getInt('programid', 0);
 
         $options = '<option value="0">(All age groups)</option>';
         foreach (TeamHistory::getAgeGroups($programid) as $ag) {
@@ -100,16 +100,16 @@ class ReportsController extends BaseController
     public function export() {
         $app = Factory::getApplication();
 
-        $viewmode   = $app->input->getCmd('viewmode', 'summary');
-        $programid  = $app->input->getCmd('programid', 0);
-        $format     = $app->input->getCmd('rformat', 'html');
+        $viewmode   = $app->getInput()->getCmd('viewmode', 'summary');
+        $programid  = $app->getInput()->getCmd('programid', 0);
+        $format     = $app->getInput()->getCmd('rformat', 'html');
         
         $context = [];
         $context['reportname'] = $viewmode;
         $context['format'] = $format;
         $context['filters']['programid'] = $programid;
-        $context['filters']['priorprogramid'] = $app->input->getInt('priorprogramid', 0);
-        $context['filters']['agegroup'] = $app->input->getInt('agegroup', 0);
+        $context['filters']['priorprogramid'] = $app->getInput()->getInt('priorprogramid', 0);
+        $context['filters']['agegroup'] = $app->getInput()->getInt('agegroup', 0);
 
         $filters = $context['filters'];
         

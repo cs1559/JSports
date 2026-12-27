@@ -89,7 +89,7 @@ class HtmlView extends BaseHtmlView
         
         $canDo = ContentHelper::getActions('com_jsports');       
         
-        Factory::getApplication()->input->set('hidemainmenu', false);
+        Factory::getApplication()->getInput()->set('hidemainmenu', false);
         
         ToolbarHelper::title(
             Text::_('COM_JSPORTS_CLOSEPROGRAM_PAGE_TITLE')

@@ -82,7 +82,7 @@ class PostscoresModel extends ListModel
 	protected function getListQuery()
 	{
 
-	    $input = Factory::getApplication()->input;
+	    $input = Factory::getApplication()->getInput();
 	    
 	    // Get Team Id
 	    $teamid     = $input->getInt("teamid");
