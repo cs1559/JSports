@@ -97,7 +97,7 @@ class BatchController extends BaseController
         }
 
         if ($cronlog) {
-            LogService::info("Batch: [" . $cron_key . "] " . $content);
+            LogService::info("Batch: " . $content);
         }
         
         print $content;
