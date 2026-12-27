@@ -50,8 +50,12 @@ class RegistrationcompleteModel extends FormModel
         $svc = new RegistrationService();
         $item = $svc->getItem($id);
         
+        if (!$item) {
+            return null;
+        }
+        
         $program = ProgramsService::getItem($item->programid);
-        $this->programname = $program->name;
+        $this->programname = $program->name ?? '';
         
         return $item;
         

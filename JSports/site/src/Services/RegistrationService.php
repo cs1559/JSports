@@ -27,6 +27,11 @@ class RegistrationService
      */
     private const VERIFIED_TEAM = 'com_jsports.registration.verifiedteamid';
 
+    /**
+     * Session key holding the id of the registration the visitor just submitted.
+     */
+    private const COMPLETED_REGISTRATION = 'com_jsports.registration.completedid';
+
    
     public static function getRegistrationTable() {
         $db = Factory::getContainer()->get(DatabaseInterface::class);
@@ -239,6 +244,22 @@ class RegistrationService
     public static function isTeamVerified(int $teamid) : bool {
         return $teamid === 0
             || $teamid === (int) Factory::getApplication()->getUserState(self::VERIFIED_TEAM, 0);
+    }
+    
+    public static function setCompletedRegistration(int $regid) : void {
+        Factory::getApplication()->setUserState(self::COMPLETED_REGISTRATION, $regid);
+    }
+    
+    /**
+     * The confirmation page shows contact details, so only an admin or the visitor who
+     * just submitted the registration (same session) can view it.
+     */
+    public static function canViewConfirmation(int $regid) : bool {
+        if ($regid <= 0) {
+            return false;
+        }
+        return SecurityService::isAdmin()
+            || $regid === (int) Factory::getApplication()->getUserState(self::COMPLETED_REGISTRATION, 0);
     }
     
 }

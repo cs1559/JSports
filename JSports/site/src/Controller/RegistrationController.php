@@ -209,6 +209,8 @@ class RegistrationController extends BaseController
             return false;
         }
         
+        RegistrationService::setCompletedRegistration((int) $lastid);
+        
         $logger->custom('Registration', 'Id: ' . $lastid . '  Team:' . $data['teamname'] . '  by ' . $data['registeredby'] . " Program: " . $data['programid'] . " Group: " . $data['grouping'] .
             ' Skill: ' . $data['skilllevel'] . ' IP ADDR: ' . $_SERVER['REMOTE_ADDR']);
 

@@ -12,8 +12,8 @@ defined('_JEXEC') or die;
 use Joomla\CMS\MVC\View\GenericDataException;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Factory;
-use FP4P\Component\JSports\Site\Services\ProgramsService;
-use FP4P\Component\JSports\Site\Services\TeamService;
+use FP4P\Component\JSports\Site\Services\RegistrationService;
+use FP4P\Component\JSports\Site\Services\SecurityService;
 
 /**
  * HTML Registration Complete View
@@ -35,12 +35,14 @@ class HtmlView extends BaseHtmlView
      */
     public function display($tpl = null)
     {
-        $app = Factory::getApplication();
+        $regid = Factory::getApplication()->getInput()->getInt('id', 0);
+        SecurityService::requireAccess(RegistrationService::canViewConfirmation($regid));
         
         /** @var \FP4P\Component\JSports\Administrator\Model\RegistrationModel $model */
         $model = $this->getModel();
         
         $this->data = $model->getItem();
+        SecurityService::requireAccess($this->data !== null);
         $this->programname = $model->getProgramName();
                 
         return parent::display($tpl);
