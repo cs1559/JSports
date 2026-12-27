@@ -12,12 +12,14 @@ defined('_JEXEC') or die;
 
 use Joomla\CMS\MVC\Controller\FormController;
 use Joomla\CMS\Factory;
-use Joomla\CMS\Uri\Uri;
+use FP4P\Component\JSports\Administrator\Helpers\ReturnUrlTrait;
 use FP4P\Component\JSports\Site\Services\SponsorService;
 
 
 class SponsorassetController extends FormController
 {
+    use ReturnUrlTrait;
+
             
     protected $default_view = 'sponsorasset';
            
@@ -55,14 +57,11 @@ class SponsorassetController extends FormController
     
     public function cancel($key = null) {
         $app    = \Joomla\CMS\Factory::getApplication();
-        $return = $app->getInput()->getBase64('return');
         
         // Let Joomla handle check-in, etc.
         parent::cancel($key);
         
-        if (!empty($return) && Uri::isInternal(base64_decode($return))) {
-            $this->setRedirect(\Joomla\CMS\Router\Route::_(base64_decode($return), false));
-        }
+        $this->redirectToReturnUrl();
         
         return true;
     }
@@ -81,13 +80,10 @@ class SponsorassetController extends FormController
 
                 $app    = \Joomla\CMS\Factory::getApplication();
                 $assetid = $app->getInput()->getInt('id');
-                $return = $app->getInput()->getBase64('return');
 
                 $rc = SponsorService::deleteAsset($assetid);
                 
-                if (!empty($return) && Uri::isInternal(base64_decode($return))) {
-                    $this->setRedirect(\Joomla\CMS\Router\Route::_(base64_decode($return), false));
-                }
+                $this->redirectToReturnUrl();
                 
                 return true;
 

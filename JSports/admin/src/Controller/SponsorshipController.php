@@ -13,13 +13,15 @@ use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\MVC\Controller\FormController;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
-use Joomla\CMS\Uri\Uri;
+use FP4P\Component\JSports\Administrator\Helpers\ReturnUrlTrait;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 
 
 class SponsorshipController extends FormController
 {
+    use ReturnUrlTrait;
+
             
     protected $default_view = 'sponsor';
            
@@ -27,12 +29,9 @@ class SponsorshipController extends FormController
         
         $app    = \Joomla\CMS\Factory::getApplication();
         $sponsorid = $app->getInput()->getInt('sponsorid', 0);
-        $return = $app->getInput()->getBase64('return');
                 
         parent::save($key, $urlVar);
-        if (!empty($return) && Uri::isInternal(base64_decode($return))) {
-            $this->setRedirect(\Joomla\CMS\Router\Route::_(base64_decode($return), false));
-        }
+        $this->redirectToReturnUrl();
         
         return true;
     }
@@ -55,14 +54,11 @@ class SponsorshipController extends FormController
     
     public function cancel($key = null) {
         $app    = \Joomla\CMS\Factory::getApplication();
-        $return = $app->getInput()->getBase64('return');
         
         // Let Joomla handle check-in, etc.
         parent::cancel($key);
         
-        if (!empty($return) && Uri::isInternal(base64_decode($return))) {
-            $this->setRedirect(\Joomla\CMS\Router\Route::_(base64_decode($return), false));
-        }
+        $this->redirectToReturnUrl();
         
         return true;
     }
@@ -81,7 +77,6 @@ class SponsorshipController extends FormController
 
                 $app    = \Joomla\CMS\Factory::getApplication();
                 $sponsorid = $app->getInput()->getInt('id');
-                $return = $app->getInput()->getBase64('return');
 
                 $db = Factory::getContainer()->get(DatabaseInterface::class);
                 
@@ -94,9 +89,7 @@ class SponsorshipController extends FormController
                 $db->setQuery($query);
                 $db->execute();
                 
-                if (!empty($return) && Uri::isInternal(base64_decode($return))) {
-                    $this->setRedirect(\Joomla\CMS\Router\Route::_(base64_decode($return), false));
-                }
+                $this->redirectToReturnUrl();
                 
                 return true;
 

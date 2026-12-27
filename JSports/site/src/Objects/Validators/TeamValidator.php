@@ -22,9 +22,9 @@ class TeamValidator
     public function validate($id) {
         
         $team = TeamService::getItem($id);
-        $evalidator = new EmailValidator();
+        $emailValidator = new EmailValidator();
         
-        $response = $evalidator->validate($team->contactemail);
+        $response = $emailValidator->validate($team->contactemail);
         $this->msg = $response->getMsg();
         return $response->isValid();
     }
