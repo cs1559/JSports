@@ -43,7 +43,7 @@
 			size="20" />
 
 		<field name="teamname" type="text" label="COM_JSPORTS_TEAMNAME"
-			size="40" />
+			maxlength="50" size="40" />
 
 		<field name="agegroup" type="list" label="COM_JSPORTS_AGEGROUP">
 			<option selected="selected" value="">- Select Age Group -
