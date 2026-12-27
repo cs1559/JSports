@@ -49,8 +49,7 @@
 			label="COM_JSPORTS_CELLPHONE" default="999-999-9999" size="20" />
 
 		<field name="teamname" type="text"
-			label="COM_JSPORTS_TEAMNAME" size="40" required="true" />
-			
+			label="COM_JSPORTS_TEAMNAME" size="40" maxlength="50" required="true" />			
 
 		<field name="grouping" type="programgroupslist"
 			label="COM_JSPORTS_AGEGROUP"  required="true" />
