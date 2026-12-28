@@ -20,8 +20,25 @@
 			header="- Select Program -"
 		/>
 		
+		
+<field name="agegroup" type="sql"
+	label="Age Group"
+	sql_select="a.code, a.name"
+	sql_from="(SELECT i.groupid, i.code, i.name, p.id AS programid
+		FROM #__jsports_groups_items AS i
+		INNER JOIN #__jsports_programs AS p ON p.groupingscode = i.groupcode) AS a"
+	sql_filter="programid"
+	sql_default_programid="-1"
+	sql_order="a.groupid ASC"
+	key_field="code"
+	value_field="name"
+	onchange="this.form.submit();">
+	<option value="">- Select Group -</option>
+</field>
+		
+		
 		<field
-			name="agegroup"
+			name="agegroupx"
 			type="list"
 			label="Age Group"
 			onchange="this.form.submit();"

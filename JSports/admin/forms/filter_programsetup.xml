@@ -19,22 +19,22 @@
 			header="- Select Program -"
 		/>
 		
-		<field
-			name="grouping"
-			type="list"
-			onchange="this.form.submit();"
-			>
-			<option selected="selected" value="%">- Select Group -</option>
-			<option value="7">7U</option>
-			<option value="8">8U</option>
-			<option value="9">9U</option>
-			<option value="10">10U</option>
-			<option value="11">11U</option>
-			<option value="12">12U</option>
-			<option value="13">13U</option>
-			<option value="14">14U</option>
-		</field>
-
+		
+		<field name="grouping" type="sql"
+	sql_select="a.code, a.name"
+	sql_from="(SELECT i.groupid, i.code, i.name, p.id AS programid
+		FROM #__jsports_groups_items AS i
+		INNER JOIN #__jsports_programs AS p ON p.groupingscode = i.groupcode) AS a"
+	sql_filter="programid"
+	sql_default_programid="-1"
+	sql_order="a.groupid ASC"
+	key_field="code"
+	value_field="name"
+	onchange="this.form.submit();">
+	<option value="">- Select Group -</option>
+</field>
+		
+		
 		<field
 			name="published"
 			type="status"
