@@ -25,13 +25,7 @@ $wa->useStyle('com_jsports.admin.style');
 	<div class="row g-3">
 		<div class="col-12 col-lg-8">
 			<div class="dashboard-cards">
-				<a href="index.php?option=com_jsports&view=leagues"
-					class="card-link">
-					<div class="dashboard-card">
-						<i class="fas fa-university"></i>
-						<h2>Leagues</h2>
-					</div>
-				</a> <a href="index.php?option=com_jsports&view=programs"
+				 <a href="index.php?option=com_jsports&view=programs"
 					class="card-link">
 					<div class="dashboard-card">
 						<i class="fas fa-trophy"></i>
