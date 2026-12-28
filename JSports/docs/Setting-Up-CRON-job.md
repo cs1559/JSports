@@ -13,7 +13,7 @@ NOTE:  The 'salt value' is the CRON KEY that you set in the Joomla component con
 
 Here is an example CRON command with 1234 as the CRON key define in the component configuration where the script resides in the cronscripts folder.
 
-**0,30 * * * *	/usr/bin/php81 /home/acme/public_html/cronscripts/updatestandings.php salt=1234**
+**0,30 * * * *	/usr/bin/php81 /home/acme/public_html/cronscripts/updatestandings.php site=yoursite.com salt=1234**
 
 
 
