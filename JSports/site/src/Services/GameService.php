@@ -439,10 +439,12 @@ class GameService
      *
      * @param   int  $teamId            Team to report on
      * @param   int  $currentProgramId  Program that defines the current division
+     * @param   bool $currentOnly       true = only count games from $currentProgramId;
+     *                                  false = count games from every program
      *
      * @return  array  List of row objects
      */
-    public static function getHeadToHead(int $teamId, int $currentProgramId): array
+    public static function getHeadToHead(int $teamId, int $currentProgramId, bool $currentOnly = false): array
     {
         $db = Factory::getContainer()->get(DatabaseInterface::class);
         
@@ -502,6 +504,12 @@ class GameService
             ->from('(' . $home . ' UNION ALL ' . $away . ') AS ' . $db->quoteName('t'))
             ->group([$db->quoteName('t.oppid'), $db->quoteName('t.programid')]);
             
+            if ($currentOnly) {
+                $results->where($db->quoteName('t.programid') . ' = :programid2');
+            }
+            
+            $noGames = $currentOnly ? 'No games in this program' : 'Never played';
+            
             // Outer query
             $query = $db->getQuery(true)
             ->select([
@@ -510,7 +518,7 @@ class GameService
                 $db->quoteName('o.id', 'opponentid'),
                 $db->quoteName('o.name', 'opponent'),
                 $db->quoteName('p.id', 'programid'),
-                'COALESCE(' . $db->quoteName('p.name') . ', ' . $db->quote('Never played') . ') AS ' . $db->quoteName('program'),
+                'COALESCE(' . $db->quoteName('p.name') . ', ' . $db->quote($noGames) . ') AS ' . $db->quoteName('program'),
                 'COALESCE(r.gp, 0) AS ' . $db->quoteName('gp'),
                 'COALESCE(r.wins, 0) AS ' . $db->quoteName('wins'),
                 'COALESCE(r.losses, 0) AS ' . $db->quoteName('losses'),
@@ -551,6 +559,10 @@ class GameService
                             ->bind(':teamid3', $teamId, ParameterType::INTEGER)
                             ->bind(':teamid4', $teamId, ParameterType::INTEGER)
                             ->bind(':programid', $currentProgramId, ParameterType::INTEGER);
+                            
+                            if ($currentOnly) {
+                                $query->bind(':programid2', $currentProgramId, ParameterType::INTEGER);
+                            }
                             
                             $db->setQuery($query);
                             

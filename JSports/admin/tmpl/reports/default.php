@@ -58,6 +58,7 @@ foreach ($db->loadAssocList() as $r) {
                 <option value="divisionbalance">Divisions - Balance Check (uses prior season)</option>
                 <option value="yearoveryear">Teams - Year Over Year by Age Group</option>
                 <option value="teamhistory">Teams - Team History</option>
+                <option value="headtohead">Teams - Head to Head</option>
                 <option value="sponsorshipclick">Sponsorship Click Report</option>
                 <option value="campaignsclick">Campaigns Click Report</option>
             </select>
@@ -82,6 +83,29 @@ foreach ($db->loadAssocList() as $r) {
             <label class="form-label">Age Group</label>
             <select id="agegroup" class="form-select">
                 <option value="">-- Select Age Group --</option>
+            </select>
+        </div>
+
+        <!-- Division and team (used by the Head to Head report) -->
+        <div class="col-auto" id="division-wrap" style="display:none">
+            <label class="form-label" for="divisionid">Division</label>
+            <select id="divisionid" class="form-select">
+                <option value="">-- Select Division --</option>
+            </select>
+        </div>
+        <div class="col-auto" id="team-wrap" style="display:none">
+            <label class="form-label" for="teamid">Team</label>
+            <select id="teamid" class="form-select">
+                <option value="">-- Select Team --</option>
+            </select>
+        </div>
+
+        <!-- Which games to count (used by the Head to Head report) -->
+        <div class="col-auto" id="scope-wrap" style="display:none">
+            <label class="form-label" for="scope">Games From</label>
+            <select id="scope" class="form-select">
+                <option value="all">All programs</option>
+                <option value="program">Selected program only</option>
             </select>
         </div>
 
@@ -122,12 +146,16 @@ foreach ($db->loadAssocList() as $r) {
 
 <script>
 // Show the prior-program picker for reports that compare with an earlier program,
-// and the age group picker for reports that need an age group.
+// the age group picker for reports that need an age group, and the division and team
+// pickers for reports about a single team.
 (function () {
     const vm  = document.getElementById('viewmode');
     const pgm = document.getElementById('programid');
     const ag  = document.getElementById('agegroup');
+    const div  = document.getElementById('divisionid');
+    const team = document.getElementById('teamid');
     const needsAgeGroup = ['teamhistory'];
+    const needsTeam = ['headtohead'];
     const ageGroups = <?php echo json_encode($ageGroups); ?>;
 
     const loadAgeGroups = () => {
@@ -145,7 +173,49 @@ foreach ($db->loadAssocList() as $r) {
         }
     };
 
+    const post = (task, params, onSuccess) => Joomla.request({
+        url: 'index.php?option=com_jsports&task=' + task + '&format=raw',
+        method: 'POST',
+        data: new URLSearchParams({ '<?php echo $token; ?>': 1, ...params }).toString(),
+        onSuccess: onSuccess,
+        onError: () => alert('AJAX Error')
+    });
+
+    // Each response is ignored if the selection changed while it was loading.
+    const loadTeams = () => {
+        const programid  = pgm.value;
+        const divisionid = div.value;
+        team.innerHTML = '<option value="">-- Select Team --</option>';
+        if (!divisionid) {
+            return;
+        }
+        post('reports.divisionTeams', { programid, divisionid }, (html) => {
+            if (pgm.value === programid && div.value === divisionid) {
+                team.innerHTML = html;
+            }
+        });
+    };
+
+    const loadDivisions = () => {
+        const programid = pgm.value;
+        div.innerHTML = '<option value="">-- Select Division --</option>';
+        loadTeams();
+        post('ajax.buildDivisionList', { programid }, (html) => {
+            if (pgm.value === programid) {
+                div.innerHTML = html;
+                loadTeams();
+            }
+        });
+    };
+
     const toggle = () => {
+        const showTeam = needsTeam.includes(vm.value);
+        document.getElementById('division-wrap').style.display = showTeam ? '' : 'none';
+        document.getElementById('team-wrap').style.display = showTeam ? '' : 'none';
+        document.getElementById('scope-wrap').style.display = showTeam ? '' : 'none';
+        if (showTeam) {
+            loadDivisions();
+        }
         const showAg = needsAgeGroup.includes(vm.value);
         document.getElementById('agegroup-wrap').style.display = showAg ? '' : 'none';
         if (showAg) {
@@ -157,7 +227,13 @@ foreach ($db->loadAssocList() as $r) {
             vm.value === 'yearoveryear' ? 'Compare With' : 'Ratings From';
     };
     vm.addEventListener('change', toggle);
-    pgm.addEventListener('change', loadAgeGroups);
+    pgm.addEventListener('change', () => {
+        loadAgeGroups();
+        if (needsTeam.includes(vm.value)) {
+            loadDivisions();
+        }
+    });
+    div.addEventListener('change', loadTeams);
     toggle();
 })();
 
@@ -169,9 +245,16 @@ document.getElementById('previewBtn').addEventListener('click', function(e) {
     const rformat   = document.getElementById('rformat').value;
     const priorprogramid = document.getElementById('priorprogramid').value;
     const agegroup = document.getElementById('agegroup').value;
+    const teamid = document.getElementById('teamid').value;
+    const scope = document.getElementById('scope').value;
 
     if (['teamhistory'].includes(viewmode) && !agegroup) {
         alert('Please select an age group.');
+        return;
+    }
+
+    if (['headtohead'].includes(viewmode) && !teamid) {
+        alert('Please select a division and team.');
         return;
     }
 
@@ -184,7 +267,9 @@ document.getElementById('previewBtn').addEventListener('click', function(e) {
             viewmode: viewmode,
             rformat: rformat,
             priorprogramid: priorprogramid,
-            agegroup: agegroup
+            agegroup: agegroup,
+            teamid: teamid,
+            scope: scope
         });
 
         window.location.href =
@@ -203,7 +288,9 @@ document.getElementById('previewBtn').addEventListener('click', function(e) {
             rformat: rformat,
             viewmode: viewmode,
             priorprogramid: priorprogramid,
-            agegroup: agegroup
+            agegroup: agegroup,
+            teamid: teamid,
+            scope: scope
         }).toString(),
 
         onSuccess: function(response) {

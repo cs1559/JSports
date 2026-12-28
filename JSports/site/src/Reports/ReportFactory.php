@@ -27,6 +27,7 @@ class ReportFactory {
             'divisionbalance' => new DivisionBalance(),
             'yearoveryear' => new YearOverYear(),
             'teamhistory' => new TeamHistory(),
+            'headtohead' => new HeadToHead(),
             default => throw new InvalidArgumentException("Unknown type."),
         };
     }

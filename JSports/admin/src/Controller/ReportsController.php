@@ -12,6 +12,7 @@ defined('_JEXEC') or die;
 
 use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\Factory;
+use FP4P\Component\JSports\Site\Reports\HeadToHead;
 use FP4P\Component\JSports\Site\Reports\NoRosterReport;
 use FP4P\Component\JSports\Site\Reports\ReportFactory;
 use FP4P\Component\JSports\Site\Reports\TeamHistory;
@@ -41,6 +42,8 @@ class ReportsController extends BaseController
         $context['filters']['programid'] = $programid;
         $context['filters']['priorprogramid'] = $app->getInput()->getInt('priorprogramid', 0);
         $context['filters']['agegroup'] = $app->getInput()->getInt('agegroup', 0);
+        $context['filters']['teamid'] = $app->getInput()->getInt('teamid', 0);
+        $context['filters']['scope'] = $app->getInput()->getCmd('scope', 'all');
                
         $report = ReportFactory::create($viewmode);
         $report->setContext($context);
@@ -68,6 +71,30 @@ class ReportsController extends BaseController
 
         $app->setHeader('Content-Type', 'text/html; charset=utf-8', true);
         $app->setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0', true);
+        echo $options;
+
+        $app->close();
+    }
+
+    /**
+     * AJAX: returns <option> tags for the teams in the selected program and division.
+     * Used by the "Head to Head" report filter.
+     */
+    public function divisionTeams()
+    {
+        $app = Factory::getApplication();
+
+        $this->checkToken('post');
+
+        $programid  = $app->getInput()->getInt('programid', 0);
+        $divisionid = $app->getInput()->getInt('divisionid', 0);
+
+        $options = '<option value="">-- Select Team --</option>';
+        foreach (HeadToHead::getTeams($programid, $divisionid) as $team) {
+            $options .= '<option value="' . (int) $team->id . '">'
+                . htmlspecialchars($team->name, ENT_QUOTES, 'UTF-8') . '</option>';
+        }
+
         echo $options;
 
         $app->close();
@@ -110,6 +137,8 @@ class ReportsController extends BaseController
         $context['filters']['programid'] = $programid;
         $context['filters']['priorprogramid'] = $app->getInput()->getInt('priorprogramid', 0);
         $context['filters']['agegroup'] = $app->getInput()->getInt('agegroup', 0);
+        $context['filters']['teamid'] = $app->getInput()->getInt('teamid', 0);
+        $context['filters']['scope'] = $app->getInput()->getCmd('scope', 'all');
 
         $filters = $context['filters'];
         
