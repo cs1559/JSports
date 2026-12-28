@@ -176,103 +176,107 @@ class ProgramsService
     
     
     
+    /**
+     * This function will close a program.  The current standings are archived, the record history is
+     * created, the program is marked as closed and the current standings are removed.  All of the changes
+     * are made within a single transaction, so either all of them are saved or none of them are.
+     *
+     * @param int $programid
+     * @return bool
+     */
     public static function closeProgram($programid) {
 
+        $app = Factory::getApplication();
         $db = Factory::getContainer()->get(DatabaseInterface::class);
-        $query = $db->getQuery(true);
+        $programid = (int) $programid;
         
         // Check authorization to close out program.
-         if (!SecurityService::isAdmin()) {
-             Factory::getApplication()->enqueueMessage("User is NOT authorized", 'warning');
-             return false;
-         }
-
-        $table = new ProgramsTable($db);
-        $row = $table->load($programid);
-        
-        if ($table->status == "C") {
-            Factory::getApplication()->enqueueMessage("Program already CLOSED", 'warning');
+        if (!SecurityService::isAdmin()) {
+            $app->enqueueMessage("User is NOT authorized", 'warning');
             return false;
         }
-        
-        
-        $query = $db->getQuery(true);
-        $sql = "delete from #__jsports_past_standings
-                    where programid = " . $db->quote($programid);
-        
-        $query->setQuery($sql);
-        $db->setQuery($query);
-        $result = $db->execute();
-        // @TODO  Need to handle result variable in case of execution error.
-        
-        $query = $db->getQuery(true);
-        $sql = "insert into " . $db->quoteName("#__jsports_past_standings")
-                . " select * from " . $db->quoteName("#__jsports_standings")  
-                . " where programid = " . $db->quote($programid);
 
-        $query->setQuery($sql);
-        $db->setQuery($query);
-        $result = $db->execute();
-        // @TODO  Need to handle result variable in case of execution error.
+        $db->transactionStart();
         
-        $query = $db->getQuery(true);
-        $sql = "delete from #__jsports_recordhistory
-                    where programid = " . $db->quote($programid);
-        
-        $query->setQuery($sql);
-        $db->setQuery($query);
-        $result = $db->execute();
-        // @TODO  Need to handle result variable in case of execution error.
-        
-//         // Create new Record History record
-//         /*
-//          * Pull the data from the current standings or from the past standings for the specific programid and 
-//          * create the new record history.
-        $query = $db->getQuery(true);
-        $sql = "insert into #__jsports_recordhistory
+        try {
+            // Lock the program row so that a second request has to wait until this one has finished.
+            $db->setQuery("select status from #__jsports_programs where id = " . $programid . " for update");
+            $status = $db->loadResult();
+            
+            if ($status === null) {
+                $db->transactionRollback();
+                $app->enqueueMessage("Program not found", 'warning');
+                return false;
+            }
+            
+            if ($status === "C") {
+                $db->transactionRollback();
+                $app->enqueueMessage("Program already CLOSED", 'warning');
+                return false;
+            }
+            
+            // Do not replace archived standings/history with nothing.  This can happen when a closed program
+            // is reopened and then closed again before the standings have been recalculated.
+            $db->setQuery("select count(*) from #__jsports_standings where programid = " . $programid);
+            $current = (int) $db->loadResult();
+            
+            if ($current === 0) {
+                $db->setQuery("select (select count(*) from #__jsports_past_standings where programid = " . $programid . ")
+                    + (select count(*) from #__jsports_recordhistory where programid = " . $programid . ")");
+                $archived = (int) $db->loadResult();
+                
+                if ($archived > 0) {
+                    $db->transactionRollback();
+                    $app->enqueueMessage("Program has archived standings but no current standings. Recalculate the standings before closing the program.", 'warning');
+                    return false;
+                }
+            }
+            
+            // Archive the current standings.
+            $db->setQuery("delete from #__jsports_past_standings where programid = " . $programid);
+            $db->execute();
+            
+            $db->setQuery("insert into #__jsports_past_standings
+                select * from #__jsports_standings where programid = " . $programid);
+            $db->execute();
+            
+            // Create the record history from the current standings.
+            $db->setQuery("delete from #__jsports_recordhistory where programid = " . $programid);
+            $db->execute();
+            
+            $db->setQuery("insert into #__jsports_recordhistory
                 select teamid, s.programid, p.name as programname, d.id as divisionid, 
                     d.name as divisionname , teamname, runsscored, runsallowed, wins, 
                     losses, ties, points
                 from #__jsports_standings s, #__jsports_programs p, #__jsports_divisions d
                 where s.programid = p.id
                     and s.divisionid = d.id
-                    and s.programid = " . $db->quote($programid);
-        
-//          */
-        $query->setQuery($sql);
-        $db->setQuery($query);
-        $result = $db->execute();
-        // @TODO  Need to handle result variable in case of execution error.
-        
-//         // UPDATE THE PROGRAM RECORD
-//         // Change program status to CLOSED
-//         // Set registration flag to OFF
-//         // Set ACTIVE falg to OFF
-//         // Delete records from the current standings table.
-//         // Save the record
-        
-         $table = new ProgramsTable($db);
-         $row = $table->load($programid);
-        
-//         // Change the status of the game and identify who actually posted the score.
-        $data = array(
-            'status' => 'C',
-            'active' => 0,
-            'registrationopen' => 0,
-        );
-        
-        $table->bind($data);       
-        $table->store();
-
-        
-        $query = $db->getQuery(true);
-        $sql = "delete from #__jsports_standings
-                    where programid = " . $db->quote($programid);
-        
-        $query->setQuery($sql);
-        $db->setQuery($query);
-        $result = $db->execute();
-        
+                    and s.programid = " . $programid);
+            $db->execute();
+            
+            // Change program status to CLOSED and turn off the active and registration flags.
+            $table = new ProgramsTable($db);
+            $data = array(
+                'status' => 'C',
+                'active' => 0,
+                'registrationopen' => 0,
+            );
+            
+            if (!$table->load($programid) || !$table->bind($data) || !$table->store()) {
+                throw new \RuntimeException("Unable to update the program record");
+            }
+            
+            // Remove the current standings.
+            $db->setQuery("delete from #__jsports_standings where programid = " . $programid);
+            $db->execute();
+            
+            $db->transactionCommit();
+            
+        } catch (\Throwable $e) {
+            $db->transactionRollback();
+            $app->enqueueMessage("Close program failed. No changes were saved.", 'error');
+            return false;
+        }
 
         return true;
         
