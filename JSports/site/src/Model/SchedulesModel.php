@@ -60,10 +60,13 @@ class SchedulesModel extends ListModel
     
     protected function populateState($ordering = null, $direction = null)
     {
-        parent::populateState($ordering, $direction);
-        
         $app = Factory::getApplication();
         $input = $app->getInput();
+
+        // Remember the page separately for each team, so one team's schedule doesn't open on another team's page.
+        $this->context .= '.' . $input->getInt('teamid', 0);
+
+        parent::populateState($ordering, $direction);
 
         $this->setState('schedules.teamid', $input->getInt('teamid'));
         $this->setState('schedules.programid', $input->getInt('programid'));

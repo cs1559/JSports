@@ -81,6 +81,10 @@ class HtmlView extends BaseHtmlView
             $this->team                 = $model->getTeam();
             $this->teamlastyearplayed   = $model->teamlastyearplayed;
             $this->program              = $model->getProgram();
+
+            // Joomla only keeps its own standard parameters in the page links, so add ours.
+            $this->pagination->setAdditionalUrlParam('teamid', (int) $this->team->id);
+            $this->pagination->setAdditionalUrlParam('programid', (int) $this->program->id);
                            
             $this->canEdit = SecurityService::canEditTeamSchedule($this->team->id,$this->program->id);
             $divisionid = TeamService::getTeamDivisionId($this->team->id, $this->program->id);

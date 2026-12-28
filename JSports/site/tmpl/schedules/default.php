@@ -164,6 +164,8 @@ $document->setTitle(Text::_('COM_JSPORTS_TEAMSCHEDULE_PAGE_TITLE'));
 		<?php echo $this->pagination->getListFooter(); ?>
 		</div>
 	<?php endif; ?>
+	<input type="hidden" name="teamid" value="<?php echo (int) $this->team->id; ?>">
+	<input type="hidden" name="programid" value="<?php echo (int) $this->program->id; ?>">
 	<input type="hidden" name="task" value="">
 	<input type="hidden" name="boxchecked" value="0">
 	<?php echo HTMLHelper::_('form.token'); ?>
