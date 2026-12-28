@@ -73,7 +73,7 @@ class RegistrationsModel extends ListModel
 	    $app = Factory::getApplication();
 	    
 	    $programid = $app->getInput()->get('programid', 0, 'int');
-	    $programid = $app->getInput()->get('id', 0, 'int');
+// 	    $programid = $app->getInput()->get('id', 0, 'int');
 	    if (empty($programid)) {
 	       $programid = $app->getUserState('com_jsports.programid');
 	    }
@@ -117,7 +117,7 @@ class RegistrationsModel extends ListModel
 		// Compile the store id.
 		$id .= ':' . $this->getState('filter.search');
 		$id .= ':' . $this->getState('filter.published');
-		$id .= ':' . $this->getState('filter.id');
+		$id .= ':' . $this->getState('filter.programid');
 		$id .= ':' . $this->getState('filter.grouping');
 		$id .= ':' . $this->getState('filter.existingteam');
 		$id .= ':' . $this->getState('filter.skilllevel');
@@ -161,7 +161,7 @@ class RegistrationsModel extends ListModel
 	    }
 	    
 	    // Filter by PROGRAM.
-	    $programid = $this->getState('filter.id');
+	    $programid = $this->getState('filter.programid');
 	    if (!empty($programid)) {	        
 	        $query->where($db->quoteName('a.programid') . ' = :programid');
 	        $query->bind(':programid', $programid, ParameterType::INTEGER);

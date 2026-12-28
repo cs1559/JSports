@@ -11,7 +11,7 @@
 			hint="JSEARCH_FILTER"
 		/>
 
-		<field name="id" type="sql" 
+		<field name="programid" type="sql" 
 			label="League"
 			default="0"
 			query="SELECT id, name, groupingscode FROM #__jsports_programs where published in (0,1) order by name desc"
@@ -21,20 +21,19 @@
 			header="- Select Program -"
 		/>
 		
-		<field name="grouping" type="sql" 
-			label="Group"
-		    sql_select="a.*, b.id as programid"
-		    sql_from="#__jsports_groups_items as a, #__jsports_programs as b"
-		    sql_order="a.groupid ASC"
-		    sql_where="b.groupingscode = a.groupcode "
-			key_field="code"
-			value_field="name" 
-			onchange="this.form.submit();"
-			sql_filter="id"
-			header="- Select Group -"
-			showon="id!:0"
-			
-		/>
+		<field name="grouping" type="sql"
+	sql_select="a.code, a.name"
+	sql_from="(SELECT i.groupid, i.code, i.name, p.id AS programid
+		FROM #__jsports_groups_items AS i
+		INNER JOIN #__jsports_programs AS p ON p.groupingscode = i.groupcode) AS a"
+	sql_filter="programid"
+	sql_default_programid="-1"
+	sql_order="a.groupid ASC"
+	key_field="code"
+	value_field="name"
+	onchange="this.form.submit();">
+	<option value="">- Select Group -</option>
+</field>
 		
 		<field
 			name="skilllevel"
