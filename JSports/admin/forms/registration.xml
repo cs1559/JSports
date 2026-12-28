@@ -45,19 +45,6 @@
 		<field name="teamname" type="text" label="COM_JSPORTS_TEAMNAME"
 			maxlength="50" size="40" />
 
-		<field name="agegroup" type="list" label="COM_JSPORTS_AGEGROUP">
-			<option selected="selected" value="">- Select Age Group -
-			</option>
-			<option value="7">7U</option>
-			<option value="8">8U</option>
-			<option value="9">9U</option>
-			<option value="10">10U</option>
-			<option value="11">11U</option>
-			<option value="12">12U</option>
-			<option value="13">13U</option>
-			<option value="14">14U</option>
-		</field>
-
 		<field name="published" type="list" label="JSTATUS"
 			class="form-select-color-state" default="0" validate="options">
 			<option value="1">JPUBLISHED</option>
