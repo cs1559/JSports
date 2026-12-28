@@ -130,7 +130,7 @@ copyRequiredFile($projectRoot . '/LICENSE.txt', $staging . '/LICENSE.txt');
 copyDir($projectRoot . '/admin', $staging . '/admin');
 copyDir($projectRoot . '/site', $staging . '/site');
 copyDir($projectRoot . '/media', $staging . '/media');
-copyDir($projectRoot . '/examples', $staging . '/examples');
+// copyDir($projectRoot . '/examples', $staging . '/examples');
 
 $zipFile = $dist . '/' . $zipName;
 
