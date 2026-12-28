@@ -12,6 +12,7 @@ use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Layout\LayoutHelper;
 use Joomla\CMS\Router\Route;
+use Joomla\CMS\Session\Session;
 use FP4P\Component\JSports\Site\Helpers\SponsorHelper;
 use FP4P\Component\JSports\Site\Helpers\JSHelper;
 use FP4P\Component\JSports\Site\Helpers\FileHelper;
@@ -66,7 +67,7 @@ $return = base64_encode('index.php?option=com_jsports&view=sponsor&layout=edit&i
 					<a class="btn btn-danger btn-sm"
 						onClick="return confirm('Are you sure?');"
 						href="<?php echo Route::_('index.php?option=com_jsports&task=sponsor.deletelogo&id=' . $this->item->id
-                        	      . '&return=' . $return); ?>"> Delete Logo
+                        	      . '&return=' . $return . '&' . Session::getFormToken() . '=1'); ?>"> Delete Logo
 					</a>
 				</div>  <!-- GOOD -->
 				
@@ -142,7 +143,7 @@ $return = base64_encode('index.php?option=com_jsports&view=sponsor&layout=edit&i
 							<a class="btn btn-danger btn-sm"
 											onClick="return confirm('Are you sure?');"
 											href="<?php echo Route::_('index.php?option=com_jsports&task=sponsorship.delete&id=' . $row->id 
-	                        	    . '&return=' . $return); ?>"> 
+	                        	    . '&return=' . $return . '&' . Session::getFormToken() . '=1'); ?>"> 
 	                       		Delete 
 	                       	</a>
 
@@ -206,7 +207,7 @@ $return = base64_encode('index.php?option=com_jsports&view=sponsor&layout=edit&i
 
                 <a class="btn btn-danger btn-sm"
                    onClick="return confirm('Are you sure?');"
-                   href="<?php echo Route::_('index.php?option=com_jsports&task=sponsorasset.delete&id=' . $asset->id . '&return=' . $return); ?>">
+                   href="<?php echo Route::_('index.php?option=com_jsports&task=sponsorasset.delete&id=' . $asset->id . '&return=' . $return . '&' . Session::getFormToken() . '=1'); ?>">
                   Delete
                 </a>
               </div><!-- /.card-body -->

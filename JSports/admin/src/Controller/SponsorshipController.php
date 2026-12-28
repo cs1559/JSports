@@ -13,6 +13,7 @@ use Joomla\CMS\MVC\Controller\BaseController;
 use Joomla\CMS\MVC\Controller\FormController;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
 use FP4P\Component\JSports\Administrator\Helpers\ReturnUrlTrait;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
@@ -74,6 +75,17 @@ class SponsorshipController extends FormController
      * @since   4.0.0
      */
     public function delete() {
+
+                // The Delete button is a link, so the security token is in the URL.
+                $this->checkToken('get');
+
+                if (!$this->app->getIdentity()->authorise('core.delete', 'com_jsports')) {
+                    $this->app->enqueueMessage(Text::_('JLIB_APPLICATION_ERROR_DELETE_NOT_PERMITTED'), 'error');
+                    $this->setRedirect('index.php?option=com_jsports&view=sponsors');
+                    $this->redirectToReturnUrl();
+
+                    return false;
+                }
 
                 $app    = \Joomla\CMS\Factory::getApplication();
                 $sponsorid = $app->getInput()->getInt('id');

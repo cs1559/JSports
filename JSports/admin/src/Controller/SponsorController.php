@@ -27,9 +27,20 @@ class SponsorController extends FormController
 
     public function deleteLogo() {
         
+        // The Delete button is a link, so the security token is in the URL.
+        $this->checkToken('get');
+
         $jinput = Factory::getApplication()->getInput();
         $files  = $jinput->files->get('jform', [], 'array');
         $sponsorid = $jinput->getInt('id');
+
+        // Removing a logo is a change to the sponsor, so it needs the edit permission.
+        if (!$this->app->getIdentity()->authorise('core.edit', 'com_jsports')) {
+            $this->app->enqueueMessage(Text::_('JLIB_APPLICATION_ERROR_EDIT_NOT_PERMITTED'), 'error');
+            $this->setRedirect('index.php?option=com_jsports&view=sponsors');
+
+            return false;
+        }
         
         $filepath = SponsorHelper::getLogoFolder($sponsorid);
  
