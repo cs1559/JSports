@@ -121,11 +121,11 @@ $wa->useStyle('com_jsports.admin.style');
 					</div>
 				</a> 
 								 
-				<a href="index.php?option=com_jsports&view=dashboard"
+				<a href="index.php?option=com_jsports&view=reftables"
 					class="card-link"> <!-- adjust view if needed -->
 					<div class="dashboard-card">
 						<i class="fas fa-file-lines"></i>
-						<h2>Reference Tables (Future)</h2>
+						<h2>Reference Tables</h2>
 					</div>
 				</a> 
 			</div>

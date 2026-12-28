@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+	<fieldset name="details" label="COM_JSPORTS_DETAILS">
+		<field name="category" type="text" label="COM_JSPORTS_REFTABLE_CODE" description="COM_JSPORTS_REFTABLE_CODE1_DESC"
+			maxlength="1" filter="string" required="true" />
+
+		<field name="catdesc" type="text" label="COM_JSPORTS_NAME"
+			maxlength="30" filter="string" required="true" />
+
+		<field name="publicaccess" type="radio" label="COM_JSPORTS_REFTABLE_PUBLICACCESS" description="COM_JSPORTS_REFTABLE_PUBLICACCESS_DESC"
+			layout="joomla.form.field.radio.switcher" default="0" filter="integer" validate="options">
+			<option value="0">JNO</option>
+			<option value="1">JYES</option>
+		</field>
+	</fieldset>
+</form>

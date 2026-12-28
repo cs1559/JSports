@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+	<fieldset name="details" label="COM_JSPORTS_DETAILS">
+		<field name="groupcode" type="sql" label="COM_JSPORTS_GROUP"
+			query="SELECT code, name FROM #__jsports_groups ORDER BY name"
+			key_field="code" value_field="name" required="true">
+			<option value="">COM_JSPORTS_REFTABLE_SELECTGROUP</option>
+		</field>
+
+		<field name="code" type="text" label="COM_JSPORTS_REFTABLE_CODE" description="COM_JSPORTS_REFTABLE_CODE4_DESC"
+			maxlength="4" filter="string" required="true" />
+
+		<field name="name" type="text" label="COM_JSPORTS_NAME"
+			maxlength="30" filter="string" required="true" />
+	</fieldset>
+</form>

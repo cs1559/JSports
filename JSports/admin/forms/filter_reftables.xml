@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+	<!-- ReftablesModel removes the filters that do not apply to the selected table and adds the sort options -->
+	<fields name="filter">
+		<field name="search" type="text" label="JSEARCH_FILTER" hint="JSEARCH_FILTER" />
+
+		<field name="groupcode" type="sql" label="COM_JSPORTS_GROUP"
+			query="SELECT code, name FROM #__jsports_groups ORDER BY name"
+			key_field="code" value_field="name" onchange="this.form.submit();">
+			<option value="">COM_JSPORTS_REFTABLE_SELECTGROUP</option>
+		</field>
+
+		<field name="published" type="list" label="JSTATUS" onchange="this.form.submit();">
+			<option value="">JOPTION_SELECT_PUBLISHED</option>
+			<option value="1">JPUBLISHED</option>
+			<option value="0">JUNPUBLISHED</option>
+		</field>
+	</fields>
+
+	<fields name="list">
+		<field name="fullordering" type="list" label="JGLOBAL_SORT_BY" onchange="this.form.submit();">
+			<option value="">JGLOBAL_SORT_BY</option>
+		</field>
+
+		<field name="limit" type="limitbox" label="JGLOBAL_LIST_LIMIT" default="25" onchange="this.form.submit();" />
+	</fields>
+</form>

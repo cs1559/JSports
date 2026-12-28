@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+	<fieldset name="details" label="COM_JSPORTS_DETAILS">
+		<field name="plancode" type="text" label="COM_JSPORTS_REFTABLE_CODE" description="COM_JSPORTS_REFTABLE_CODE1_DESC"
+			maxlength="1" filter="string" required="true" />
+
+		<field name="name" type="text" label="COM_JSPORTS_NAME"
+			maxlength="20" filter="string" required="true" />
+
+		<field name="bolton" type="radio" label="COM_JSPORTS_REFTABLE_BOLTON" description="COM_JSPORTS_REFTABLE_BOLTON_DESC"
+			layout="joomla.form.field.radio.switcher" default="0" filter="integer" validate="options">
+			<option value="0">JNO</option>
+			<option value="1">JYES</option>
+		</field>
+
+		<field name="ordering" type="number" label="COM_JSPORTS_REFTABLE_ORDER" description="COM_JSPORTS_REFTABLE_PLANORDER_DESC"
+			min="0" max="127" default="0" filter="integer" validate="number" />
+
+		<field name="max_campaigns" type="number" label="COM_JSPORTS_REFTABLE_MAXCAMPAIGNS"
+			min="0" max="999" default="0" filter="integer" validate="number" />
+
+		<field name="bulletins" type="radio" label="COM_JSPORTS_REFTABLE_ALLOWBULLETINS"
+			layout="joomla.form.field.radio.switcher" default="0" filter="integer" validate="options">
+			<option value="0">JNO</option>
+			<option value="1">JYES</option>
+		</field>
+
+		<!-- Keep these options the same as the positions in campaign.xml -->
+		<field name="positions" type="list" label="COM_JSPORTS_POSITIONS" multiple="true"
+			layout="joomla.form.field.list-fancy-select">
+			<option value="module">Joomla Module</option>
+			<option value="standings-top">Standings - Top </option>
+			<option value="standings-bottom">Standings - Bottom</option>
+			<option value="teamprofile-top">Team Profiles - Top</option>
+			<option value="teamprofile-bottom">Team Profiles - Bottom</option>
+			<option value="games-top">Upcoming/Completed Games - Top</option>
+			<option value="venues-top">Venues - Top</option>
+			<option value="teams-top">Teams - Top</option>
+			<option value="bulletins-top">Bulletins - Top</option>
+			<option value="register-top">Register - Top</option>
+		</field>
+	</fieldset>
+</form>
